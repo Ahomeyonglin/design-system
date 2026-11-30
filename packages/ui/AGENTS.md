@@ -29,7 +29,7 @@ src/components/<PascalCase>/
 
 - 目录与文件一律 PascalCase，一个组件一个目录，不建 `index.ts` 桶文件。
 - `component.meta.json` 与实现同目录，不允许集中放在别处。
-- 组件间不互相 import 实现细节；共享逻辑抽到 `src/lib`，不抽公共组件（除非已有 registry 条目）。
+- 可以消费已在 `registry.json` 登记、且不反向依赖自己的组件（如 `Alert` 使用 `Icon`），依赖必须单向且只能 import 组件与类型；共享逻辑与浮层定位、焦点管理、滚动锁定仍抽到 `src/lib`，未登记的内部实现禁止引用（见 ADR-0018）。
 
 ## 4. 硬规则
 
@@ -37,9 +37,11 @@ src/components/<PascalCase>/
 2. 样式只引用语义 token 变量，禁止 hex、禁止写死 px 间距与圆角。
 3. 禁止直接引用 core 层（`raw.color.red.500` 这类），只用 `semantic` / `comp`。
 4. 禁止手改 `registry.json`；改动后运行 `pnpm --filter @ahomeyonglin/ui build:registry`。
-5. 组件不承载业务逻辑，不发起请求，不含文案常量。
+5. 组件不承载业务逻辑，不主动发起网络请求，不含文案常量；异步能力（如上传）只通过调用方回调注入，组件内部仅管理展示状态。
 6. 变体只做真实存在的需求，不预埋 `size="xl"` 这类无人使用的取值。
 7. 禁止消费带 `$deprecated` 的 token；lint 同时检查组件样式与 `component.meta.json`。
+8. 控件高度统一 44px，映射 `semantic.size.control`；不暴露 `size`，禁止组件自定义像素高度。
+9. 图标统一来自 `Icon` 的固定图标集，禁止组件内自绘图标或引入图标库。
 
 ## 5. 新增组件的流程
 
@@ -64,6 +66,7 @@ src/components/<PascalCase>/
 - 不要在组件里写死任何视觉值，哪怕只出现一次。
 - 不要引入第三方 UI 库来「省事」。
 - 不要新增文档说明组件怎么用——用法属于 `registry.json` 与 `component.meta.json`。
+- 不要在组件里自绘 SVG 图标；需要新图标先加进 `Icon` 的固定集合。
 - 不要为了让某个页面好看而单独定制某个组件；那是变体或新组件的决策，需要先确认。
 
 ## 8. 发布产物与下游接入

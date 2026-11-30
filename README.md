@@ -50,4 +50,6 @@ pnpm install
 
 ## 当前状态
 
-S4（治理）进行中：CI 门禁、semver 与发版、token 弃用门禁与公共 npm 分发已完成，剩余跨仓升级 PR。第二品牌 `zhixing`（#183E7B）已接入，暗色下按品牌覆盖主操作语义色。规格见 `specs/` 下对应日期目录。
+S4（治理）进行中：CI 门禁、semver 与发版、token 弃用门禁与公共 npm 分发已完成，剩余跨仓升级 PR。第二品牌 `zhixing`（#183E7B）已接入，暗色下按品牌覆盖主操作语义色。
+
+S5（组件全面化）进行中：阶段 0 基础设施（token 扩容、Icon、meta v2、预览映射、浮层底座）与批次 1（Tag / Badge / Link / Divider / Avatar / Empty / Alert / Spinner / Icon）已落地；批次 2–6 与发版待做。规格见 `specs/2026-11-30-component-expansion/`。

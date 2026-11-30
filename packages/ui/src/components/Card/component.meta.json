@@ -1,7 +1,23 @@
 {
   "name": "Card",
   "category": "container",
+  "schemaVersion": 2,
   "$description": "带描边的容器，用于把相关内容聚合成一个独立区块。",
+  "whenToUse": [
+    "把同一主题的标题、说明与操作聚合成一个区块。",
+    "页面需要并列展示多个信息单元时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只有一句说明文字，不需要容器边界",
+      "use": "Text"
+    }
+  ],
+  "related": [
+    "Button",
+    "Tag",
+    "Text"
+  ],
   "props": [
     {
       "name": "children",

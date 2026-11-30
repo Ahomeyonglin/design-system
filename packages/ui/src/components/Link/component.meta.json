@@ -1,0 +1,52 @@
+{
+  "name": "Link",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "行内文字链接，用于页面跳转或外部地址；始终带下划线，不靠颜色单独表达可点击。",
+  "whenToUse": [
+    "在当前页内导航到另一个页面，或跳转到外部地址。",
+    "正文中需要引用可跳转的资源。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要触发当前页内的动作而不是跳转",
+      "use": "Button"
+    }
+  ],
+  "related": [
+    "Button",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "href",
+      "type": "string",
+      "required": true,
+      "description": "跳转地址。"
+    },
+    {
+      "name": "external",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否为外部链接；为 true 时新标签页打开并加 rel 安全属性。"
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": "点击回调，用于跳转前埋点或拦截。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "链接文字。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.focus",
+    "semantic.color.text.link",
+    "semantic.color.text.link-hover"
+  ]
+}

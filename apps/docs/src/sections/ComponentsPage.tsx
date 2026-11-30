@@ -1,4 +1,4 @@
-import { Badge } from '@ahomeyonglin/ui/Badge';
+import { Tag } from '@ahomeyonglin/ui/Tag';
 import { Card } from '@ahomeyonglin/ui/Card';
 import { Text } from '@ahomeyonglin/ui/Text';
 import type { Theme } from '../lib/support';
@@ -56,7 +56,7 @@ export default function ComponentsPage({ theme, brand }: ComponentsPageProps) {
                 >
                   <Text variant="label.md">{component.name}</Text>
                 </a>
-                <Badge>{component.category}</Badge>
+                <Tag>{component.category}</Tag>
               </div>
 
               <Text as="p" variant="body.sm" tone="secondary">

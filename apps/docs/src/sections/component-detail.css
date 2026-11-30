@@ -94,6 +94,24 @@
   overflow-wrap: anywhere;
 }
 
+.component-detail__usage {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+  margin: 0;
+  padding-left: var(--semantic-space-inset-lg);
+  font-size: var(--semantic-text-body-sm-font-size);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.component-detail__usage a {
+  color: var(--semantic-color-text-link);
+  text-decoration: underline;
+}
+
+.component-detail__usage a:hover {
+  color: var(--semantic-color-text-link-hover);
+}
+
 .component-detail__tokens {
   display: grid;
   gap: var(--semantic-space-stack-sm);

@@ -44,6 +44,14 @@
         "disabled": {
           "$value": "{raw.color.neutral.500}",
           "$description": "禁用态文字。"
+        },
+        "link": {
+          "$value": "{raw.color.brand.700}",
+          "$description": "导航型链接文字，与正文区分。"
+        },
+        "link-hover": {
+          "$value": "{raw.color.brand.800}",
+          "$description": "链接悬停文字，加深一档。"
         }
       },
       "border": {
@@ -288,6 +296,97 @@
       "pill": {
         "$value": "{raw.radius.100}",
         "$description": "胶囊角色。全站直角风格，映射 0；raw 尺度保留。"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "语义尺寸。",
+      "control": {
+        "$value": "{raw.size.100}",
+        "$description": "可交互控件高度 44px，供 Button / TextField / Spinner 等消费；满足 WCAG 2.5.5 最小目标尺寸。"
+      },
+      "indicator": {
+        "$value": "{raw.space.300}",
+        "$description": "红点角标直径 8px。"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$description": "语义投影：按浮层类型区分。",
+      "overlay": {
+        "$value": "{raw.shadow.100}",
+        "$description": "贴近页面的浮层，如下拉与气泡。"
+      },
+      "modal": {
+        "$value": "{raw.shadow.200}",
+        "$description": "模态与抽屉等阻断式浮层。"
+      },
+      "toast": {
+        "$value": "{raw.shadow.300}",
+        "$description": "全局提示，需要从页面中明显抬起。"
+      }
+    },
+    "z-index": {
+      "$type": "number",
+      "$description": "语义层级：浮层与粘性元素的叠放顺序。",
+      "dropdown": {
+        "$value": "{raw.z-index.100}",
+        "$description": "下拉菜单与气泡浮层。"
+      },
+      "sticky": {
+        "$value": "{raw.z-index.200}",
+        "$description": "吸顶表头与粘性操作栏。"
+      },
+      "overlay": {
+        "$value": "{raw.z-index.300}",
+        "$description": "模态与抽屉。"
+      },
+      "toast": {
+        "$value": "{raw.z-index.400}",
+        "$description": "全局提示。"
+      }
+    },
+    "motion": {
+      "$description": "语义动效：时长与缓动。",
+      "duration": {
+        "$type": "duration",
+        "$description": "时长语义。",
+        "fast": {
+          "$value": "{raw.motion.duration.100}",
+          "$description": "120ms，用于微交互反馈。"
+        },
+        "base": {
+          "$value": "{raw.motion.duration.200}",
+          "$description": "200ms，用于常规过渡。"
+        },
+        "slow": {
+          "$value": "{raw.motion.duration.300}",
+          "$description": "320ms，用于大范围浮层进出。"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$description": "缓动语义。",
+        "standard": {
+          "$value": "{raw.motion.easing.100}",
+          "$description": "标准曲线，用于大多数过渡。"
+        },
+        "enter": {
+          "$value": "{raw.motion.easing.200}",
+          "$description": "进入曲线，用于元素出现。"
+        },
+        "exit": {
+          "$value": "{raw.motion.easing.300}",
+          "$description": "退出曲线，用于元素离开。"
+        }
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "$description": "图标规格。",
+      "stroke-width": {
+        "$value": "{raw.border-width.200}",
+        "$description": "图标描边宽度，取值单位是用户坐标，不随图标显示尺寸变化。"
       }
     },
     "text": {

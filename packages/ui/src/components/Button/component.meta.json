@@ -1,7 +1,22 @@
 {
   "name": "Button",
   "category": "action",
+  "schemaVersion": 2,
   "$description": "触发操作的按钮，用 primary / secondary / ghost 表达操作优先级。",
+  "whenToUse": [
+    "触发提交、保存、删除等当前页内的动作。",
+    "对话框或表单底部的确认与取消。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是展示状态或分类，不需要点击",
+      "use": "Tag"
+    }
+  ],
+  "related": [
+    "Card",
+    "Text"
+  ],
   "props": [
     {
       "name": "variant",
@@ -57,8 +72,8 @@
     "semantic.color.border.focus",
     "semantic.color.text.disabled",
     "semantic.radius.control",
+    "semantic.size.control",
     "semantic.space.inset.lg",
-    "semantic.space.inset.sm",
     "semantic.text.label.md"
   ]
 }

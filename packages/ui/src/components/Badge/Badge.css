@@ -1,10 +1,17 @@
 .ds-badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: var(--semantic-space-inline-sm) var(--semantic-space-inset-sm);
-  border-width: 1px;
-  border-style: solid;
+}
+
+.ds-badge__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--semantic-space-inline-md);
   border-radius: var(--semantic-radius-pill);
+  background: var(--semantic-color-status-danger-bg);
+  color: var(--semantic-color-status-danger-text);
   font-family: var(--semantic-text-label-md-font-family);
   font-size: var(--semantic-text-label-md-font-size);
   font-weight: var(--semantic-text-label-md-font-weight);
@@ -12,32 +19,15 @@
   white-space: nowrap;
 }
 
-.ds-badge[data-tone='neutral'] {
-  color: var(--semantic-color-text-secondary);
-  background: var(--semantic-color-bg-subtle);
-  border-color: var(--semantic-color-border-default);
+.ds-badge--attached > .ds-badge__marker {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
 }
 
-.ds-badge[data-tone='info'] {
-  color: var(--semantic-color-status-info-text);
-  background: var(--semantic-color-status-info-bg);
-  border-color: var(--semantic-color-status-info-border);
-}
-
-.ds-badge[data-tone='success'] {
-  color: var(--semantic-color-status-success-text);
-  background: var(--semantic-color-status-success-bg);
-  border-color: var(--semantic-color-status-success-border);
-}
-
-.ds-badge[data-tone='warning'] {
-  color: var(--semantic-color-status-warning-text);
-  background: var(--semantic-color-status-warning-bg);
-  border-color: var(--semantic-color-status-warning-border);
-}
-
-.ds-badge[data-tone='danger'] {
-  color: var(--semantic-color-status-danger-text);
-  background: var(--semantic-color-status-danger-bg);
-  border-color: var(--semantic-color-status-danger-border);
+.ds-badge__marker--dot {
+  width: var(--semantic-size-indicator);
+  height: var(--semantic-size-indicator);
+  background: var(--semantic-color-status-danger-text);
 }

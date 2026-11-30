@@ -8,12 +8,20 @@ export interface RegistryProp {
   description: string;
 }
 
+export interface RegistryWhenNotToUse {
+  when: string;
+  use: string;
+}
+
 export interface RegistryComponent {
   id: string;
   name: string;
   category: string;
   importPath: string;
   $description: string;
+  whenToUse: string[];
+  whenNotToUse: RegistryWhenNotToUse[];
+  related: string[];
   props: RegistryProp[];
   tokens: string[];
 }

@@ -30,7 +30,7 @@
 }
 
 .preview__actions,
-.preview__badges,
+.preview__tags,
 .preview__borders {
   display: flex;
   flex-wrap: wrap;

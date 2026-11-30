@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge } from '@ahomeyonglin/ui/Badge';
+import { Tag } from '@ahomeyonglin/ui/Tag';
 import type { Theme } from '../lib/support';
 import { ComponentPreview, hasPreview, previewStates, type PreviewState } from '../lib/previews';
 import {
@@ -66,7 +66,7 @@ export default function ComponentDetailPage({ id, theme, brand }: ComponentDetai
         <div>
           <div className="component-detail__title">
             <h1>{component.name}</h1>
-            <Badge>{component.category}</Badge>
+            <Tag>{component.category}</Tag>
           </div>
           <p className="docs-page-lead">{component.$description}</p>
           <p className="component-detail__import">
@@ -168,6 +168,48 @@ export default function ComponentDetailPage({ id, theme, brand }: ComponentDetai
               <span className="docs-muted">暂无预览</span>
             )}
           </div>
+        </div>
+      </section>
+
+      <section className="docs-section" aria-labelledby="when-to-use">
+        <h2 id="when-to-use">何时使用</h2>
+        <div className="docs-panel">
+          <ul className="component-detail__usage">
+            {component.whenToUse.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="docs-section" aria-labelledby="when-not-to-use">
+        <h2 id="when-not-to-use">何时不用</h2>
+        <div className="docs-panel">
+          {component.whenNotToUse.length ? (
+            <ul className="component-detail__usage">
+              {component.whenNotToUse.map((item) => (
+                <li key={`${item.when}-${item.use}`}>
+                  {item.when}时，改用{' '}
+                  <a href={hrefFor(`/components/${item.use}`, { theme, brand })}>{item.use}</a>。
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="docs-muted">没有明确的替代组件。</p>
+          )}
+        </div>
+      </section>
+
+      <section className="docs-section" aria-labelledby="related">
+        <h2 id="related">关联组件</h2>
+        <div className="docs-panel">
+          <ul className="component-detail__usage">
+            {component.related.map((relatedId) => (
+              <li key={relatedId}>
+                <a href={hrefFor(`/components/${relatedId}`, { theme, brand })}>{relatedId}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

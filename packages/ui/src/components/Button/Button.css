@@ -2,10 +2,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-lg);
+  padding-inline: var(--semantic-space-inset-lg);
   border-width: 1px;
   border-style: solid;
   border-radius: var(--semantic-radius-control);
+  block-size: var(--semantic-size-control);
   font-family: var(--semantic-text-label-md-font-family);
   font-size: var(--semantic-text-label-md-font-size);
   font-weight: var(--semantic-text-label-md-font-weight);

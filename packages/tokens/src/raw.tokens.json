@@ -251,6 +251,115 @@
         "$description": "圆角 9999px：胶囊形。"
       }
     },
+    "border-width": {
+      "$type": "dimension",
+      "$description": "描边宽度，按 100 步进命名。同时供边框与图标描边使用。",
+      "100": {
+        "$value": { "value": 1, "unit": "px" },
+        "$description": "1px：分隔线与默认边框。"
+      },
+      "200": {
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "2px：图标描边与强调边框。"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "尺寸尺度，按 100 步进命名。数字只是序号，不代表像素值。",
+      "100": {
+        "$value": { "value": 44, "unit": "px" },
+        "$description": "控件高度 44px：满足 WCAG 2.5.5 最小目标尺寸。"
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$description": "投影尺度，按 100 步进命名。颜色为半透明黑，不随品牌变化。",
+      "100": {
+        "$value": {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0, 0], "alpha": 0.08 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        "$description": "轻投影：下拉、气泡卡片等贴近页面的浮层。"
+      },
+      "200": {
+        "$value": {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0, 0], "alpha": 0.12 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        "$description": "中投影：模态与抽屉等阻断式浮层。"
+      },
+      "300": {
+        "$value": {
+          "color": { "colorSpace": "oklch", "components": [0.2, 0, 0], "alpha": 0.16 },
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 12, "unit": "px" },
+          "blur": { "value": 32, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        "$description": "重投影：全局提示，需要从页面中明显抬起。"
+      }
+    },
+    "z-index": {
+      "$type": "number",
+      "$description": "层级尺度，按 100 步进命名，数值越小越靠下。",
+      "100": {
+        "$value": 100,
+        "$description": "层级 100：下拉与气泡浮层。"
+      },
+      "200": {
+        "$value": 200,
+        "$description": "层级 200：吸顶与粘性元素。"
+      },
+      "300": {
+        "$value": 300,
+        "$description": "层级 300：模态与抽屉等阻断式浮层。"
+      },
+      "400": {
+        "$value": 400,
+        "$description": "层级 400：全局提示，始终最上。"
+      }
+    },
+    "motion": {
+      "$description": "动效原始值：时长与缓动曲线。",
+      "duration": {
+        "$type": "duration",
+        "$description": "时长尺度，按 100 步进命名。",
+        "100": {
+          "$value": { "value": 120, "unit": "ms" },
+          "$description": "120ms：微交互反馈。"
+        },
+        "200": {
+          "$value": { "value": 200, "unit": "ms" },
+          "$description": "200ms：常规过渡。"
+        },
+        "300": {
+          "$value": { "value": 320, "unit": "ms" },
+          "$description": "320ms：大范围浮层进出。"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$description": "缓动曲线尺度，按 100 步进命名。",
+        "100": {
+          "$value": [0.2, 0, 0, 1],
+          "$description": "标准曲线：大多数过渡。"
+        },
+        "200": {
+          "$value": [0, 0, 0.2, 1],
+          "$description": "进入曲线：元素出现。"
+        },
+        "300": {
+          "$value": [0.4, 0, 1, 1],
+          "$description": "退出曲线：元素离开。"
+        }
+      }
+    },
     "text": {
       "$description": "排版原始值：字号、行高、字重、字体与字距。",
       "size": {

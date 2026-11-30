@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Badge } from '@ahomeyonglin/ui/Badge';
+import { Tag } from '@ahomeyonglin/ui/Tag';
 import { Button } from '@ahomeyonglin/ui/Button';
 import { Card } from '@ahomeyonglin/ui/Card';
 import { Text } from '@ahomeyonglin/ui/Text';
@@ -54,7 +54,7 @@ export default function ProjectSettingsPage() {
             <Text as="h1" variant="display.lg">
               项目设置
             </Text>
-            <Badge tone={tone}>{status}</Badge>
+            <Tag tone={tone}>{status}</Tag>
           </div>
           <Text as="p" variant="body.sm" tone="secondary">
             修改项目基本信息，保存后才会更新。本页是 page-assembly 的参考产物。
@@ -109,7 +109,7 @@ export default function ProjectSettingsPage() {
               <Text as="h2" variant="heading.md">
                 危险操作
               </Text>
-              <Badge tone="danger">不可撤销</Badge>
+              <Tag tone="danger">不可撤销</Tag>
             </div>
             <Text as="p" variant="body.sm" tone="secondary">
               归档后项目不再出现在默认列表，仍可通过筛选找回。

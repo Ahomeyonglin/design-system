@@ -30,6 +30,7 @@
 | [0015](./0015-public-npm-distribution.md) | 分发方式：公共 npm 与构建产物 | Accepted | 2026-11-22 |
 | [0016](./0016-zhixing-brand-color.md) | 第二个品牌 zhixing 与暗色阶 | Accepted | 2026-11-23 |
 | [0017](./0017-brand-theme-overrides.md) | 品牌级主题语义覆盖 | Accepted | 2026-11-23 |
+| [0018](./0018-component-composition.md) | 允许组件消费已登记组件的单向组合 | Accepted | 2026-11-30 |
 
 ## 仍未决策
 

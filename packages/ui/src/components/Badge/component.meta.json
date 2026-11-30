@@ -1,41 +1,62 @@
 {
   "name": "Badge",
   "category": "marker",
-  "$description": "用于表达状态或分类的静态标记。",
+  "schemaVersion": 2,
+  "$description": "数字或红点角标，用于提示未读与待处理数量；只做数量提示，不承载状态文字。",
+  "whenToUse": [
+    "提示未读消息或待处理事项的数量。",
+    "只需要一个红点表示有更新，不必展示具体数量。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要展示状态文字或分类",
+      "use": "Tag"
+    }
+  ],
+  "related": [
+    "Icon",
+    "Tag"
+  ],
   "props": [
     {
-      "name": "tone",
-      "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "name": "variant",
+      "type": "\"count\" | \"dot\"",
       "required": false,
-      "defaultValue": "\"neutral\"",
-      "description": "状态语义。"
+      "defaultValue": "\"count\"",
+      "description": "角标形态：数字或纯红点。"
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "数字角标显示的数量；variant 为 count 时必填。"
+    },
+    {
+      "name": "maxCount",
+      "type": "number",
+      "required": false,
+      "defaultValue": "99",
+      "description": "数量上限，超过时显示为 maxCount+。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "可读说明，供辅助技术朗读，如「12 条未读消息」。"
     },
     {
       "name": "children",
       "type": "ReactNode",
-      "required": true,
-      "description": "标记文字。"
+      "required": false,
+      "description": "可选锚点元素，角标定位到它的右上角。"
     }
   ],
   "tokens": [
-    "semantic.color.bg.subtle",
-    "semantic.color.border.default",
     "semantic.color.status.danger.bg",
-    "semantic.color.status.danger.border",
     "semantic.color.status.danger.text",
-    "semantic.color.status.info.bg",
-    "semantic.color.status.info.border",
-    "semantic.color.status.info.text",
-    "semantic.color.status.success.bg",
-    "semantic.color.status.success.border",
-    "semantic.color.status.success.text",
-    "semantic.color.status.warning.bg",
-    "semantic.color.status.warning.border",
-    "semantic.color.status.warning.text",
-    "semantic.color.text.secondary",
     "semantic.radius.pill",
-    "semantic.space.inline.sm",
-    "semantic.space.inset.sm",
+    "semantic.size.indicator",
+    "semantic.space.inline.md",
     "semantic.text.label.md"
   ]
 }

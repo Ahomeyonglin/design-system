@@ -10,6 +10,20 @@
   ],
   "combinations": {
     "dark/base": {
+      "raw.border-width.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "raw.border-width.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
       "raw.color.brand.50": {
         "$type": "color",
         "$value": {
@@ -582,6 +596,54 @@
         },
         "hex": "#301D00"
       },
+      "raw.motion.duration.100": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.200": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.300": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.easing.100": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "raw.motion.easing.200": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "raw.motion.easing.300": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
       "raw.radius.100": {
         "$type": "dimension",
         "$value": {
@@ -607,6 +669,112 @@
         "$type": "dimension",
         "$value": {
           "value": 9999,
+          "unit": "px"
+        }
+      },
+      "raw.shadow.100": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.200": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.300": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.size.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
           "unit": "px"
         }
       },
@@ -753,6 +921,22 @@
       "raw.text.weight.semibold": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "raw.z-index.100": {
+        "$type": "number",
+        "$value": 100
+      },
+      "raw.z-index.200": {
+        "$type": "number",
+        "$value": 200
+      },
+      "raw.z-index.300": {
+        "$type": "number",
+        "$value": 300
+      },
+      "raw.z-index.400": {
+        "$type": "number",
+        "$value": 400
       },
       "semantic.color.action.ghost.bg": {
         "$type": "color",
@@ -1261,6 +1445,32 @@
         },
         "hex": "#747474"
       },
+      "semantic.color.text.link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.8,
+            0.1229,
+            1.33
+          ],
+          "alpha": 1
+        },
+        "hex": "#FF9BB8"
+      },
+      "semantic.color.text.link-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.885,
+            0.0648,
+            1.33
+          ],
+          "alpha": 1
+        },
+        "hex": "#FFC8D6"
+      },
       "semantic.color.text.primary": {
         "$type": "color",
         "$value": {
@@ -1300,6 +1510,160 @@
         },
         "hex": "#C4C4C4"
       },
+      "semantic.elevation.modal": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.overlay": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.toast": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.icon.stroke-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "semantic.motion.duration.base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.easing.enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "semantic.motion.easing.exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "semantic.motion.easing.standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -1325,6 +1689,20 @@
         "$type": "dimension",
         "$value": {
           "value": 0,
+          "unit": "px"
+        }
+      },
+      "semantic.size.control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "semantic.size.indicator": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
           "unit": "px"
         }
       },
@@ -1565,9 +1943,39 @@
             "unit": "px"
           }
         }
+      },
+      "semantic.z-index.dropdown": {
+        "$type": "number",
+        "$value": 100
+      },
+      "semantic.z-index.overlay": {
+        "$type": "number",
+        "$value": 300
+      },
+      "semantic.z-index.sticky": {
+        "$type": "number",
+        "$value": 200
+      },
+      "semantic.z-index.toast": {
+        "$type": "number",
+        "$value": 400
       }
     },
     "dark/zhixing": {
+      "raw.border-width.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "raw.border-width.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
       "raw.color.brand.50": {
         "$type": "color",
         "$value": {
@@ -2140,6 +2548,54 @@
         },
         "hex": "#301D00"
       },
+      "raw.motion.duration.100": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.200": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.300": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.easing.100": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "raw.motion.easing.200": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "raw.motion.easing.300": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
       "raw.radius.100": {
         "$type": "dimension",
         "$value": {
@@ -2165,6 +2621,112 @@
         "$type": "dimension",
         "$value": {
           "value": 9999,
+          "unit": "px"
+        }
+      },
+      "raw.shadow.100": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.200": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.300": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.size.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
           "unit": "px"
         }
       },
@@ -2311,6 +2873,22 @@
       "raw.text.weight.semibold": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "raw.z-index.100": {
+        "$type": "number",
+        "$value": 100
+      },
+      "raw.z-index.200": {
+        "$type": "number",
+        "$value": 200
+      },
+      "raw.z-index.300": {
+        "$type": "number",
+        "$value": 300
+      },
+      "raw.z-index.400": {
+        "$type": "number",
+        "$value": 400
       },
       "semantic.color.action.ghost.bg": {
         "$type": "color",
@@ -2819,6 +3397,32 @@
         },
         "hex": "#747474"
       },
+      "semantic.color.text.link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.65,
+            0.105,
+            259.59
+          ],
+          "alpha": 1
+        },
+        "hex": "#6890CF"
+      },
+      "semantic.color.text.link-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.79,
+            0.075,
+            259.59
+          ],
+          "alpha": 1
+        },
+        "hex": "#9EBCEB"
+      },
       "semantic.color.text.primary": {
         "$type": "color",
         "$value": {
@@ -2858,6 +3462,160 @@
         },
         "hex": "#C4C4C4"
       },
+      "semantic.elevation.modal": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.overlay": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.toast": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.icon.stroke-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "semantic.motion.duration.base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.easing.enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "semantic.motion.easing.exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "semantic.motion.easing.standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -2883,6 +3641,20 @@
         "$type": "dimension",
         "$value": {
           "value": 0,
+          "unit": "px"
+        }
+      },
+      "semantic.size.control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "semantic.size.indicator": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
           "unit": "px"
         }
       },
@@ -3123,9 +3895,39 @@
             "unit": "px"
           }
         }
+      },
+      "semantic.z-index.dropdown": {
+        "$type": "number",
+        "$value": 100
+      },
+      "semantic.z-index.overlay": {
+        "$type": "number",
+        "$value": 300
+      },
+      "semantic.z-index.sticky": {
+        "$type": "number",
+        "$value": 200
+      },
+      "semantic.z-index.toast": {
+        "$type": "number",
+        "$value": 400
       }
     },
     "light/base": {
+      "raw.border-width.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "raw.border-width.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
       "raw.color.brand.50": {
         "$type": "color",
         "$value": {
@@ -3698,6 +4500,54 @@
         },
         "hex": "#301D00"
       },
+      "raw.motion.duration.100": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.200": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.300": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.easing.100": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "raw.motion.easing.200": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "raw.motion.easing.300": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
       "raw.radius.100": {
         "$type": "dimension",
         "$value": {
@@ -3723,6 +4573,112 @@
         "$type": "dimension",
         "$value": {
           "value": 9999,
+          "unit": "px"
+        }
+      },
+      "raw.shadow.100": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.200": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.300": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.size.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
           "unit": "px"
         }
       },
@@ -3869,6 +4825,22 @@
       "raw.text.weight.semibold": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "raw.z-index.100": {
+        "$type": "number",
+        "$value": 100
+      },
+      "raw.z-index.200": {
+        "$type": "number",
+        "$value": 200
+      },
+      "raw.z-index.300": {
+        "$type": "number",
+        "$value": 300
+      },
+      "raw.z-index.400": {
+        "$type": "number",
+        "$value": 400
       },
       "semantic.color.action.ghost.bg": {
         "$type": "color",
@@ -4377,6 +5349,32 @@
         },
         "hex": "#989898"
       },
+      "semantic.color.text.link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.435,
+            0.175,
+            1.33
+          ],
+          "alpha": 1
+        },
+        "hex": "#96014B"
+      },
+      "semantic.color.text.link-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.36,
+            0.14,
+            1.33
+          ],
+          "alpha": 1
+        },
+        "hex": "#720638"
+      },
       "semantic.color.text.primary": {
         "$type": "color",
         "$value": {
@@ -4416,6 +5414,160 @@
         },
         "hex": "#989898"
       },
+      "semantic.elevation.modal": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.overlay": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.toast": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.icon.stroke-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "semantic.motion.duration.base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.easing.enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "semantic.motion.easing.exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "semantic.motion.easing.standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -4441,6 +5593,20 @@
         "$type": "dimension",
         "$value": {
           "value": 0,
+          "unit": "px"
+        }
+      },
+      "semantic.size.control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "semantic.size.indicator": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
           "unit": "px"
         }
       },
@@ -4681,9 +5847,39 @@
             "unit": "px"
           }
         }
+      },
+      "semantic.z-index.dropdown": {
+        "$type": "number",
+        "$value": 100
+      },
+      "semantic.z-index.overlay": {
+        "$type": "number",
+        "$value": 300
+      },
+      "semantic.z-index.sticky": {
+        "$type": "number",
+        "$value": 200
+      },
+      "semantic.z-index.toast": {
+        "$type": "number",
+        "$value": 400
       }
     },
     "light/zhixing": {
+      "raw.border-width.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        }
+      },
+      "raw.border-width.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
       "raw.color.brand.50": {
         "$type": "color",
         "$value": {
@@ -5256,6 +6452,54 @@
         },
         "hex": "#301D00"
       },
+      "raw.motion.duration.100": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.200": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.duration.300": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "raw.motion.easing.100": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "raw.motion.easing.200": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "raw.motion.easing.300": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
       "raw.radius.100": {
         "$type": "dimension",
         "$value": {
@@ -5281,6 +6525,112 @@
         "$type": "dimension",
         "$value": {
           "value": 9999,
+          "unit": "px"
+        }
+      },
+      "raw.shadow.100": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.200": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.shadow.300": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "raw.size.100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
           "unit": "px"
         }
       },
@@ -5427,6 +6777,22 @@
       "raw.text.weight.semibold": {
         "$type": "fontWeight",
         "$value": 600
+      },
+      "raw.z-index.100": {
+        "$type": "number",
+        "$value": 100
+      },
+      "raw.z-index.200": {
+        "$type": "number",
+        "$value": 200
+      },
+      "raw.z-index.300": {
+        "$type": "number",
+        "$value": 300
+      },
+      "raw.z-index.400": {
+        "$type": "number",
+        "$value": 400
       },
       "semantic.color.action.ghost.bg": {
         "$type": "color",
@@ -5935,6 +7301,32 @@
         },
         "hex": "#989898"
       },
+      "semantic.color.text.link": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.26,
+            0.09,
+            259.59
+          ],
+          "alpha": 1
+        },
+        "hex": "#05214E"
+      },
+      "semantic.color.text.link-hover": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.21,
+            0.073,
+            259.59
+          ],
+          "alpha": 1
+        },
+        "hex": "#031639"
+      },
       "semantic.color.text.primary": {
         "$type": "color",
         "$value": {
@@ -5974,6 +7366,160 @@
         },
         "hex": "#989898"
       },
+      "semantic.elevation.modal": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.12
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 8,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.overlay": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.08
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 8,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.elevation.toast": {
+        "$type": "shadow",
+        "$value": [
+          {
+            "color": {
+              "colorSpace": "oklch",
+              "components": [
+                0.2,
+                0,
+                0
+              ],
+              "alpha": 0.16
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 12,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 32,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            },
+            "inset": false
+          }
+        ]
+      },
+      "semantic.icon.stroke-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "semantic.motion.duration.base": {
+        "$type": "duration",
+        "$value": {
+          "value": 200,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.fast": {
+        "$type": "duration",
+        "$value": {
+          "value": 120,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.duration.slow": {
+        "$type": "duration",
+        "$value": {
+          "value": 320,
+          "unit": "ms"
+        }
+      },
+      "semantic.motion.easing.enter": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          0.2,
+          1
+        ]
+      },
+      "semantic.motion.easing.exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "semantic.motion.easing.standard": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -5999,6 +7545,20 @@
         "$type": "dimension",
         "$value": {
           "value": 0,
+          "unit": "px"
+        }
+      },
+      "semantic.size.control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "semantic.size.indicator": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
           "unit": "px"
         }
       },
@@ -6239,6 +7799,22 @@
             "unit": "px"
           }
         }
+      },
+      "semantic.z-index.dropdown": {
+        "$type": "number",
+        "$value": 100
+      },
+      "semantic.z-index.overlay": {
+        "$type": "number",
+        "$value": 300
+      },
+      "semantic.z-index.sticky": {
+        "$type": "number",
+        "$value": 200
+      },
+      "semantic.z-index.toast": {
+        "$type": "number",
+        "$value": 400
       }
     }
   }

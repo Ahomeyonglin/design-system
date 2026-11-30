@@ -1,0 +1,42 @@
+{
+  "name": "Divider",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "分隔线，用于分隔内容组；水平方向可带中间文字，垂直方向用于行内并列项之间。",
+  "whenToUse": [
+    "两组内容之间需要视觉分隔，但不需要容器边界。",
+    "行内并列项之间需要一条竖直分隔。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要用容器边界区分内容分组",
+      "use": "Card"
+    }
+  ],
+  "related": [
+    "Card",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "defaultValue": "\"horizontal\"",
+      "description": "分隔方向。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "分隔线中间的文字，仅在水平方向可用。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.subtle",
+    "semantic.color.text.secondary",
+    "semantic.space.inline.md",
+    "semantic.space.stack.md",
+    "semantic.text.body.sm"
+  ]
+}

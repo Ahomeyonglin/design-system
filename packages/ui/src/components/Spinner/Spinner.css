@@ -1,0 +1,30 @@
+.ds-spinner {
+  display: inline-flex;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-secondary);
+}
+
+.ds-spinner__ring {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-width: var(--semantic-icon-stroke-width);
+  border-style: solid;
+  border-color: currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--semantic-radius-pill);
+  animation: ds-spinner-rotate calc(var(--semantic-motion-duration-slow) * 2.5) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner__ring {
+    animation: none;
+  }
+}
+
+@keyframes ds-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

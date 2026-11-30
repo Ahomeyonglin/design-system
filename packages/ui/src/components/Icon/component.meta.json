@@ -1,0 +1,42 @@
+{
+  "name": "Icon",
+  "category": "icon",
+  "schemaVersion": 2,
+  "$description": "固定图标集：用 name 从预设集合选图标，不接受任意 SVG、路径或自定义形状；颜色跟随 currentColor，尺寸跟随字号。",
+  "whenToUse": [
+    "在按钮、标记或说明文字旁补充视觉线索。",
+    "需要与文字颜色一致的装饰性图形。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "图形需要承载点击操作，且没有文字说明",
+      "use": "Button"
+    },
+    {
+      "when": "需要表达状态语义并带底色",
+      "use": "Tag"
+    }
+  ],
+  "related": [
+    "Button",
+    "Tag",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "name",
+      "type": "IconName",
+      "required": true,
+      "description": "图标名，只能取固定集合中的值。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "可读名称；省略时图标对辅助技术隐藏，仅作装饰。"
+    }
+  ],
+  "tokens": [
+    "semantic.icon.stroke-width"
+  ]
+}

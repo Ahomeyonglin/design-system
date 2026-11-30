@@ -1,31 +1,57 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "generatedFrom": "src/components/*/component.meta.json",
   "components": [
     {
-      "id": "Badge",
-      "name": "Badge",
-      "category": "marker",
-      "importPath": "@ahomeyonglin/ui/Badge",
-      "$description": "用于表达状态或分类的静态标记。",
+      "id": "Alert",
+      "name": "Alert",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Alert",
+      "$description": "页内提示条，用 tone 表达信息、成功、警告或错误，可带说明与一个操作。",
+      "whenToUse": [
+        "需要在页面内解释当前状态或风险，并给出下一步操作。",
+        "表单或设置的错误摘要需要持续可见。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要一个状态标记，不需要说明与操作",
+          "use": "Tag"
+        }
+      ],
+      "related": [
+        "Button",
+        "Empty",
+        "Icon",
+        "Tag"
+      ],
       "props": [
         {
           "name": "tone",
-          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
           "required": false,
-          "defaultValue": "\"neutral\"",
-          "description": "状态语义。"
+          "defaultValue": "\"info\"",
+          "description": "提示语义；warning 与 danger 使用 alert 角色，其余使用 status。"
         },
         {
-          "name": "children",
+          "name": "title",
           "type": "ReactNode",
           "required": true,
-          "description": "标记文字。"
+          "description": "一句话说明当前状态。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充原因或解决方式。"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "与提示相关的操作插槽，通常放一个 Button。"
         }
       ],
       "tokens": [
-        "semantic.color.bg.subtle",
-        "semantic.color.border.default",
         "semantic.color.status.danger.bg",
         "semantic.color.status.danger.border",
         "semantic.color.status.danger.text",
@@ -38,10 +64,123 @@
         "semantic.color.status.warning.bg",
         "semantic.color.status.warning.border",
         "semantic.color.status.warning.text",
+        "semantic.radius.surface",
+        "semantic.space.inline.md",
+        "semantic.space.inset.md",
+        "semantic.space.stack.sm",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Avatar",
+      "name": "Avatar",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Avatar",
+      "$description": "用户或实体的头像，有图片时显示图片，没有图片或加载失败时用姓名首字回退。",
+      "whenToUse": [
+        "展示当前用户、成员或实体的头像。",
+        "没有图片时用姓名首字回退，避免空白占位。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "头像上需要叠加未读数量或红点",
+          "use": "Badge"
+        }
+      ],
+      "related": [
+        "Badge",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "description": "图片地址；为空或加载失败时用 name 首字回退。"
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "description": "图片替代文本；省略时使用 name。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "姓名或实体名，用于回退首字与可读名称。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.subtle",
+        "semantic.color.border.subtle",
         "semantic.color.text.secondary",
         "semantic.radius.pill",
-        "semantic.space.inline.sm",
-        "semantic.space.inset.sm",
+        "semantic.size.control",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Badge",
+      "name": "Badge",
+      "category": "marker",
+      "importPath": "@ahomeyonglin/ui/Badge",
+      "$description": "数字或红点角标，用于提示未读与待处理数量；只做数量提示，不承载状态文字。",
+      "whenToUse": [
+        "提示未读消息或待处理事项的数量。",
+        "只需要一个红点表示有更新，不必展示具体数量。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要展示状态文字或分类",
+          "use": "Tag"
+        }
+      ],
+      "related": [
+        "Icon",
+        "Tag"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"count\" | \"dot\"",
+          "required": false,
+          "defaultValue": "\"count\"",
+          "description": "角标形态：数字或纯红点。"
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "数字角标显示的数量；variant 为 count 时必填。"
+        },
+        {
+          "name": "maxCount",
+          "type": "number",
+          "required": false,
+          "defaultValue": "99",
+          "description": "数量上限，超过时显示为 maxCount+。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "可读说明，供辅助技术朗读，如「12 条未读消息」。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "可选锚点元素，角标定位到它的右上角。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.status.danger.bg",
+        "semantic.color.status.danger.text",
+        "semantic.radius.pill",
+        "semantic.size.indicator",
+        "semantic.space.inline.md",
         "semantic.text.label.md"
       ]
     },
@@ -51,6 +190,20 @@
       "category": "action",
       "importPath": "@ahomeyonglin/ui/Button",
       "$description": "触发操作的按钮，用 primary / secondary / ghost 表达操作优先级。",
+      "whenToUse": [
+        "触发提交、保存、删除等当前页内的动作。",
+        "对话框或表单底部的确认与取消。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是展示状态或分类，不需要点击",
+          "use": "Tag"
+        }
+      ],
+      "related": [
+        "Card",
+        "Text"
+      ],
       "props": [
         {
           "name": "variant",
@@ -106,8 +259,8 @@
         "semantic.color.border.focus",
         "semantic.color.text.disabled",
         "semantic.radius.control",
+        "semantic.size.control",
         "semantic.space.inset.lg",
-        "semantic.space.inset.sm",
         "semantic.text.label.md"
       ]
     },
@@ -117,6 +270,21 @@
       "category": "container",
       "importPath": "@ahomeyonglin/ui/Card",
       "$description": "带描边的容器，用于把相关内容聚合成一个独立区块。",
+      "whenToUse": [
+        "把同一主题的标题、说明与操作聚合成一个区块。",
+        "页面需要并列展示多个信息单元时。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只有一句说明文字，不需要容器边界",
+          "use": "Text"
+        }
+      ],
+      "related": [
+        "Button",
+        "Tag",
+        "Text"
+      ],
       "props": [
         {
           "name": "children",
@@ -133,11 +301,325 @@
       ]
     },
     {
+      "id": "Divider",
+      "name": "Divider",
+      "category": "layout",
+      "importPath": "@ahomeyonglin/ui/Divider",
+      "$description": "分隔线，用于分隔内容组；水平方向可带中间文字，垂直方向用于行内并列项之间。",
+      "whenToUse": [
+        "两组内容之间需要视觉分隔，但不需要容器边界。",
+        "行内并列项之间需要一条竖直分隔。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要用容器边界区分内容分组",
+          "use": "Card"
+        }
+      ],
+      "related": [
+        "Card",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "defaultValue": "\"horizontal\"",
+          "description": "分隔方向。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "分隔线中间的文字，仅在水平方向可用。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.subtle",
+        "semantic.color.text.secondary",
+        "semantic.space.inline.md",
+        "semantic.space.stack.md",
+        "semantic.text.body.sm"
+      ]
+    },
+    {
+      "id": "Empty",
+      "name": "Empty",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Empty",
+      "$description": "空状态占位，用标题、说明与一个操作告诉用户为什么没有内容、下一步做什么；不内置插画与文案。",
+      "whenToUse": [
+        "列表或表格没有数据，需要解释原因并给出下一步操作。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "内容仍在加载、还不能确定是否为空",
+          "use": "Spinner"
+        }
+      ],
+      "related": [
+        "Button",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false,
+          "description": "空状态标题；组件不提供默认文案。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充说明，解释为什么没有内容。"
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false,
+          "description": "下一步操作的插槽，通常放一个 Button。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.space.stack.lg",
+        "semantic.space.stack.sm",
+        "semantic.text.body.sm",
+        "semantic.text.heading.md"
+      ]
+    },
+    {
+      "id": "Icon",
+      "name": "Icon",
+      "category": "icon",
+      "importPath": "@ahomeyonglin/ui/Icon",
+      "$description": "固定图标集：用 name 从预设集合选图标，不接受任意 SVG、路径或自定义形状；颜色跟随 currentColor，尺寸跟随字号。",
+      "whenToUse": [
+        "在按钮、标记或说明文字旁补充视觉线索。",
+        "需要与文字颜色一致的装饰性图形。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "图形需要承载点击操作，且没有文字说明",
+          "use": "Button"
+        },
+        {
+          "when": "需要表达状态语义并带底色",
+          "use": "Tag"
+        }
+      ],
+      "related": [
+        "Button",
+        "Tag",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "required": true,
+          "description": "图标名，只能取固定集合中的值。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "可读名称；省略时图标对辅助技术隐藏，仅作装饰。"
+        }
+      ],
+      "tokens": [
+        "semantic.icon.stroke-width"
+      ]
+    },
+    {
+      "id": "Link",
+      "name": "Link",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Link",
+      "$description": "行内文字链接，用于页面跳转或外部地址；始终带下划线，不靠颜色单独表达可点击。",
+      "whenToUse": [
+        "在当前页内导航到另一个页面，或跳转到外部地址。",
+        "正文中需要引用可跳转的资源。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要触发当前页内的动作而不是跳转",
+          "use": "Button"
+        }
+      ],
+      "related": [
+        "Button",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": "跳转地址。"
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否为外部链接；为 true 时新标签页打开并加 rel 安全属性。"
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false,
+          "description": "点击回调，用于跳转前埋点或拦截。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "链接文字。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.focus",
+        "semantic.color.text.link",
+        "semantic.color.text.link-hover"
+      ]
+    },
+    {
+      "id": "Spinner",
+      "name": "Spinner",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Spinner",
+      "$description": "局部加载指示器，表示某块内容正在等待结果；不阻塞页面，也不改变已有内容宽度。",
+      "whenToUse": [
+        "局部内容正在加载，需要让用户知道仍在进行。",
+        "按钮、卡片等小范围内展示等待状态。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是列表为空或没有结果",
+          "use": "Empty"
+        }
+      ],
+      "related": [
+        "Button",
+        "Icon"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"加载中\"",
+          "description": "读屏文案，说明当前正在加载什么。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.text.secondary",
+        "semantic.icon.stroke-width",
+        "semantic.motion.duration.slow",
+        "semantic.radius.pill",
+        "semantic.size.control"
+      ]
+    },
+    {
+      "id": "Tag",
+      "name": "Tag",
+      "category": "marker",
+      "importPath": "@ahomeyonglin/ui/Tag",
+      "$description": "状态或分类标记，用 tone 表达语义；需要移除时可关闭。",
+      "whenToUse": [
+        "在列表、卡片或标题旁标注状态，如「已发布」「失败」。",
+        "用颜色传递成功、警告、危险等语义，但不需要点击。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "标记需要用户点击触发操作",
+          "use": "Button"
+        },
+        {
+          "when": "只需要提示未读数量或红点",
+          "use": "Badge"
+        }
+      ],
+      "related": [
+        "Button",
+        "Card",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "defaultValue": "\"neutral\"",
+          "description": "状态语义。"
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "显示移除按钮。"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false,
+          "description": "点击移除按钮时触发，移除动作由调用方处理。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "标记文字。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.subtle",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.status.danger.bg",
+        "semantic.color.status.danger.border",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.info.bg",
+        "semantic.color.status.info.border",
+        "semantic.color.status.info.text",
+        "semantic.color.status.success.bg",
+        "semantic.color.status.success.border",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.bg",
+        "semantic.color.status.warning.border",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.secondary",
+        "semantic.radius.pill",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
       "id": "Text",
       "name": "Text",
       "category": "text",
       "importPath": "@ahomeyonglin/ui/Text",
       "$description": "承载排版组合与文字颜色的文本单元，用于标题、正文、标签与代码；不负责布局。",
+      "whenToUse": [
+        "渲染标题、正文、标签或代码，需要统一排版组合。",
+        "需要 secondary / disabled 等文字层级时。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "文字本身就是可点击操作",
+          "use": "Button"
+        }
+      ],
+      "related": [
+        "Card",
+        "TextField"
+      ],
       "props": [
         {
           "name": "variant",
@@ -186,6 +668,20 @@
       "category": "form",
       "importPath": "@ahomeyonglin/ui/TextField",
       "$description": "带标签、帮助文本与错误提示的单行输入域，用于表单中的文本采集。",
+      "whenToUse": [
+        "采集单行文本，如名称、标题、邮箱。",
+        "需要标签、帮助文本与错误提示的标准表单字段。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "内容只读、不需要编辑",
+          "use": "Text"
+        }
+      ],
+      "related": [
+        "Button",
+        "Text"
+      ],
       "props": [
         {
           "name": "label",
@@ -269,8 +765,8 @@
         "semantic.color.text.primary",
         "semantic.color.text.tertiary",
         "semantic.radius.control",
+        "semantic.size.control",
         "semantic.space.inset.md",
-        "semantic.space.inset.sm",
         "semantic.space.stack.sm",
         "semantic.text.body.md",
         "semantic.text.body.sm",

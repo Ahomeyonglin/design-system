@@ -1,7 +1,22 @@
 {
   "name": "TextField",
   "category": "form",
+  "schemaVersion": 2,
   "$description": "带标签、帮助文本与错误提示的单行输入域，用于表单中的文本采集。",
+  "whenToUse": [
+    "采集单行文本，如名称、标题、邮箱。",
+    "需要标签、帮助文本与错误提示的标准表单字段。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "内容只读、不需要编辑",
+      "use": "Text"
+    }
+  ],
+  "related": [
+    "Button",
+    "Text"
+  ],
   "props": [
     {
       "name": "label",
@@ -86,8 +101,8 @@
     "semantic.color.text.tertiary",
     "semantic.radius.control",
     "semantic.space.inset.md",
-    "semantic.space.inset.sm",
     "semantic.space.stack.sm",
+    "semantic.size.control",
     "semantic.text.body.md",
     "semantic.text.body.sm",
     "semantic.text.label.md"

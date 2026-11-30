@@ -1,0 +1,47 @@
+{
+  "name": "Empty",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "空状态占位，用标题、说明与一个操作告诉用户为什么没有内容、下一步做什么；不内置插画与文案。",
+  "whenToUse": [
+    "列表或表格没有数据，需要解释原因并给出下一步操作。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "内容仍在加载、还不能确定是否为空",
+      "use": "Spinner"
+    }
+  ],
+  "related": [
+    "Button",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": "空状态标题；组件不提供默认文案。"
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "补充说明，解释为什么没有内容。"
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "下一步操作的插槽，通常放一个 Button。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.space.stack.lg",
+    "semantic.space.stack.sm",
+    "semantic.text.body.sm",
+    "semantic.text.heading.md"
+  ]
+}

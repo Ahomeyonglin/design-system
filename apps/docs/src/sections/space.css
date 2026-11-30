@@ -6,3 +6,55 @@
 .docs-panel h3 {
   margin-bottom: var(--semantic-space-stack-md);
 }
+
+.size-demo {
+  display: block;
+  width: var(--docs-size-demo-width);
+  height: var(--control-height);
+  background: var(--semantic-color-bg-subtle);
+  border: var(--docs-hairline) solid var(--semantic-color-border-default);
+}
+
+.elevation-demo {
+  display: block;
+  width: var(--docs-shadow-demo-size);
+  height: var(--docs-shadow-demo-size);
+  background: var(--semantic-color-bg-surface-raised);
+  box-shadow: var(--elevation);
+}
+
+.motion-demo {
+  position: relative;
+  display: block;
+  width: var(--docs-motion-track-width);
+  height: var(--docs-motion-dot-size);
+  background: var(--semantic-color-bg-subtle);
+}
+
+.motion-demo__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--docs-motion-dot-size);
+  height: var(--docs-motion-dot-size);
+  background: var(--semantic-color-action-primary-bg);
+  animation: motion-slide var(--duration, var(--semantic-motion-duration-base))
+    var(--easing, var(--semantic-motion-easing-standard)) infinite alternate;
+}
+
+@keyframes motion-slide {
+  from {
+    left: 0;
+  }
+
+  to {
+    left: calc(100% - var(--docs-motion-dot-size));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-demo__dot {
+    animation: none;
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Tag",
+  "category": "marker",
+  "schemaVersion": 2,
+  "$description": "状态或分类标记，用 tone 表达语义；需要移除时可关闭。",
+  "whenToUse": [
+    "在列表、卡片或标题旁标注状态，如「已发布」「失败」。",
+    "用颜色传递成功、警告、危险等语义，但不需要点击。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "标记需要用户点击触发操作",
+      "use": "Button"
+    },
+    {
+      "when": "只需要提示未读数量或红点",
+      "use": "Badge"
+    }
+  ],
+  "related": [
+    "Button",
+    "Card",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"neutral\"",
+      "description": "状态语义。"
+    },
+    {
+      "name": "closable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "显示移除按钮。"
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": "点击移除按钮时触发，移除动作由调用方处理。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "标记文字。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.status.danger.bg",
+    "semantic.color.status.danger.border",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.info.bg",
+    "semantic.color.status.info.border",
+    "semantic.color.status.info.text",
+    "semantic.color.status.success.bg",
+    "semantic.color.status.success.border",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.bg",
+    "semantic.color.status.warning.border",
+    "semantic.color.status.warning.text",
+    "semantic.color.text.secondary",
+    "semantic.radius.pill",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.sm",
+    "semantic.text.label.md"
+  ]
+}

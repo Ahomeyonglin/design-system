@@ -1,0 +1,23 @@
+.ds-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--semantic-space-stack-sm);
+  padding-block: var(--semantic-space-stack-lg);
+  text-align: center;
+}
+
+.ds-empty__title {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-heading-md-font-family);
+  font-size: var(--semantic-text-heading-md-font-size);
+  font-weight: var(--semantic-text-heading-md-font-weight);
+  line-height: var(--semantic-text-heading-md-line-height);
+}
+
+.ds-empty__description {
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}

@@ -38,6 +38,14 @@
         "disabled": {
           "$value": "{raw.color.neutral.600}",
           "$description": "禁用态文字。"
+        },
+        "link": {
+          "$value": "{raw.color.brand.300}",
+          "$description": "导航型链接文字。"
+        },
+        "link-hover": {
+          "$value": "{raw.color.brand.200}",
+          "$description": "链接悬停文字，提亮一档。"
         }
       },
       "border": {

@@ -26,7 +26,7 @@ export const PAGES: PageLink[] = [
   { name: 'overview', path: '/', title: '总览' },
   { name: 'color', path: '/color', title: '颜色' },
   { name: 'type', path: '/type', title: '排版' },
-  { name: 'space', path: '/space', title: '间距与圆角' },
+  { name: 'space', path: '/space', title: '间距、尺寸与动效' },
   { name: 'themes', path: '/themes', title: '主题与品牌' },
   { name: 'components', path: '/components', title: '组件地图' },
   { name: 'changelog', path: '/changelog', title: '变更记录', hidden: true },

@@ -1,0 +1,36 @@
+{
+  "name": "Spinner",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "局部加载指示器，表示某块内容正在等待结果；不阻塞页面，也不改变已有内容宽度。",
+  "whenToUse": [
+    "局部内容正在加载，需要让用户知道仍在进行。",
+    "按钮、卡片等小范围内展示等待状态。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是列表为空或没有结果",
+      "use": "Empty"
+    }
+  ],
+  "related": [
+    "Button",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"加载中\"",
+      "description": "读屏文案，说明当前正在加载什么。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.text.secondary",
+    "semantic.icon.stroke-width",
+    "semantic.motion.duration.slow",
+    "semantic.radius.pill",
+    "semantic.size.control"
+  ]
+}

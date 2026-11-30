@@ -21,14 +21,18 @@ description: 在 @ahomeyonglin/ui 中新增或修改组件时使用。规定检�
 
 1. 建目录 `src/components/<PascalCase>/`，只放三件套：
    - `<PascalCase>.tsx`：实现，顶部 `import './<PascalCase>.css'`。
-   - `<PascalCase>.css`：只引用 `--semantic-*` / `--comp-*`；边框与焦点轮廓的 1px / 2px 是唯一允许的字面量尺寸。
-   - `component.meta.json`：`name`、`category`、`$description`、`props`、`tokens`。
+   - `<PascalCase>.css`：只引用 `--semantic-*` / `--comp-*`；边框与焦点轮廓的 1px / 2px 是唯一允许的字面量尺寸（重置用的 `0` 除外）。
+   - `component.meta.json`：`name`、`category`、`schemaVersion`、`$description`、`whenToUse`、`whenNotToUse`、`related`、`props`、`tokens`。
 2. 实现规则：
-   - 不对外暴露 `className` / `style` / `size`；变体用语义化枚举 prop，样式用 `data-*` 属性选择器。
-   - 组件之间不互相 import；需要相同排版时直接消费同一批变量。
+   - 不对外暴露 `className` / `style`；变体用语义化枚举 prop，样式用 `data-*` 属性选择器。
+   - 控件高度统一 44px，映射 `semantic.size.control`；不暴露 `size`，不写像素高度。
+   - 可以单向消费已登记组件（见 ADR-0018）；共享逻辑与浮层定位、焦点管理、滚动锁定仍放 `src/lib`。
+   - 图标只用 `Icon` 的固定集合，组件内不自绘 SVG。
    - 不加载业务逻辑、不发请求、不内置文案。
 3. 在 `packages/ui/package.json` 的 `exports` 增加 `"./<PascalCase>"`：`types` 指向 `./dist/components/<PascalCase>/<PascalCase>.d.ts`，`default` 指向 `./dist/components/<PascalCase>/<PascalCase>.js`。
 4. 写 `component.meta.json`：
+   - `schemaVersion: 2`；必须有非空 `$description`、`whenToUse`、`whenNotToUse`、`related`。
+   - `whenToUse` 为非空字符串数组；`whenNotToUse` 每项含 `when` 与 `use`，`use` 必须指向已登记组件。
    - `props` 保持 API 表的声明顺序，每项含 `name`、`type`、`required`、`description`，有默认值才写 `defaultValue`。
    - `tokens` 列出实现真正消费的 token，前缀必须是 `semantic.` 或 `comp.`。
 5. 重新生成 registry：
@@ -55,6 +59,7 @@ description: 在 @ahomeyonglin/ui 中新增或修改组件时使用。规定检�
 | 改动 | 必须同步 | 破坏性判断 |
 | --- | --- | --- |
 | 新增可选 prop / 变体取值 | meta → registry | 非破坏性 |
+| 新增 `size` 或改变其取值集合 | meta → registry → 文档站 size 切换 | 取值改名属破坏性 |
 | 删除或重命名 prop / 变体取值 | meta → registry | 破坏性，需先确认并在提交说明中标注 |
 | 默认值变化 | meta → registry | 视为行为变更，需在提交说明中写明 |
 | 依赖 token 增删 | meta 的 `tokens` | 非破坏性，但需确认 token 真实存在 |

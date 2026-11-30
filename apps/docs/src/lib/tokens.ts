@@ -148,6 +148,92 @@ export function anchorOf(id: string): string {
   return id.replaceAll('.', '-');
 }
 
+const ELEVATION_ORDER = ['overlay', 'modal', 'toast'];
+const Z_INDEX_ORDER = ['dropdown', 'sticky', 'overlay', 'toast'];
+const MOTION_DURATION_ORDER = ['fast', 'base', 'slow'];
+const MOTION_EASING_ORDER = ['standard', 'enter', 'exit'];
+
+function orderedIds(
+  combination: Record<string, TokenEntry>,
+  prefix: string,
+  order: string[],
+): string[] {
+  return Object.keys(combination)
+    .filter((id) => id.startsWith(prefix))
+    .sort((a, b) => {
+      const rank = (id: string) => {
+        const index = order.indexOf(id.slice(prefix.length));
+        return index === -1 ? order.length : index;
+      };
+      return rank(a) - rank(b) || naturalSort(a, b);
+    });
+}
+
+export function sizeTokens(combination: Record<string, TokenEntry>): DimensionToken[] {
+  const id = 'semantic.size.control';
+  const token = combination[id];
+  if (!token) {
+    return [];
+  }
+  return [
+    {
+      id,
+      description: token.$description ?? '',
+      value: token.$value as DimensionValue,
+    },
+  ];
+}
+
+export interface SimpleToken {
+  id: string;
+  description: string;
+}
+
+export function elevationTokens(combination: Record<string, TokenEntry>): SimpleToken[] {
+  return orderedIds(combination, 'semantic.elevation.', ELEVATION_ORDER).map((id) => ({
+    id,
+    description: combination[id].$description ?? '',
+  }));
+}
+
+export interface NumberToken extends SimpleToken {
+  value: number;
+}
+
+export function zIndexTokens(combination: Record<string, TokenEntry>): NumberToken[] {
+  return orderedIds(combination, 'semantic.z-index.', Z_INDEX_ORDER).map((id) => ({
+    id,
+    description: combination[id].$description ?? '',
+    value: combination[id].$value as number,
+  }));
+}
+
+export function motionDurationTokens(
+  combination: Record<string, TokenEntry>,
+): DimensionToken[] {
+  return orderedIds(combination, 'semantic.motion.duration.', MOTION_DURATION_ORDER).map((id) => ({
+    id,
+    description: combination[id].$description ?? '',
+    value: combination[id].$value as DimensionValue,
+  }));
+}
+
+export interface EasingToken extends SimpleToken {
+  value: number[];
+}
+
+export function motionEasingTokens(combination: Record<string, TokenEntry>): EasingToken[] {
+  return orderedIds(combination, 'semantic.motion.easing.', MOTION_EASING_ORDER).map((id) => ({
+    id,
+    description: combination[id].$description ?? '',
+    value: combination[id].$value as number[],
+  }));
+}
+
+export function formatCubicBezier(value: number[]): string {
+  return `cubic-bezier(${value.join(', ')})`;
+}
+
 export interface TokenLink {
   path: string;
   anchor: string;
@@ -160,7 +246,14 @@ export function tokenLink(id: string): TokenLink | null {
   if (id.startsWith('semantic.text.')) {
     return { path: '/type', anchor: anchorOf(id) };
   }
-  if (id.startsWith('semantic.space.') || id.startsWith('semantic.radius.')) {
+  if (
+    id.startsWith('semantic.space.') ||
+    id.startsWith('semantic.radius.') ||
+    id.startsWith('semantic.size.') ||
+    id.startsWith('semantic.elevation.') ||
+    id.startsWith('semantic.z-index.') ||
+    id.startsWith('semantic.motion.')
+  ) {
     return { path: '/space', anchor: anchorOf(id) };
   }
   return null;

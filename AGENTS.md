@@ -33,6 +33,8 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 
 **第二品牌 zhixing 已接入**：品牌级暗色语义覆盖（dark 下 `action.primary` 使用品牌 400/500），规格见 `specs/2026-11-23-second-brand/`，决策见 ADR-0016 / ADR-0017。
 
+**S5 组件全面化进行中**：目标是对标 Ant Design / TDesign 的通用组件覆盖（约 60 个，排除移动端、强业务与纯装饰组件），分六批交付；允许按规格先于页面需求建设组件，但组件内部仍禁止预埋参数。规格见 `specs/2026-11-30-component-expansion/`。
+
 因此：
 
 - 包内脚本以各 `package.json` 为准，不要发明脚本名。
@@ -49,6 +51,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 | `pnpm --filter @ahomeyonglin/tokens test` | 快照 + 色域 + 违规 fixture | 可用 |
 | `pnpm --filter @ahomeyonglin/ui build:registry` | 聚合 `registry.json` | 可用 |
 | `pnpm --filter @ahomeyonglin/ui build` | 生成组件产物（JS / `.d.ts` / CSS） | 可用 |
+| `pnpm --filter @ahomeyonglin/ui test` | 组件 lint fixture 与单元测试 | 可用 |
 | `pnpm --filter @ahomeyonglin/docs dev` | 启动文档站 | 可用 |
 | `pnpm --filter @ahomeyonglin/docs lint` | 文档站硬编码、raw 与布局尺寸检查 | 可用 |
 | `pnpm --filter @ahomeyonglin/docs test` | 路由、支持矩阵与 lint fixture | 可用 |
@@ -69,7 +72,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 4. **禁止手改生成物**：`packages/tokens/dist/**`、`packages/ui/registry.json` 一律由脚本产出。
 5. **禁止臆造组件**：页面或组件里只能使用 `registry.json` 中已存在的组件。
 6. **token 名即 API**：重命名属于破坏性变更，必须走 `$deprecated` 过渡，不能直接改名删旧。
-7. **不为未来预留抽象**：不要加「以后可能用到」的参数、配置项或空实现。
+7. **组件覆盖面由规格决定，单个组件禁止预埋 API**：允许按 `specs/` 的组件范围规格先于页面需求建设组件；但单个组件内不得添加没有真实使用方的参数、变体取值或空实现。
 8. **`CHANGELOG.md` 的 `[Unreleased]` 禁止手改**：只能由 `pnpm changelog:write` 生成，`--check` 在 CI 中拦截过期。
 9. **提交标题必须符合 `type(scope): 描述`**：type 与 scope 取值见 `specs/2026-11-20-governance/requirements.md`；允许中文描述。
 10. **版本号只能由 `pnpm release:prepare` 修改**：根与三个包锁步同版本，禁止手改 `version` 或手写版本区块。
@@ -89,6 +92,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 | 删除 token | 确认最近 `v*` tag 中该 token 已带 `$deprecated`，否则移除门禁测试失败 |
 | 品牌色阶 / `overrides` | 重新构建 + 更新快照；确认 `brand-*.css` 与文档站 `main.tsx` 引入同步 |
 | 组件实现 | 重新生成 `registry.json` 并一并提交；发布前跑 `ui build` 确认产物 |
+| 新增组件 | 同步 `exports`、`registry.json`、meta 三段说明与文档站预览映射；组件地图缺预览视为未完成 |
 | 组件 props / 变体 | 同步 `component.meta.json`；用法属于 `registry.json` 与 meta，不写进 `AGENTS.md` |
 | 阶段状态 / 包名 / 发布方式 / 文档站 URL | 审计 `README.md`、`specs/roadmap.md` 与 `.trae/skills/` 中的相关陈述；易变事实只在一处定义，其余引用 |
 

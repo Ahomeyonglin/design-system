@@ -1,30 +1,22 @@
 import { useState } from 'react';
-import { Badge, type BadgeTone } from '@ahomeyonglin/ui/Badge';
+import type { ReactNode } from 'react';
+import { Tag, type TagTone } from '@ahomeyonglin/ui/Tag';
+import { Badge, type BadgeVariant } from '@ahomeyonglin/ui/Badge';
+import { Alert, type AlertTone } from '@ahomeyonglin/ui/Alert';
+import { Avatar } from '@ahomeyonglin/ui/Avatar';
 import { Button, type ButtonVariant } from '@ahomeyonglin/ui/Button';
 import { Card } from '@ahomeyonglin/ui/Card';
+import { Divider } from '@ahomeyonglin/ui/Divider';
+import { Empty } from '@ahomeyonglin/ui/Empty';
+import { Spinner } from '@ahomeyonglin/ui/Spinner';
+import { Icon, type IconName } from '@ahomeyonglin/ui/Icon';
+import { Link } from '@ahomeyonglin/ui/Link';
 import { Text, type TextTone, type TextVariant } from '@ahomeyonglin/ui/Text';
 import { TextField } from '@ahomeyonglin/ui/TextField';
+import { PREVIEW_IDS, type PreviewId, type PreviewState } from './preview-registry';
 
-export interface PreviewState {
-  variant?: string;
-  tone?: string;
-  disabled?: boolean;
-  state?: string;
-}
-
-const PREVIEW_IDS = ['Badge', 'Button', 'Card', 'Text', 'TextField'];
-
-const PREVIEW_STATES: Record<string, string[]> = {
-  TextField: ['default', 'error', 'disabled'],
-};
-
-export function hasPreview(id: string): boolean {
-  return PREVIEW_IDS.includes(id);
-}
-
-export function previewStates(id: string): string[] {
-  return PREVIEW_STATES[id] ?? [];
-}
+export type { PreviewState } from './preview-registry';
+export { previewStates } from './preview-registry';
 
 function TextPreview({ state }: { state: PreviewState }) {
   return (
@@ -40,7 +32,10 @@ function TextPreview({ state }: { state: PreviewState }) {
 
 function ButtonPreview({ state }: { state: PreviewState }) {
   return (
-    <Button variant={(state.variant ?? 'primary') as ButtonVariant} disabled={state.disabled}>
+    <Button
+      variant={(state.variant ?? 'primary') as ButtonVariant}
+      disabled={state.disabled}
+    >
       保存
     </Button>
   );
@@ -75,23 +70,111 @@ function CardPreview() {
   );
 }
 
+function TagPreview({ state }: { state: PreviewState }) {
+  const [removed, setRemoved] = useState(false);
+  const tone = (state.tone ?? 'neutral') as TagTone;
+
+  if (removed) {
+    return <Tag tone="neutral">已移除</Tag>;
+  }
+
+  return (
+    <>
+      <Tag tone={tone}>状态</Tag>{' '}
+      <Tag tone={tone} closable onClose={() => setRemoved(true)}>
+        可移除
+      </Tag>
+    </>
+  );
+}
+
 function BadgePreview({ state }: { state: PreviewState }) {
-  return <Badge tone={(state.tone ?? 'neutral') as BadgeTone}>状态</Badge>;
+  const variant = (state.variant ?? 'count') as BadgeVariant;
+
+  return variant === 'dot' ? (
+    <Badge variant="dot" label="有新消息">
+      <Icon name="calendar" />
+    </Badge>
+  ) : (
+    <Badge count={12} maxCount={99} label="12 条未读消息">
+      <Icon name="calendar" />
+    </Badge>
+  );
+}
+
+function IconPreview({ state }: { state: PreviewState }) {  return (
+    <Text as="p" variant="body.md">
+      <Icon name={(state.variant ?? 'check') as IconName} label="已完成" /> 已保存
+    </Text>
+  );
+}
+
+function LinkPreview() {
+  return (
+    <Text as="p" variant="body.md">
+      <Link href="#link-preview">查看详情</Link>
+      {' · '}
+      <Link href="https://example.com" external>
+        外部文档
+      </Link>
+    </Text>
+  );
+}
+
+function DividerPreview() {
+  return <Divider>或</Divider>;
+}
+
+function AvatarPreview() {
+  return <Avatar name="林一" />;
+}
+
+function EmptyPreview() {
+  return (
+    <Empty
+      title="暂无项目"
+      description="创建第一个项目后会显示在这里。"
+      action={<Button>新建项目</Button>}
+    />
+  );
+}
+
+function AlertPreview({ state }: { state: PreviewState }) {
+  return (
+    <Alert
+      tone={(state.tone ?? 'info') as AlertTone}
+      title="请检查输入内容"
+      description="有 2 个字段需要修正后才能继续。"
+      action={<Button variant="ghost">查看详情</Button>}
+    />
+  );
+}
+
+function SpinnerPreview() {
+  return <Spinner />;
+}
+
+const PREVIEW_MAP: Record<PreviewId, (state: PreviewState) => ReactNode> = {
+  Alert: (state) => <AlertPreview state={state} />,
+  Avatar: () => <AvatarPreview />,
+  Badge: (state) => <BadgePreview state={state} />,
+  Divider: () => <DividerPreview />,
+  Empty: () => <EmptyPreview />,
+  Link: () => <LinkPreview />,
+  Spinner: () => <SpinnerPreview />,
+  Tag: (state) => <TagPreview state={state} />,
+  Button: (state) => <ButtonPreview state={state} />,
+  Card: () => <CardPreview />,
+  Icon: (state) => <IconPreview state={state} />,
+  Text: (state) => <TextPreview state={state} />,
+  TextField: (state) => <TextFieldPreview state={state} />,
+};
+
+export function hasPreview(id: string): boolean {
+  return PREVIEW_IDS.includes(id as PreviewId);
 }
 
 export function ComponentPreview({ id, state = {} }: { id: string; state?: PreviewState }) {
-  switch (id) {
-    case 'Text':
-      return <TextPreview state={state} />;
-    case 'Button':
-      return <ButtonPreview state={state} />;
-    case 'TextField':
-      return <TextFieldPreview state={state} />;
-    case 'Card':
-      return <CardPreview />;
-    case 'Badge':
-      return <BadgePreview state={state} />;
-    default:
-      return null;
-  }
+  const render = PREVIEW_MAP[id as PreviewId];
+  return render ? render(state) : null;
 }

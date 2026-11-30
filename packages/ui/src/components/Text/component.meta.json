@@ -1,7 +1,22 @@
 {
   "name": "Text",
   "category": "text",
+  "schemaVersion": 2,
   "$description": "承载排版组合与文字颜色的文本单元，用于标题、正文、标签与代码；不负责布局。",
+  "whenToUse": [
+    "渲染标题、正文、标签或代码，需要统一排版组合。",
+    "需要 secondary / disabled 等文字层级时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "文字本身就是可点击操作",
+      "use": "Button"
+    }
+  ],
+  "related": [
+    "Card",
+    "TextField"
+  ],
   "props": [
     {
       "name": "variant",

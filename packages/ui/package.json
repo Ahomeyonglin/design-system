@@ -12,9 +12,29 @@
     "AGENTS.md"
   ],
   "exports": {
+    "./Alert": {
+      "types": "./dist/components/Alert/Alert.d.ts",
+      "default": "./dist/components/Alert/Alert.js"
+    },
+    "./Avatar": {
+      "types": "./dist/components/Avatar/Avatar.d.ts",
+      "default": "./dist/components/Avatar/Avatar.js"
+    },
     "./Badge": {
       "types": "./dist/components/Badge/Badge.d.ts",
       "default": "./dist/components/Badge/Badge.js"
+    },
+    "./Link": {
+      "types": "./dist/components/Link/Link.d.ts",
+      "default": "./dist/components/Link/Link.js"
+    },
+    "./Spinner": {
+      "types": "./dist/components/Spinner/Spinner.d.ts",
+      "default": "./dist/components/Spinner/Spinner.js"
+    },
+    "./Tag": {
+      "types": "./dist/components/Tag/Tag.d.ts",
+      "default": "./dist/components/Tag/Tag.js"
     },
     "./Button": {
       "types": "./dist/components/Button/Button.d.ts",
@@ -23,6 +43,18 @@
     "./Card": {
       "types": "./dist/components/Card/Card.d.ts",
       "default": "./dist/components/Card/Card.js"
+    },
+    "./Divider": {
+      "types": "./dist/components/Divider/Divider.d.ts",
+      "default": "./dist/components/Divider/Divider.js"
+    },
+    "./Empty": {
+      "types": "./dist/components/Empty/Empty.d.ts",
+      "default": "./dist/components/Empty/Empty.js"
+    },
+    "./Icon": {
+      "types": "./dist/components/Icon/Icon.d.ts",
+      "default": "./dist/components/Icon/Icon.js"
     },
     "./Text": {
       "types": "./dist/components/Text/Text.d.ts",
@@ -49,11 +81,17 @@
     "test": "node --test --test-concurrency=1 tests/"
   },
   "peerDependencies": {
-    "react": "^19"
+    "react": "^19",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@floating-ui/react": "0.27.20"
   }
 }

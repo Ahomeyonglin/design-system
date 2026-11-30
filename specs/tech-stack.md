@@ -1,6 +1,6 @@
 # Tech Stack — 技术与规范约束
 
-> 状态：已确认 v1.0 · 最后更新 2026-11-24
+> 状态：已确认 v1.1 · 最后更新 2026-11-30
 > 本文件定义「用什么做、怎么做才合规」。所有条目均已确认，无待确认项；新增选型需先在此登记并确认，再写实现代码。
 
 ## 1. 总览
@@ -17,6 +17,7 @@
 | 组件元数据 | 每组件 `component.meta.json` → 聚合 `registry.json` | 已定 |
 | 文档站框架 | Vite + React + TS | 已定（2026-11-16） |
 | 样式方案 | 原生 CSS + `--semantic-*` 变量，不引入 Tailwind | 已定（2026-11-19） |
+| 第三方依赖 | 仅 headless 能力库：`@floating-ui/react@0.27.20`、`date-fns@4.4.0`，不引入带样式的 UI 库 | 已定（2026-11-30） |
 
 ## 2. 仓库与包管理
 
@@ -94,6 +95,12 @@ src/components/<PascalCase>/
 ```
 
 - 组件只消费 `semantic` / `comp` token，禁止直接引用 `raw`（原始值）层。
+- 控件高度统一 44px，映射 `semantic.size.control`；组件不暴露 `size`，不写像素高度。
+- 控件高度不得低于 44px（WCAG 2.5.5 目标尺寸）：当前唯一档为 44px；新增交互控件同样遵守该下限。
+- 图标统一来自 `Icon` 的固定图标集，组件内不自绘 SVG。
+- 允许的第三方依赖只有 headless 能力库：`@floating-ui/react@0.27.20` 负责浮层定位，`date-fns@4.4.0` 负责日期计算；样式与交互组件本体必须自建。
+- 依赖版本必须精确锁定（不写 `^` / `~`）；`@floating-ui/react` 已装入 `packages/ui`，`date-fns` 在批次 5 接入时再装。
+- 禁止引入 Ant Design、MUI、Radix Themes 等带样式的 UI 组件库；新增 headless 依赖须先在本文件登记。
 - `registry.json` 由脚本聚合生成：固定字段、固定排序，保证 diff 稳定。
 - `packages/ui/AGENTS.md` 写明「怎么用这套组件」，与 registry 互为索引。
 
@@ -110,7 +117,7 @@ src/components/<PascalCase>/
 | `/` | 总览：版本、token 与组件数量、支持矩阵摘要、最近变更 | S3 |
 | `/color` | 颜色 | S1 |
 | `/type` | 字号与文本样式 | S3 |
-| `/space` | 间距与尺寸 | S3 |
+| `/space` | 间距、尺寸与动效 | S3 |
 | `/themes` | 主题 × 品牌矩阵 | S3 |
 | `/components` | 组件地图，由 registry 渲染 | S3 |
 | `/components/<name>` | 组件详情 | S3 |
@@ -169,6 +176,7 @@ src/components/<PascalCase>/
 4. 在组件里写死间距、圆角、字号（必须走变量）。
 5. 用缩写造 token 名（除固定的 `bg` 外，`clr`、`sp`、`fs` 之类一律禁止）。
 6. 手改 `CHANGELOG.md` 的 `[Unreleased]` 区块；只能由 `pnpm changelog:write` 生成。
+7. 引入带样式的 UI 组件库；headless 依赖只允许本文件登记过的包。
 
 ## 8. 已确认
 

@@ -42,7 +42,7 @@ function withTokenFixture(entries) {
   return { file, cleanup: () => rmSync(workDir, { recursive: true, force: true }) };
 }
 
-test('R5 正例：现有五个组件通过 lint', () => {
+test('R5 正例：现有组件通过 lint', () => {
   const result = runLint();
   assert.equal(result.code, 0, result.output);
   assert.match(result.output, /组件 lint 通过/);
@@ -82,6 +82,25 @@ test('R5 反例：写死 padding 失败', () => {
   assert.match(result.output, /写死间距/);
 });
 
+test('R5 正例：零值间距不属于写死间距', () => {
+  const result = runLint((src) => {
+    append(join(src, 'components/Card/Card.css'), '\n.probe {\n  padding: 0;\n}\n');
+  });
+  assert.equal(result.code, 0, result.output);
+});
+
+test('R5 反例：出现 data-size 直接失败', () => {
+  const result = runLint((src) => {
+    append(
+      join(src, 'components/Button/Button.css'),
+      "\n.probe[data-size='small'] {\n  block-size: var(--semantic-size-control);\n}\n",
+    );
+  });
+  assert.notEqual(result.code, 0);
+  assert.match(result.output, /Button\.css:\d+/);
+  assert.match(result.output, /禁止使用 data-size/);
+});
+
 test('R5 反例：内联 style 失败', () => {
   const result = runLint((src) => {
     append(join(src, 'components/Text/Text.tsx'), '\nexport const probe = <span style={{}} />;\n');
@@ -108,7 +127,7 @@ test('R5 反例：props 含 className 失败', () => {
 
 test('R5 反例：meta 缺字段失败', () => {
   const result = runLint((src) => {
-    const file = join(src, 'components/Badge/component.meta.json');
+    const file = join(src, 'components/Tag/component.meta.json');
     writeFileSync(
       file,
       readFileSync(file, 'utf8').replace(/\n\s*"\$description": "[^"]*",/, ''),
@@ -121,7 +140,7 @@ test('R5 反例：meta 缺字段失败', () => {
 
 test('R5 反例：meta token 前缀非法失败', () => {
   const result = runLint((src) => {
-    const file = join(src, 'components/Badge/component.meta.json');
+    const file = join(src, 'components/Tag/component.meta.json');
     writeFileSync(
       file,
       readFileSync(file, 'utf8').replace('"semantic.color.bg.subtle"', '"raw.color.bg.subtle"'),
@@ -133,10 +152,10 @@ test('R5 反例：meta token 前缀非法失败', () => {
 
 test('R5 反例：组件目录缺三件套失败', () => {
   const result = runLint((src) => {
-    unlinkSync(join(src, 'components/Badge/Badge.css'));
+    unlinkSync(join(src, 'components/Tag/Tag.css'));
   });
   assert.notEqual(result.code, 0);
-  assert.match(result.output, /Badge\.css/);
+  assert.match(result.output, /Tag\.css/);
   assert.match(result.output, /缺少/);
 });
 
@@ -219,7 +238,7 @@ test('R6 反例：meta 声明已弃用 token 失败', () => {
   try {
     const result = runLint(undefined, { UI_TOKENS_JSON: tokens.file });
     assert.notEqual(result.code, 0);
-    assert.match(result.output, /Badge\/component\.meta\.json:\d+/);
+    assert.match(result.output, /Tag\/component\.meta\.json:\d+/);
     assert.match(result.output, /含已弃用 token semantic\.color\.bg\.subtle/);
   } finally {
     tokens.cleanup();

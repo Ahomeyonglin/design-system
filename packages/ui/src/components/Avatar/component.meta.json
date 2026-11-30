@@ -1,0 +1,48 @@
+{
+  "name": "Avatar",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "用户或实体的头像，有图片时显示图片，没有图片或加载失败时用姓名首字回退。",
+  "whenToUse": [
+    "展示当前用户、成员或实体的头像。",
+    "没有图片时用姓名首字回退，避免空白占位。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "头像上需要叠加未读数量或红点",
+      "use": "Badge"
+    }
+  ],
+  "related": [
+    "Badge",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "图片地址；为空或加载失败时用 name 首字回退。"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "required": false,
+      "description": "图片替代文本；省略时使用 name。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "姓名或实体名，用于回退首字与可读名称。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.color.border.subtle",
+    "semantic.color.text.secondary",
+    "semantic.radius.pill",
+    "semantic.size.control",
+    "semantic.text.label.md"
+  ]
+}

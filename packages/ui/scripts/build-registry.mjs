@@ -24,6 +24,9 @@ const components = readdirSync(componentsDir, { withFileTypes: true })
       category: meta.category,
       importPath: `@ahomeyonglin/ui/${id}`,
       $description: meta.$description,
+      whenToUse: meta.whenToUse,
+      whenNotToUse: meta.whenNotToUse,
+      related: meta.related,
       props: meta.props.map((prop) => {
         const entry = {
           name: prop.name,
@@ -42,7 +45,7 @@ const components = readdirSync(componentsDir, { withFileTypes: true })
   .sort((a, b) => byText(a.id, b.id));
 
 const registry = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   generatedFrom: 'src/components/*/component.meta.json',
   components,
 };

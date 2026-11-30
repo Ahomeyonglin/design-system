@@ -162,6 +162,31 @@ function formatDimension(value) {
   return `${value.value}${value.unit}`;
 }
 
+/** DTCG shadow → CSS box-shadow；color 用 hex 回退，与颜色产物保持一致 */
+function formatShadow(value) {
+  const layers = Array.isArray(value) ? value : [value];
+  return layers
+    .map((layer) => {
+      const color = typeof layer.color === 'string' ? layer.color : colorToHex(layer.color);
+      return [
+        layer.inset ? 'inset' : undefined,
+        formatDimension(layer.offsetX),
+        formatDimension(layer.offsetY),
+        formatDimension(layer.blur),
+        formatDimension(layer.spread),
+        color,
+      ]
+        .filter(Boolean)
+        .join(' ');
+    })
+    .join(', ');
+}
+
+/** DTCG cubicBezier → CSS cubic-bezier() */
+function formatCubicBezier(value) {
+  return `cubic-bezier(${value.join(', ')})`;
+}
+
 const GENERIC_FAMILIES = new Set([
   'serif',
   'sans-serif',
@@ -213,7 +238,15 @@ function declarations(id, token, { honorAliases }) {
       return [`${cssVar(id)}: ${colorToHex(token.$value)};`];
     case 'dimension':
       return [`${cssVar(id)}: ${formatDimension(token.$value)};`];
+    case 'duration':
+      return [`${cssVar(id)}: ${formatDimension(token.$value)};`];
+    case 'cubicBezier':
+      return [`${cssVar(id)}: ${formatCubicBezier(token.$value)};`];
+    case 'shadow':
+      return [`${cssVar(id)}: ${formatShadow(token.$value)};`];
     case 'fontWeight':
+      return [`${cssVar(id)}: ${token.$value};`];
+    case 'number':
       return [`${cssVar(id)}: ${token.$value};`];
     case 'fontFamily':
       return [`${cssVar(id)}: ${formatFontFamily(token.$value)};`];

@@ -1,0 +1,69 @@
+{
+  "name": "Alert",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "页内提示条，用 tone 表达信息、成功、警告或错误，可带说明与一个操作。",
+  "whenToUse": [
+    "需要在页面内解释当前状态或风险，并给出下一步操作。",
+    "表单或设置的错误摘要需要持续可见。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需要一个状态标记，不需要说明与操作",
+      "use": "Tag"
+    }
+  ],
+  "related": [
+    "Button",
+    "Empty",
+    "Icon",
+    "Tag"
+  ],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"info\"",
+      "description": "提示语义；warning 与 danger 使用 alert 角色，其余使用 status。"
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "一句话说明当前状态。"
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "补充原因或解决方式。"
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "与提示相关的操作插槽，通常放一个 Button。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.status.danger.bg",
+    "semantic.color.status.danger.border",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.info.bg",
+    "semantic.color.status.info.border",
+    "semantic.color.status.info.text",
+    "semantic.color.status.success.bg",
+    "semantic.color.status.success.border",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.bg",
+    "semantic.color.status.warning.border",
+    "semantic.color.status.warning.text",
+    "semantic.radius.surface",
+    "semantic.space.inline.md",
+    "semantic.space.inset.md",
+    "semantic.space.stack.sm",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

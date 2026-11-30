@@ -18,6 +18,10 @@
   --docs-checker-size: 12px;
   --docs-demo-block: 16px;
   --docs-space-demo-width: 160px;
+  --docs-size-demo-width: 160px;
+  --docs-shadow-demo-size: 72px;
+  --docs-motion-track-width: 160px;
+  --docs-motion-dot-size: 12px;
   --docs-type-measure: 320px;
   --docs-preview-min: 220px;
   --docs-preview-height: 120px;

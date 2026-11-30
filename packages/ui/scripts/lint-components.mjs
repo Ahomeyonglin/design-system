@@ -27,6 +27,7 @@ const COLOR_FUNCTION = /\b(?:rgba?|hsla?|oklch)\(/i;
 const RAW_VAR = /--raw-/;
 const RAW_PATH = /(?<![\w-])raw\./;
 const TYPOGRAPHY_VAR_SUFFIXES = ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'];
+const DATA_SIZE = /data-size\s*=\s*['"]([^'"]+)['"]/g;
 const tokensJsonPath = process.env.UI_TOKENS_JSON
   ? resolve(process.env.UI_TOKENS_JSON)
   : join(root, '../../packages/tokens/dist/tokens.json');
@@ -148,11 +149,21 @@ function scanFile(path) {
     if (!SPACING_PROPS.has(property)) {
       return;
     }
-    const remainder = declaration[2].replace(/var\(--[\w-]+\)/g, '');
+    const remainder = declaration[2].replace(/var\(--[\w-]+\)/g, '').replace(/(?<![\w.])0(?![\w.])/g, '');
     if (/[\w.#%-]/.test(remainder)) {
       report(rel, lineNumber, `写死间距或字号：${property}: ${declaration[2].trim()}，请改用 --semantic-* 变量`);
     }
   });
+
+  for (const [index, rawLine] of text.split('\n').entries()) {
+    for (const match of rawLine.matchAll(DATA_SIZE)) {
+      report(
+        rel,
+        index + 1,
+        `组件不暴露 size，禁止使用 data-size，发现 ${match[1]}`,
+      );
+    }
+  }
 }
 
 let componentCount = 0;
@@ -161,6 +172,12 @@ if (!existsSync(componentsDir)) {
   console.error(`找不到组件目录：${componentsDir}`);
   process.exit(1);
 }
+
+const componentIds = new Set(
+  readdirSync(componentsDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name),
+);
 
 for (const entry of readdirSync(componentsDir, { withFileTypes: true })) {
   if (!entry.isDirectory()) {
@@ -223,6 +240,46 @@ for (const entry of readdirSync(componentsDir, { withFileTypes: true })) {
       }
       if (missingFields.length > 0) {
         report(metaRel, lineOf(metaText, 'props'), `props[${index}] 缺少或错误：${missingFields.join('、')}`);
+      }
+    });
+  }
+
+  if (meta.schemaVersion !== 2) {
+    report(metaRel, lineOf(metaText, 'schemaVersion'), 'meta 缺少 schemaVersion: 2');
+  }
+
+  if (!Array.isArray(meta.whenToUse) || meta.whenToUse.length === 0) {
+    report(metaRel, lineOf(metaText, 'whenToUse'), 'whenToUse 必须是非空字符串数组');
+  } else {
+    meta.whenToUse.forEach((item, index) => {
+      if (typeof item !== 'string' || item.trim() === '') {
+        report(metaRel, lineOf(metaText, 'whenToUse'), `whenToUse[${index}] 必须是非空字符串`);
+      }
+    });
+  }
+
+  if (!Array.isArray(meta.whenNotToUse)) {
+    report(metaRel, lineOf(metaText, 'whenNotToUse'), 'whenNotToUse 必须是数组');
+  } else {
+    meta.whenNotToUse.forEach((item, index) => {
+      const where = `whenNotToUse[${index}]`;
+      if (!item || typeof item.when !== 'string' || item.when.trim() === '') {
+        report(metaRel, lineOf(metaText, 'whenNotToUse'), `${where} 缺少非空 when`);
+      }
+      if (!item || typeof item.use !== 'string' || item.use.trim() === '') {
+        report(metaRel, lineOf(metaText, 'whenNotToUse'), `${where} 缺少非空 use`);
+      } else if (!componentIds.has(item.use)) {
+        report(metaRel, lineOf(metaText, item.use), `${where}.use 指向不存在的组件 ${item.use}`);
+      }
+    });
+  }
+
+  if (!Array.isArray(meta.related)) {
+    report(metaRel, lineOf(metaText, 'related'), 'related 必须是数组');
+  } else {
+    meta.related.forEach((relatedId) => {
+      if (typeof relatedId !== 'string' || !componentIds.has(relatedId)) {
+        report(metaRel, lineOf(metaText, 'related'), `related 含不存在的组件 ${String(relatedId)}`);
       }
     });
   }

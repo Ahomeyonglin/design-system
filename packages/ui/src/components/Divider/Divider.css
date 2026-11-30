@@ -1,0 +1,45 @@
+.ds-divider {
+  flex: none;
+}
+
+.ds-divider--horizontal {
+  display: block;
+  margin-block: var(--semantic-space-stack-md);
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--semantic-color-border-subtle);
+}
+
+.ds-divider--horizontal.ds-divider--labeled {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-md);
+  border-top-width: 0;
+}
+
+.ds-divider--labeled::before,
+.ds-divider--labeled::after {
+  content: '';
+  flex: 1;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--semantic-color-border-subtle);
+}
+
+.ds-divider__text {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-divider--vertical {
+  display: inline-block;
+  block-size: 1em;
+  margin-inline: var(--semantic-space-inline-md);
+  border-inline-start-width: 1px;
+  border-inline-start-style: solid;
+  border-inline-start-color: var(--semantic-color-border-subtle);
+  vertical-align: middle;
+}

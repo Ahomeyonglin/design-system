@@ -14,13 +14,14 @@
 .ds-text-field__input {
   box-sizing: border-box;
   width: 100%;
-  padding: var(--semantic-space-inset-sm) var(--semantic-space-inset-md);
+  padding-inline: var(--semantic-space-inset-md);
   color: var(--semantic-color-text-primary);
   background: var(--semantic-color-bg-surface);
   border-width: 1px;
   border-style: solid;
   border-color: var(--semantic-color-border-strong);
   border-radius: var(--semantic-radius-control);
+  block-size: var(--semantic-size-control);
   font-family: var(--semantic-text-body-md-font-family);
   font-size: var(--semantic-text-body-md-font-size);
   font-weight: var(--semantic-text-body-md-font-weight);

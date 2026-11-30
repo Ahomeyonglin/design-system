@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useMemo, useState } from 'react';
-import { Badge } from '@ahomeyonglin/ui/Badge';
+import { Tag } from '@ahomeyonglin/ui/Tag';
 import { Button } from '@ahomeyonglin/ui/Button';
 import { Text } from '@ahomeyonglin/ui/Text';
 import { TextField } from '@ahomeyonglin/ui/TextField';
@@ -89,12 +89,12 @@ export default function ColorPage({ theme, brand }: ColorPageProps) {
 
           <div className="preview__panel">
             <span className="preview__label">Status</span>
-            <div className="preview__badges">
-              <Badge>Neutral</Badge>
-              <Badge tone="info">Info</Badge>
-              <Badge tone="success">Success</Badge>
-              <Badge tone="warning">Warning</Badge>
-              <Badge tone="danger">Danger</Badge>
+            <div className="preview__tags">
+              <Tag>Neutral</Tag>
+              <Tag tone="info">Info</Tag>
+              <Tag tone="success">Success</Tag>
+              <Tag tone="warning">Warning</Tag>
+              <Tag tone="danger">Danger</Tag>
             </div>
           </div>
 

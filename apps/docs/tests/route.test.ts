@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { matchRoute, routeTitle } from '../src/router.ts';
 
-const IDS = ['Badge', 'Button', 'Card', 'Text', 'TextField'];
+const IDS = ['Button', 'Card', 'Tag', 'Text', 'TextField'];
 
 test('九条路由可直接解析', () => {
   assert.equal(matchRoute('/', '/', IDS).name, 'overview');

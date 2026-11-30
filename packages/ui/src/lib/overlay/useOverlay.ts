@@ -1,0 +1,64 @@
+import type { CSSProperties } from 'react';
+import {
+  autoUpdate,
+  flip,
+  offset as offsetMiddleware,
+  shift,
+  useClick,
+  useDismiss,
+  useFloating,
+  useInteractions,
+  type FloatingContext,
+  type Placement,
+  type UseFloatingReturn,
+  type UseInteractionsReturn,
+} from '@floating-ui/react';
+
+export interface UseOverlayOptions {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  placement?: Placement;
+  /** 浮层与触发元素的间距，由调用组件按场景传入。 */
+  offset?: number;
+  /** 是否响应 Esc 与点击外部关闭，默认开启。 */
+  dismissible?: boolean;
+}
+
+export interface Overlay {
+  refs: UseFloatingReturn['refs'];
+  floatingStyles: CSSProperties;
+  context: FloatingContext;
+  getReferenceProps: UseInteractionsReturn['getReferenceProps'];
+  getFloatingProps: UseInteractionsReturn['getFloatingProps'];
+}
+
+/**
+ * 浮层定位与交互底座：Floating UI 的定位、翻转、平移，加点击切换与关闭行为。
+ * 只给组件内部使用，不进 registry，也不暴露给页面。
+ */
+export function useOverlay({
+  open,
+  onOpenChange,
+  placement = 'bottom-start',
+  offset = 0,
+  dismissible = true,
+}: UseOverlayOptions): Overlay {
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange,
+    placement,
+    middleware: [offsetMiddleware(offset), flip(), shift()],
+    whileElementsMounted: autoUpdate,
+  });
+
+  const click = useClick(context);
+  const dismiss = useDismiss(context, {
+    escapeKey: dismissible,
+    outsidePress: dismissible,
+  });
+
+  const { getReferenceProps, getFloatingProps } = useInteractions([click, dismiss]);
+
+  return { refs, floatingStyles, context, getReferenceProps, getFloatingProps };
+}
+

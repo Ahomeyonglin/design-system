@@ -1,0 +1,63 @@
+.ds-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  padding: var(--semantic-space-inline-sm) var(--semantic-space-inset-sm);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: var(--semantic-radius-pill);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+  white-space: nowrap;
+}
+
+.ds-tag__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--semantic-radius-pill);
+  cursor: pointer;
+}
+
+.ds-tag__close:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-tag[data-tone='neutral'] {
+  color: var(--semantic-color-text-secondary);
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-default);
+}
+
+.ds-tag[data-tone='info'] {
+  color: var(--semantic-color-status-info-text);
+  background: var(--semantic-color-status-info-bg);
+  border-color: var(--semantic-color-status-info-border);
+}
+
+.ds-tag[data-tone='success'] {
+  color: var(--semantic-color-status-success-text);
+  background: var(--semantic-color-status-success-bg);
+  border-color: var(--semantic-color-status-success-border);
+}
+
+.ds-tag[data-tone='warning'] {
+  color: var(--semantic-color-status-warning-text);
+  background: var(--semantic-color-status-warning-bg);
+  border-color: var(--semantic-color-status-warning-border);
+}
+
+.ds-tag[data-tone='danger'] {
+  color: var(--semantic-color-status-danger-text);
+  background: var(--semantic-color-status-danger-bg);
+  border-color: var(--semantic-color-status-danger-border);
+}

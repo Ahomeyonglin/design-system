@@ -1,0 +1,25 @@
+.ds-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  color: inherit;
+  vertical-align: -0.125em;
+  stroke-width: var(--semantic-icon-stroke-width);
+}
+
+.ds-icon[data-name='loading'] {
+  animation: ds-icon-spin calc(var(--semantic-motion-duration-slow) * 2.5) linear infinite;
+}
+
+@keyframes ds-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-icon[data-name='loading'] {
+    animation: none;
+  }
+}

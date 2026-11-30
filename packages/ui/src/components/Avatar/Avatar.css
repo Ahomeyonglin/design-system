@@ -1,0 +1,24 @@
+.ds-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--semantic-size-control);
+  height: var(--semantic-size-control);
+  overflow: hidden;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-subtle);
+  border-radius: var(--semantic-radius-pill);
+  background: var(--semantic-color-bg-subtle);
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
