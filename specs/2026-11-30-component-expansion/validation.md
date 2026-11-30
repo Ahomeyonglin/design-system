@@ -1,7 +1,7 @@
 # Validation — 组件扩容（阶段 0 + 批次 1）
 
 > 对应规格：`requirements.md`（v2.0，全量对标）· `plan.md`（v0.2）
-> 状态：阶段 0 全部通过（0.1–0.5）与批次 1 已通过（V1–V16、V19、V20、V22）；V17 / V18 待人工；V21 待发版 · 更新 2026-11-30
+> 状态：阶段 0 全部通过（0.1–0.5）与批次 1 已通过（V1–V16、V19、V20、V22、V23）；V17 / V18 待人工；V21 已发版 v0.4.0 · 更新 2026-12-01
 > 规则：每一项必须有可复现的证据（命令输出、构建产物片段、截图），不接受「看起来没问题」。实现阶段逐项回填 §4。
 
 ## 1. 阶段 0 · 自动化检查
@@ -67,7 +67,7 @@
 | V20 | 浏览器实测：`/components` 无「暂无预览」；详情页渲染「何时使用 / 何时不用 / 关联组件」三段；Tag 预览点击移除后显示「已移除」 | 2026-11-30 | 通过 |
 | V22 | `@floating-ui/react` 锁在 `0.27.20`，`react-dom` 声明为 peer；`src/lib/overlay/` 含 `useOverlay`（Floating UI 定位 + 翻转 + 平移 + 点击/外部/Esc 关闭）、`OverlayPortal`（portal + `FloatingFocusManager` 焦点捕获与还原）、`useScrollLock`（模态滚动锁定）；`ui build` 产出 `dist/lib/overlay/*.js` 与 `.d.ts`，三个模块在 Node 中均成功加载；新增 3 条测试通过 | 2026-11-30 | 通过 |
 | V23 | 单档回退：`semantic.size.control` = 44px，`raw.size` 仅保留 100；Button / TextField / Spinner / Avatar 统一消费 `--semantic-size-control`；registry 中四者均无 `size` prop；文档站移除 size 切换；lint 出现 `data-size` 即失败；tokens 23 pass、ui 19 pass、docs 19 pass；浏览器实测 Button 与 TextField 均 44px（Spinner 共用同一 token） | 2026-11-30 | 通过 |
-| V21 | 待发版：`changelog:write` → `release:prepare minor`（0.3.0 → 0.4.0），破坏性说明为 `Badge` 改名 `Tag` | — | 待执行 |
+| V21 | 发版完成：版本 0.4.0；`CHANGELOG` 的 `## [0.4.0] - 2026-12-01` 含「破坏性：Badge 改名 Tag」；tag `v0.4.0`；`release:check` / `changelog:check` / `commit:check` 通过 | 2026-12-01 | 通过 |
 
 ## 5. 未通过的处理
 
