@@ -12,6 +12,8 @@
 
 ### Added
 
+- docs: 登记批次二组件预览（`8181367`）
+- ui: 新增批次二数据录入组件与 TextField 多行（`a15407f`）
 - ui: 新增圆形半径 token，统一 Avatar、Badge、Spinner 外观（`ad3ba65`）
 
 ### Changed
