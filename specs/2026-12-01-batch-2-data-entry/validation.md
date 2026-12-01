@@ -40,7 +40,7 @@
 | V8 | 组件目录无 `floating-ui` 直接引用；定位统一经 `src/lib/overlay`（新增 `FloatingSurface`，`useOverlay` 增加 `matchReferenceWidth`） | 2026-12-01 | 通过 |
 | V9 | `tokens test` 23 pass，快照无 diff | 2026-12-01 | 通过 |
 | V10 | 提交 `a15407f`、`8181367`、`735beb8`；`commit:check` 与 `changelog:check` 均通过，`[Unreleased]` 由 `changelog:write` 生成 | 2026-12-01 | 通过 |
-| V11 | 未执行：发版需单独确认后按清单运行 | 2026-12-01 | 未执行 |
+| V11 | `release:prepare minor` 得 0.5.0，提交 `9c8063f`，tag `v0.5.0` 已推；`release:check`、`changelog:check` 通过；Publish 工作流发布 `@ahomeyonglin/tokens@0.5.0` 与 `@ahomeyonglin/ui@0.5.0`，registry `latest` 与 tarball 均核验通过 | 2026-12-02 | 通过 |
 | V12 | 浏览器逐项操作（`docs preview`，`127.0.0.1:4173`）：Select 触发器 Tab 聚焦后 ArrowDown 展开、End / Home 跳末首项、Enter 选中并关闭、Esc 关闭且焦点留在触发器；多选状态选两项后 Backspace 移除「组件」标签，剩「Token」；Checkbox / Switch Space 切换、Radio 方向键换选、Slider ArrowRight / ArrowLeft 按 5 步进 | 2026-12-01 | 通过 |
 | V13 | 四组合逐个读取计算值：选中态 `action.primary.bg` 在 light/base 与 dark/base 均为 base brand-500（`rgb(206, 27, 108)`），light/zhixing 为 brand-500（`oklch(0.3734 0.1126 259.588)`），dark/zhixing 为 brand-400（`oklch(0.5 0.128 259.59)`，暗底提亮）；禁用态 `action.primary.bg-disabled` 暗色为 neutral-800（`oklch(0.31 0 0)`）、浅色为 neutral-300；错误态文字暗色取 `status.danger.text` = danger-200、浅色取 danger-700；Tab 聚焦时控件出现可见焦点描边 | 2026-12-01 | 通过 |
 
