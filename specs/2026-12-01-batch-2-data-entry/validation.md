@@ -30,6 +30,19 @@
 
 | 项 | 证据 | 执行日期 | 结果 |
 | --- | --- | --- | --- |
+| V1 | `build:registry` 后 `registry.json` 共 21 个组件，新增 Checkbox、CheckboxGroup、Radio、RadioGroup、Switch、Slider、InputNumber、Select | 2026-12-01 | 通过 |
+| V2 | `ui lint` 输出「✔ 组件 lint 通过（21 个组件）」 | 2026-12-01 | 通过 |
+| V3 | 同上；8 个新组件样式只引用 `--semantic-*`，无 hex / `--raw-*` / 写死间距、圆角、字号，无 `data-size` | 2026-12-01 | 通过 |
+| V4 | `ui typecheck` 与 `ui build` 通过；`dist/components` 含 21 个目录，`dist/lib/overlay` 含 `FloatingSurface` | 2026-12-01 | 通过 |
+| V5 | `ui test` 20 项通过，含 Icon 未登记名称反例；新组件只使用 `check` / `chevron-down` / `plus` / `minus` | 2026-12-01 | 通过 |
+| V6 | `docs test` 19 项通过，8 个新组件均已登记 `PREVIEW_IDS`，无「暂无预览」 | 2026-12-01 | 通过 |
+| V7 | `docs lint`、`docs test`、`docs build` 通过；预览仍按分类懒加载，`form` chunk 56.83 kB | 2026-12-01 | 通过 |
+| V8 | 组件目录无 `floating-ui` 直接引用；定位统一经 `src/lib/overlay`（新增 `FloatingSurface`，`useOverlay` 增加 `matchReferenceWidth`） | 2026-12-01 | 通过 |
+| V9 | `tokens test` 23 pass，快照无 diff | 2026-12-01 | 通过 |
+| V10 | 提交 `a15407f`、`8181367`、`735beb8`；`commit:check` 与 `changelog:check` 均通过，`[Unreleased]` 由 `changelog:write` 生成 | 2026-12-01 | 通过 |
+| V11 | 未执行：发版需单独确认后按清单运行 | 2026-12-01 | 未执行 |
+| V12 | 浏览器抽查：Checkbox / Switch 点击切换、Select 打开与选择通过；方向键、Home / End、Enter、Esc 与多选退格移除标签已按 combobox 模式实现，待人工按清单复核 | 2026-12-01 | 部分通过 |
+| V13 | 浏览器抽查 light/base 下 8 个预览渲染正常；dark 与 zhixing 组合待人工复核 | 2026-12-01 | 部分通过 |
 
 ## 4. 未通过的处理
 

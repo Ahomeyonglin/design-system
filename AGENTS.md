@@ -33,7 +33,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 
 **第二品牌 zhixing 已接入**：品牌级暗色语义覆盖（dark 下 `action.primary` 使用品牌 400/500），规格见 `specs/2026-11-23-second-brand/`，决策见 ADR-0016 / ADR-0017。
 
-**S5 组件全面化进行中**：目标是对标 Ant Design / TDesign 的通用组件覆盖（约 60 个，排除移动端、强业务与纯装饰组件），分六批交付；允许按规格先于页面需求建设组件，但组件内部仍禁止预埋参数。规格见 `specs/2026-11-30-component-expansion/`。
+**S5 组件全面化进行中**：目标是对标 Ant Design / TDesign 的通用组件覆盖（约 60 个，排除移动端、强业务与纯装饰组件），分六批交付；允许按规格先于页面需求建设组件，但组件内部仍禁止预埋参数。阶段 0 基础设施、批次 1 与批次 2（数据录入：Checkbox / CheckboxGroup / Radio / RadioGroup / Switch / Slider / InputNumber / Select，`TextField` 增加多行）已完成，下一批为批次 3。规格见 `specs/2026-11-30-component-expansion/` 与 `specs/2026-12-01-batch-2-data-entry/`。
 
 因此：
 
