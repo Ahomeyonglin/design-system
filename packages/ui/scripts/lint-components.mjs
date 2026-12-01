@@ -17,6 +17,27 @@ function lineOf(text, key) {
   return index < 0 ? 1 : index + 1;
 }
 
+function lineAt(text, index) {
+  return text.slice(0, index).split('\n').length;
+}
+
+/** Icon 的固定图标集：组件只能使用这里登记的名称 */
+function loadIconNames() {
+  const iconPath = join(componentsDir, 'Icon', 'Icon.tsx');
+  if (!existsSync(iconPath)) {
+    return new Set();
+  }
+  const union = readFileSync(iconPath, 'utf8').match(/export type IconName =([\s\S]*?);/);
+  if (!union) {
+    return new Set();
+  }
+  return new Set(Array.from(union[1].matchAll(/'([^']+)'/g), (match) => match[1]));
+}
+
+const iconNames = loadIconNames();
+const ICON_TAG = /<Icon\b[^>]*>/gs;
+const ICON_NAME = /\bname\s*=\s*["']([^"']+)["']/;
+
 /** 保留行数，抹掉注释内容，避免注释里的示例被误报 */
 function blankComments(text) {
   return text.replace(/\/\*[\s\S]*?\*\//g, (match) => match.replace(/[^\n]/g, ' '));
@@ -138,8 +159,7 @@ function scanFile(path) {
       if (/\b(?:className|style)\s*\??\s*:/.test(line)) {
         report(rel, lineNumber, 'props 类型包含 className / style，组件不对外暴露样式入口');
       }
-      return;
-    }
+      return;    }
 
     const declaration = line.match(DECLARATION);
     if (!declaration) {
@@ -154,6 +174,19 @@ function scanFile(path) {
       report(rel, lineNumber, `写死间距或字号：${property}: ${declaration[2].trim()}，请改用 --semantic-* 变量`);
     }
   });
+
+  if (extension !== '.css' && iconNames.size > 0) {
+    for (const match of text.matchAll(ICON_TAG)) {
+      const name = match[0].match(ICON_NAME)?.[1];
+      if (name && !iconNames.has(name)) {
+        report(
+          rel,
+          lineAt(text, match.index),
+          `Icon 使用未登记的名称 ${name}，请先在 Icon 的固定图标集中新增`,
+        );
+      }
+    }
+  }
 
   for (const [index, rawLine] of text.split('\n').entries()) {
     for (const match of rawLine.matchAll(DATA_SIZE)) {

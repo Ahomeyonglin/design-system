@@ -244,3 +244,15 @@ test('R6 反例：meta 声明已弃用 token 失败', () => {
     tokens.cleanup();
   }
 });
+
+test('R9 反例：Icon 使用未登记名称失败', () => {
+  const result = runLint((src) => {
+    append(
+      join(src, 'components/Tag/Tag.tsx'),
+      '\nexport function Probe() {\n  return <Icon name="not-registered" />;\n}\n',
+    );
+  });
+  assert.notEqual(result.code, 0);
+  assert.match(result.output, /Tag\/Tag\.tsx:\d+/);
+  assert.match(result.output, /未登记的名称 not-registered/);
+});
