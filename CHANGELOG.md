@@ -10,7 +10,13 @@
 
 ## [Unreleased]
 
-暂无未发布变更
+### Added
+
+- ui: 新增圆形半径 token，统一 Avatar、Badge、Spinner 外观（`ad3ba65`）
+
+### Changed
+
+- docs: 预览按分类懒加载，并调整 Alert 与 Badge 示例（`38623d5`）
 
 ## [0.4.0] - 2026-12-01
 
