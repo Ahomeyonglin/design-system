@@ -15,6 +15,7 @@ export type TextFieldProps = {
   required?: boolean;
   name?: string;
   id?: string;
+  multiline?: boolean;
 };
 
 export function TextField({
@@ -29,6 +30,7 @@ export function TextField({
   required = false,
   name,
   id,
+  multiline = false,
 }: TextFieldProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
@@ -41,19 +43,35 @@ export function TextField({
       <label className="ds-text-field__label" htmlFor={inputId}>
         {label}
       </label>
-      <input
-        className="ds-text-field__input"
-        id={inputId}
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        disabled={disabled}
-        required={required}
-        name={name}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-      />
+      {multiline ? (
+        <textarea
+          className="ds-text-field__input"
+          data-multiline
+          id={inputId}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          disabled={disabled}
+          required={required}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+        />
+      ) : (
+        <input
+          className="ds-text-field__input"
+          id={inputId}
+          type={type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          disabled={disabled}
+          required={required}
+          name={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+        />
+      )}
       {error ? (
         <span className="ds-text-field__error" id={errorId}>
           {error}

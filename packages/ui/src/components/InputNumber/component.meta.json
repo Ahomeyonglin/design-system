@@ -1,0 +1,85 @@
+{
+  "name": "InputNumber",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "数字输入框，支持手输与加减按钮，取值在 min 与 max 之间钳制。",
+  "whenToUse": [
+    "需要输入精确数值，且存在明确的上下限或步进。",
+    "数值调整需要微调按钮，如数量、并发数。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需采集普通文本",
+      "use": "TextField"
+    },
+    {
+      "when": "数值范围较大、更关注相对位置",
+      "use": "Slider"
+    }
+  ],
+  "related": [
+    "TextField",
+    "Slider"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "当前值，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": true,
+      "description": "值变化回调，参数已按 min / max 钳制。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "标签文字，同时用于加减按钮的无障碍名称。"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "最小值，未传时不限制下限。"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "最大值，未传时不限制上限。"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "加减按钮的步进值。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.label.md"
+  ]
+}

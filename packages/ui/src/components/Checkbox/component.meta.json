@@ -1,0 +1,78 @@
+{
+  "name": "Checkbox",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "复选选项，用于在若干互不排斥的选项中做多选，可独立使用或放进 CheckboxGroup。",
+  "whenToUse": [
+    "在一组互不排斥的选项中选择一项或多项。",
+    "需要用户确认某个独立选项，如同意条款。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "多个选项互斥、只能选一个",
+      "use": "RadioGroup"
+    },
+    {
+      "when": "开关语义、立即生效的设置项",
+      "use": "Switch"
+    }
+  ],
+  "related": [
+    "CheckboxGroup",
+    "RadioGroup",
+    "Switch"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "选项值，组内作为标识，独立使用时随表单提交。"
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "受控选中态，仅在组外生效；组内由 CheckboxGroup 接管。"
+    },
+    {
+      "name": "onChange",
+      "type": "(checked: boolean) => void",
+      "required": false,
+      "description": "选中态变化回调，仅在组外生效。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态，组内会与组自身的 disabled 合并。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "选项文案。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.bg-disabled",
+    "semantic.color.action.primary.border",
+    "semantic.color.action.primary.border-disabled",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.text.body.md",
+    "semantic.text.body.sm"
+  ]
+}

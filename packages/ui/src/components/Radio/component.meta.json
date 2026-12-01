@@ -1,0 +1,63 @@
+{
+  "name": "Radio",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "单选项，只能放在 RadioGroup 内，选中态由组统一持有。",
+  "whenToUse": [
+    "在 RadioGroup 内表达一个互斥选项。",
+    "选项数量少且需要同时可见、便于比较。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "脱离 RadioGroup 单独使用",
+      "use": "Switch"
+    },
+    {
+      "when": "选项较多、需要收起列表",
+      "use": "Select"
+    }
+  ],
+  "related": [
+    "RadioGroup",
+    "Checkbox",
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "选项值，RadioGroup 用它判断是否选中。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用该项，与组自身的 disabled 合并。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "选项文案。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.border",
+    "semantic.color.action.primary.border-disabled",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.radius.circle",
+    "semantic.size.control",
+    "semantic.size.indicator",
+    "semantic.space.inline.md",
+    "semantic.text.body.md"
+  ]
+}

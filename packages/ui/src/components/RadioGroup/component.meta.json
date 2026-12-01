@@ -1,0 +1,61 @@
+{
+  "name": "RadioGroup",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "单选组，统一持有多个 Radio 的选中值、禁用态与字段名。",
+  "whenToUse": [
+    "多个选项互斥、必须选一个。",
+    "选项数量少，希望一次性全部可见。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "选项可多选",
+      "use": "CheckboxGroup"
+    },
+    {
+      "when": "选项较多、需要收起或搜索",
+      "use": "Select"
+    }
+  ],
+  "related": [
+    "Radio",
+    "CheckboxGroup",
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "当前选中值，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "选中值变化回调。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用整组。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "表单字段名，透传给组内每个 radio。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "组内 Radio 列表。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.stack.sm"
+  ]
+}

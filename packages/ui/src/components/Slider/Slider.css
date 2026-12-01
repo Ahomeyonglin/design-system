@@ -1,0 +1,21 @@
+.ds-slider {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: var(--semantic-size-control);
+  margin: 0;
+  padding: 0;
+  accent-color: var(--semantic-color-action-primary-bg);
+  cursor: pointer;
+}
+
+.ds-slider:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-slider:disabled {
+  accent-color: var(--semantic-color-border-strong);
+  cursor: not-allowed;
+}

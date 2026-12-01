@@ -1,0 +1,72 @@
+{
+  "name": "Switch",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "开关，表示立即生效的开与关，语义上等价于一个带 role=\"switch\" 的按钮。",
+  "whenToUse": [
+    "设置项切换后立即生效，无需提交。",
+    "二元状态且文案本身已经说明含义。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "选择结果需要随表单统一提交",
+      "use": "Checkbox"
+    },
+    {
+      "when": "多个互斥选项需要同时可见",
+      "use": "RadioGroup"
+    }
+  ],
+  "related": [
+    "Checkbox",
+    "RadioGroup"
+  ],
+  "props": [
+    {
+      "name": "checked",
+      "type": "boolean",
+      "required": true,
+      "description": "开关状态，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(checked: boolean) => void",
+      "required": true,
+      "description": "状态切换回调。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "开关旁的可读文案，同时作为无障碍名称。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.bg-disabled",
+    "semantic.color.action.primary.border",
+    "semantic.color.action.primary.border-disabled",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.tertiary",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.standard",
+    "semantic.radius.circle",
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md"
+  ]
+}

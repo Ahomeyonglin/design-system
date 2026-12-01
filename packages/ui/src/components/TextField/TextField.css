@@ -32,6 +32,14 @@
   color: var(--semantic-color-text-tertiary);
 }
 
+.ds-text-field__input[data-multiline] {
+  block-size: auto;
+  min-block-size: var(--semantic-size-control);
+  padding-block: var(--semantic-space-inset-sm);
+  field-sizing: content;
+  resize: vertical;
+}
+
 .ds-text-field__input:focus-visible {
   border-color: var(--semantic-color-border-strong);
   border-bottom-color: var(--semantic-color-border-focus);

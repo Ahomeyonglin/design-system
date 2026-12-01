@@ -2,9 +2,10 @@
   "name": "TextField",
   "category": "form",
   "schemaVersion": 2,
-  "$description": "带标签、帮助文本与错误提示的单行输入域，用于表单中的文本采集。",
+  "$description": "带标签、帮助文本与错误提示的输入域，支持单行输入与随内容增高的多行输入。",
   "whenToUse": [
     "采集单行文本，如名称、标题、邮箱。",
+    "采集多行文本，如说明、备注，使用 multiline。",
     "需要标签、帮助文本与错误提示的标准表单字段。"
   ],
   "whenNotToUse": [
@@ -86,6 +87,13 @@
       "type": "string",
       "required": false,
       "description": "输入框 id，未传时自动生成。"
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "渲染 textarea 并随内容自动增高，此时 type 不生效。"
     }
   ],
   "tokens": [
@@ -101,6 +109,7 @@
     "semantic.color.text.tertiary",
     "semantic.radius.control",
     "semantic.space.inset.md",
+    "semantic.space.inset.sm",
     "semantic.space.stack.sm",
     "semantic.size.control",
     "semantic.text.body.md",

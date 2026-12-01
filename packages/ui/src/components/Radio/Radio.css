@@ -1,0 +1,81 @@
+.ds-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-md);
+  min-block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  cursor: pointer;
+}
+
+.ds-radio__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  inline-size: calc(var(--semantic-size-control) / 2);
+  block-size: calc(var(--semantic-size-control) / 2);
+}
+
+.ds-radio__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-circle);
+  cursor: inherit;
+}
+
+.ds-radio__input:checked {
+  border-color: var(--semantic-color-action-primary-border);
+}
+
+.ds-radio__input:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-radio__mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--semantic-size-indicator);
+  block-size: var(--semantic-size-indicator);
+  background: var(--semantic-color-action-primary-bg);
+  border-radius: var(--semantic-radius-circle);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ds-radio__input:checked + .ds-radio__mark {
+  opacity: 1;
+}
+
+.ds-radio__input:disabled {
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-default);
+  cursor: not-allowed;
+}
+
+.ds-radio__input:checked:disabled {
+  border-color: var(--semantic-color-action-primary-border-disabled);
+}
+
+.ds-radio[data-disabled] {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-radio[data-disabled] .ds-radio__mark {
+  background: var(--semantic-color-text-disabled);
+}

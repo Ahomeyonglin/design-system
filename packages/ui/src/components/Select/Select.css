@@ -1,0 +1,122 @@
+.ds-select {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-select__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--semantic-space-stack-sm);
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  padding-inline: var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  cursor: pointer;
+}
+
+.ds-select__control:focus-within {
+  border-bottom-color: var(--semantic-color-border-focus);
+  border-bottom-width: 2px;
+}
+
+.ds-select__control[data-multiple] {
+  padding-block: var(--semantic-space-stack-sm);
+}
+
+.ds-select__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  block-size: calc(var(--semantic-size-control) - 2px);
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-width: 0;
+  font: inherit;
+  outline: none;
+  cursor: inherit;
+}
+
+.ds-select__input::placeholder {
+  color: var(--semantic-color-text-tertiary);
+}
+
+.ds-select__control[data-multiple] .ds-select__input {
+  block-size: calc(var(--semantic-size-control) / 2);
+}
+
+.ds-select__indicator {
+  display: inline-flex;
+  flex: none;
+  color: var(--semantic-color-text-tertiary);
+  pointer-events: none;
+}
+
+.ds-select[data-disabled] .ds-select__control {
+  color: var(--semantic-color-text-disabled);
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-default);
+  cursor: not-allowed;
+}
+
+.ds-select__listbox {
+  box-sizing: border-box;
+  max-block-size: calc(var(--semantic-size-control) * 6);
+  overflow-y: auto;
+  padding-block: var(--semantic-space-stack-sm);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  box-shadow: var(--semantic-elevation-overlay);
+  z-index: var(--semantic-z-index-dropdown);
+}
+
+.ds-select__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-inline-md);
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  padding-inline: var(--semantic-space-inset-md);
+  padding-block: var(--semantic-space-stack-sm);
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  cursor: pointer;
+}
+
+.ds-select__option[data-active] {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-select__option[aria-selected='true'] {
+  color: var(--semantic-color-action-primary-bg);
+}
+
+.ds-select__option[aria-disabled='true'] {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-select__option-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

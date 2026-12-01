@@ -1,0 +1,88 @@
+.ds-input-number {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-input-number__label {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-input-number__control {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-control);
+}
+
+.ds-input-number__control:focus-within {
+  border-bottom-color: var(--semantic-color-border-focus);
+  border-bottom-width: 2px;
+}
+
+.ds-input-number__control[data-disabled] {
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-default);
+}
+
+.ds-input-number__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  inline-size: var(--semantic-size-control);
+  block-size: calc(var(--semantic-size-control) - 2px);
+  padding: 0;
+  color: var(--semantic-color-text-primary);
+  background: transparent;
+  border-width: 0;
+  cursor: pointer;
+}
+
+.ds-input-number__step:hover:not(:disabled) {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-input-number__step:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-input-number__step:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-input-number__input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  block-size: calc(var(--semantic-size-control) - 2px);
+  padding-inline: var(--semantic-space-inset-sm);
+  color: var(--semantic-color-text-primary);
+  background: transparent;
+  border-width: 0;
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+}
+
+.ds-input-number__input:focus-visible {
+  outline: none;
+}
+
+.ds-input-number__input:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Select",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "下拉选择器，支持单选、多选与搜索，选项以 Option 子组件声明，浮层复用 overlay 底座。",
+  "whenToUse": [
+    "选项较多，全部展开会占用过多空间。",
+    "需要在固定选项集合中选取一个或多个值。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "选项少于四个且需要同时可见",
+      "use": "RadioGroup"
+    },
+    {
+      "when": "需要输入任意文本而不是从选项中选择",
+      "use": "TextField"
+    }
+  ],
+  "related": [
+    "RadioGroup",
+    "CheckboxGroup",
+    "TextField"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | string[]",
+      "required": true,
+      "description": "受控值，单选为 string，多选为 string[]。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string | string[]) => void",
+      "required": true,
+      "description": "选中值变化回调，多选时参数为新数组。"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "多选模式，已选项渲染为可移除标签。"
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "允许输入关键字过滤选项。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": "无选中值时的占位提示。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Option 子组件列表。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.tertiary",
+    "semantic.elevation.overlay",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.space.inset.md",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.z-index.dropdown"
+  ]
+}

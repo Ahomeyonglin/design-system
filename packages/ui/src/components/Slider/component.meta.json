@@ -1,0 +1,72 @@
+{
+  "name": "Slider",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "滑块，在连续或固定步进的数值区间内取单一值。",
+  "whenToUse": [
+    "数值范围可预期，用户更关注相对位置而非精确值。",
+    "拖动能立即反馈取值，如音量、透明度。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要输入精确数值或超出区间时手动录入",
+      "use": "InputNumber"
+    },
+    {
+      "when": "需要从离散列表中挑选一个值",
+      "use": "Select"
+    }
+  ],
+  "related": [
+    "InputNumber",
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "当前值，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": true,
+      "description": "值变化回调，参数为拖动后的数值。"
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "区间下限。"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": "区间上限。"
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "步进值。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.size.control"
+  ]
+}

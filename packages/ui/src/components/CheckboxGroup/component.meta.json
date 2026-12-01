@@ -1,0 +1,61 @@
+{
+  "name": "CheckboxGroup",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "复选组，统一持有多个 Checkbox 的选中值、禁用态与字段名。",
+  "whenToUse": [
+    "多个 Checkbox 需要共享一份选中值。",
+    "需要一次性禁用整组复选项。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只有一个独立选项，不需要组状态",
+      "use": "Checkbox"
+    },
+    {
+      "when": "选项互斥、只能选一个",
+      "use": "RadioGroup"
+    }
+  ],
+  "related": [
+    "Checkbox",
+    "RadioGroup",
+    "Switch"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": true,
+      "description": "已选中的选项值集合，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string[]) => void",
+      "required": true,
+      "description": "选中集合变化回调，参数为新集合。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用整组，组内 Checkbox 一并禁用。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "表单字段名，透传给组内每个 checkbox。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "组内 Checkbox 列表。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.stack.sm"
+  ]
+}

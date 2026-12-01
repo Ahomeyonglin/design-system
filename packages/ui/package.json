@@ -63,6 +63,38 @@
     "./TextField": {
       "types": "./dist/components/TextField/TextField.d.ts",
       "default": "./dist/components/TextField/TextField.js"
+    },
+    "./Checkbox": {
+      "types": "./dist/components/Checkbox/Checkbox.d.ts",
+      "default": "./dist/components/Checkbox/Checkbox.js"
+    },
+    "./CheckboxGroup": {
+      "types": "./dist/components/CheckboxGroup/CheckboxGroup.d.ts",
+      "default": "./dist/components/CheckboxGroup/CheckboxGroup.js"
+    },
+    "./InputNumber": {
+      "types": "./dist/components/InputNumber/InputNumber.d.ts",
+      "default": "./dist/components/InputNumber/InputNumber.js"
+    },
+    "./Radio": {
+      "types": "./dist/components/Radio/Radio.d.ts",
+      "default": "./dist/components/Radio/Radio.js"
+    },
+    "./RadioGroup": {
+      "types": "./dist/components/RadioGroup/RadioGroup.d.ts",
+      "default": "./dist/components/RadioGroup/RadioGroup.js"
+    },
+    "./Select": {
+      "types": "./dist/components/Select/Select.d.ts",
+      "default": "./dist/components/Select/Select.js"
+    },
+    "./Slider": {
+      "types": "./dist/components/Slider/Slider.d.ts",
+      "default": "./dist/components/Slider/Slider.js"
+    },
+    "./Switch": {
+      "types": "./dist/components/Switch/Switch.d.ts",
+      "default": "./dist/components/Switch/Switch.js"
     }
   },
   "publishConfig": {

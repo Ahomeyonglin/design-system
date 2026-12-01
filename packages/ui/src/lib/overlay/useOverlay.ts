@@ -4,6 +4,7 @@ import {
   flip,
   offset as offsetMiddleware,
   shift,
+  size,
   useClick,
   useDismiss,
   useFloating,
@@ -22,6 +23,8 @@ export interface UseOverlayOptions {
   offset?: number;
   /** 是否响应 Esc 与点击外部关闭，默认开启。 */
   dismissible?: boolean;
+  /** 浮层最小宽度对齐触发元素，用于下拉列表这类需要与输入框等宽的浮层。 */
+  matchReferenceWidth?: boolean;
 }
 
 export interface Overlay {
@@ -42,12 +45,24 @@ export function useOverlay({
   placement = 'bottom-start',
   offset = 0,
   dismissible = true,
+  matchReferenceWidth = false,
 }: UseOverlayOptions): Overlay {
   const { refs, floatingStyles, context } = useFloating({
     open,
     onOpenChange,
     placement,
-    middleware: [offsetMiddleware(offset), flip(), shift()],
+    middleware: matchReferenceWidth
+      ? [
+          offsetMiddleware(offset),
+          flip(),
+          shift(),
+          size({
+            apply({ rects, elements }) {
+              elements.floating.style.minWidth = `${rects.reference.width}px`;
+            },
+          }),
+        ]
+      : [offsetMiddleware(offset), flip(), shift()],
     whileElementsMounted: autoUpdate,
   });
 
