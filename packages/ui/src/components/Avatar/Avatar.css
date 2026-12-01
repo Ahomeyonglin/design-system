@@ -8,7 +8,7 @@
   border-width: 1px;
   border-style: solid;
   border-color: var(--semantic-color-border-subtle);
-  border-radius: var(--semantic-radius-pill);
+  border-radius: var(--semantic-radius-circle);
   background: var(--semantic-color-bg-subtle);
   color: var(--semantic-color-text-secondary);
   font-family: var(--semantic-text-label-md-font-family);

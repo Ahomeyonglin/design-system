@@ -54,7 +54,7 @@
   "tokens": [
     "semantic.color.status.danger.bg",
     "semantic.color.status.danger.text",
-    "semantic.radius.pill",
+    "semantic.radius.circle",
     "semantic.size.indicator",
     "semantic.space.inline.md",
     "semantic.text.label.md"

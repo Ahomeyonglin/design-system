@@ -1,23 +1,24 @@
 .ds-alert {
   display: grid;
-  gap: var(--semantic-space-stack-sm);
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--semantic-space-stack-sm) var(--semantic-space-inline-md);
   padding: var(--semantic-space-inset-md);
   border-width: 1px;
   border-style: solid;
   border-radius: var(--semantic-radius-surface);
 }
 
-.ds-alert__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--semantic-space-inline-md);
+.ds-alert__icon {
+  display: inline-flex;
+  grid-column: 1;
+  grid-row: 1;
 }
 
-.ds-alert__leading {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--semantic-space-inline-md);
+.ds-alert__title,
+.ds-alert__description,
+.ds-alert__action {
+  grid-column: 2;
 }
 
 .ds-alert__title {

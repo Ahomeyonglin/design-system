@@ -133,6 +133,8 @@
 
 非颜色 token 的验收展示位并入 `/space` 页，扩展为「尺寸 · 投影 · 层级 · 动效」，不新增路由。
 
+2026-12-01 追加：`semantic.radius.circle`（映射 `raw.radius.400`，9999px），供 Avatar / Badge / Spinner 使用；`control` / `surface` / `pill` 仍为直角。
+
 ## 5. 基础设施
 
 | 事项 | 内容 |

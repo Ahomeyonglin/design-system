@@ -116,7 +116,7 @@
         "semantic.color.bg.subtle",
         "semantic.color.border.subtle",
         "semantic.color.text.secondary",
-        "semantic.radius.pill",
+        "semantic.radius.circle",
         "semantic.size.control",
         "semantic.text.label.md"
       ]
@@ -178,7 +178,7 @@
       "tokens": [
         "semantic.color.status.danger.bg",
         "semantic.color.status.danger.text",
-        "semantic.radius.pill",
+        "semantic.radius.circle",
         "semantic.size.indicator",
         "semantic.space.inline.md",
         "semantic.text.label.md"
@@ -520,7 +520,7 @@
         "semantic.color.text.secondary",
         "semantic.icon.stroke-width",
         "semantic.motion.duration.slow",
-        "semantic.radius.pill",
+        "semantic.radius.circle",
         "semantic.size.control"
       ]
     },

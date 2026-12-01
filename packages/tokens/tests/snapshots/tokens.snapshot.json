@@ -1664,6 +1664,13 @@
           1
         ]
       },
+      "semantic.radius.circle": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -3615,6 +3622,13 @@
           0,
           1
         ]
+      },
+      "semantic.radius.circle": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
       },
       "semantic.radius.control": {
         "$type": "dimension",
@@ -5568,6 +5582,13 @@
           1
         ]
       },
+      "semantic.radius.circle": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
+      },
       "semantic.radius.control": {
         "$type": "dimension",
         "$value": {
@@ -7519,6 +7540,13 @@
           0,
           1
         ]
+      },
+      "semantic.radius.circle": {
+        "$type": "dimension",
+        "$value": {
+          "value": 9999,
+          "unit": "px"
+        }
       },
       "semantic.radius.control": {
         "$type": "dimension",

@@ -13,7 +13,7 @@
   border-style: solid;
   border-color: currentColor;
   border-block-start-color: transparent;
-  border-radius: var(--semantic-radius-pill);
+  border-radius: var(--semantic-radius-circle);
   animation: ds-spinner-rotate calc(var(--semantic-motion-duration-slow) * 2.5) linear infinite;
 }
 

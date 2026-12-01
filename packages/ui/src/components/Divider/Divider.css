@@ -4,6 +4,7 @@
 
 .ds-divider--horizontal {
   display: block;
+  inline-size: 100%;
   margin-block: var(--semantic-space-stack-md);
   border-top-width: 1px;
   border-top-style: solid;

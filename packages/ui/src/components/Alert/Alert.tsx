@@ -23,14 +23,12 @@ export function Alert({ tone = 'info', title, description, action }: AlertProps)
 
   return (
     <div className="ds-alert" data-tone={tone} role={urgent ? 'alert' : 'status'}>
-      <div className="ds-alert__header">
-        <span className="ds-alert__leading">
-          <Icon name={ICON_BY_TONE[tone]} />
-          <span className="ds-alert__title">{title}</span>
-        </span>
-        {action != null ? <div className="ds-alert__action">{action}</div> : null}
-      </div>
+      <span className="ds-alert__icon">
+        <Icon name={ICON_BY_TONE[tone]} />
+      </span>
+      <span className="ds-alert__title">{title}</span>
       {description != null ? <div className="ds-alert__description">{description}</div> : null}
+      {action != null ? <div className="ds-alert__action">{action}</div> : null}
     </div>
   );
 }

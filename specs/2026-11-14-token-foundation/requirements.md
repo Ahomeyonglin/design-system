@@ -62,6 +62,8 @@ token 目前只存在于文档描述里，没有源文件、没有产物、没�
 
 2026-11-20 调整：设计方向改为全站直角，`control` / `surface` / `pill` 都映射到 `raw.radius.100`；raw 的 8 / 12 / 9999px 尺度保留，供后续需要时重新映射。
 
+2026-12-01 追加：新增 `semantic.radius.circle`，映射 `raw.radius.400`（9999px），只用于头像、角标、加载环等必须为圆形的元素；`control` / `surface` / `pill` 仍为 0。
+
 排版取值（D14）：
 
 | semantic | 字号 | 行高 | 字重 | 字体 |

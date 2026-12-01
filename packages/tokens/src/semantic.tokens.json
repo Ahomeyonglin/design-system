@@ -296,6 +296,10 @@
       "pill": {
         "$value": "{raw.radius.100}",
         "$description": "胶囊角色。全站直角风格，映射 0；raw 尺度保留。"
+      },
+      "circle": {
+        "$value": "{raw.radius.400}",
+        "$description": "全圆：头像、角标、加载环等需要圆形的元素；与直角体系并存。"
       }
     },
     "size": {

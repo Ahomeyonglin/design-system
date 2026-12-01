@@ -30,7 +30,7 @@
     "semantic.color.text.secondary",
     "semantic.icon.stroke-width",
     "semantic.motion.duration.slow",
-    "semantic.radius.pill",
+    "semantic.radius.circle",
     "semantic.size.control"
   ]
 }
