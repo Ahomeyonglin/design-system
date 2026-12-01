@@ -30,6 +30,8 @@
 | V14 | 类型与产物 | `pnpm --filter @ahomeyonglin/ui typecheck && pnpm --filter @ahomeyonglin/ui build` | 通过，`dist` 含各组件 JS / `.d.ts` / CSS |
 | V15 | 文档站 | `pnpm --filter @ahomeyonglin/docs lint && test && build` | 全部通过 |
 | V16 | 控件高度单档 | 文档站组件详情页 | Button / TextField / Spinner 均为 44px，且无 size 切换 |
+| V26 | Icon 名称受控 | `pnpm --filter @ahomeyonglin/ui test` | 组件使用 `IconName` 之外的字面量名称时 lint 失败并给出行号 |
+| V27 | 预览按分类懒加载 | `pnpm --filter @ahomeyonglin/docs build` | 每个分类产出独立 chunk，预览实现不进入主 chunk |
 
 ## 3. 人工验收
 
@@ -67,7 +69,10 @@
 | V20 | 浏览器实测：`/components` 无「暂无预览」；详情页渲染「何时使用 / 何时不用 / 关联组件」三段；Tag 预览点击移除后显示「已移除」 | 2026-11-30 | 通过 |
 | V22 | `@floating-ui/react` 锁在 `0.27.20`，`react-dom` 声明为 peer；`src/lib/overlay/` 含 `useOverlay`（Floating UI 定位 + 翻转 + 平移 + 点击/外部/Esc 关闭）、`OverlayPortal`（portal + `FloatingFocusManager` 焦点捕获与还原）、`useScrollLock`（模态滚动锁定）；`ui build` 产出 `dist/lib/overlay/*.js` 与 `.d.ts`，三个模块在 Node 中均成功加载；新增 3 条测试通过 | 2026-11-30 | 通过 |
 | V23 | 单档回退：`semantic.size.control` = 44px，`raw.size` 仅保留 100；Button / TextField / Spinner / Avatar 统一消费 `--semantic-size-control`；registry 中四者均无 `size` prop；文档站移除 size 切换；lint 出现 `data-size` 即失败；tokens 23 pass、ui 19 pass、docs 19 pass；浏览器实测 Button 与 TextField 均 44px（Spinner 共用同一 token） | 2026-11-30 | 通过 |
+| V25 | 圆形语义与分隔线：新增 `semantic.radius.circle`（`raw.radius.400`，9999px），Avatar / Badge marker / Spinner ring 改用它；Divider 横向加 `inline-size: 100%`，带文字时两侧线条恢复；tokens 168 token / 23 pass，ui 19 pass，docs 19 pass；浏览器实测三者圆角均为 9999px，Divider 伪元素宽度 211px、边框 1px | 2026-12-01 | 通过 |
 | V21 | 发版完成：版本 0.4.0；`CHANGELOG` 的 `## [0.4.0] - 2026-12-01` 含「破坏性：Badge 改名 Tag」；tag `v0.4.0`；`release:check` / `changelog:check` / `commit:check` 通过 | 2026-12-01 | 通过 |
+| V26 | lint 从 `Icon.tsx` 的 `IconName` 联合类型提取 21 个名称，扫描组件源码里的 `<Icon name="…">`；新增 fixture 注入 `name="not-registered"` 后 lint 退出码 1，报「Icon 使用未登记的名称 not-registered」；`ui test` 20 pass / 0 fail | 2026-12-01 | 通过 |
+| V27 | `previews.tsx` 改为按 registry `category` 动态 import，10 个分类各产出 chunk（action / container / display / feedback / form / icon / layout / marker / navigation / text），`Suspense` 兜底显示「加载预览…」；`docs build` 成功，主 chunk 中已无预览文案，`feedback` chunk 含「创建第一个项目后会显示在这里」；`docs lint` / `docs test` 通过 | 2026-12-01 | 通过 |
 
 ## 5. 未通过的处理
 
