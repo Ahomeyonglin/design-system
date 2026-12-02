@@ -1,6 +1,8 @@
 .ds-select {
   display: grid;
   gap: var(--semantic-space-stack-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .ds-select__control {
@@ -9,6 +11,8 @@
   align-items: center;
   gap: var(--semantic-space-stack-sm);
   box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: var(--semantic-size-control);
   padding-inline: var(--semantic-space-inset-md);
   color: var(--semantic-color-text-primary);

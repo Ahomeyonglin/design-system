@@ -1,6 +1,8 @@
 .ds-text-field {
   display: grid;
   gap: var(--semantic-space-stack-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .ds-text-field__label {
