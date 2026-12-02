@@ -1,6 +1,6 @@
 # 文档站响应式布局 — 验收记录
 
-> 对应规格：`requirements.md` · `plan.md` · 状态：待发版 · 创建 2026-12-02
+> 对应规格：`requirements.md` · `plan.md` · 状态：已发布 0.6.0（2026-12-02）· 创建 2026-12-02
 > 规则：每一项必须有可复现的证据（命令输出、测量值、截图），不接受「看起来没问题」。
 
 ## 1. 自动化检查
@@ -62,4 +62,4 @@ dev server 下通过 `document.documentElement.style.zoom` 模拟不同 CSS 视�
 
 ## 5. 完成判定
 
-V1–V15 通过；文档站源码无 hex、无 raw 引用、布局尺寸只出现在 `layout.css` 与 `@media` 条件行；`registry.json` 无 drift；组件 lint / test / typecheck / build 与文档站 lint / test / build 全部通过。剩余动作为提交、`changelog:write` 与按 semver 走 `release:prepare minor`。
+V1–V16 通过；文档站源码无 hex、无 raw 引用、布局尺寸只出现在 `layout.css` 与 `@media` 条件行；`registry.json` 无 drift；组件 lint / test / typecheck / build 与文档站 lint / test / build 全部通过。已提交、生成 `[Unreleased]`、执行 `release:prepare minor` 并发布 0.6.0（tag `v0.6.0`，`@ahomeyonglin/tokens` 与 `@ahomeyonglin/ui` 均已上架）。
