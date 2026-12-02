@@ -36,43 +36,45 @@ export default function ThemesPage({ theme, brand, onSelect }: ThemesPageProps) 
       <section className="docs-section" aria-labelledby="matrix">
         <h2 id="matrix">支持矩阵</h2>
         <div className="docs-panel">
-          <table className="themes__matrix">
-            <thead>
-              <tr>
-                <th scope="col">品牌</th>
-                {tokens.themes.map((item) => (
-                  <th key={item} scope="col">
-                    {item}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {brands.map((item) => (
-                <tr key={item}>
-                  <th scope="row">{item}</th>
-                  {tokens.themes.map((themeName) => {
-                    const supported = isCombinationSupported(manifest, item, themeName);
-                    const active = theme === themeName && brand === item;
-                    return (
-                      <td key={themeName}>
-                        <button
-                          type="button"
-                          className="themes__cell"
-                          aria-pressed={active}
-                          disabled={!supported}
-                          title={supported ? undefined : `${item} 不支持 ${themeName} 主题`}
-                          onClick={() => onSelect(themeName as Theme, item)}
-                        >
-                          {supported ? (active ? '当前组合' : '应用') : '不支持'}
-                        </button>
-                      </td>
-                    );
-                  })}
+          <div className="themes__matrix-wrap">
+            <table className="themes__matrix">
+              <thead>
+                <tr>
+                  <th scope="col">品牌</th>
+                  {tokens.themes.map((item) => (
+                    <th key={item} scope="col">
+                      {item}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {brands.map((item) => (
+                  <tr key={item}>
+                    <th scope="row">{item}</th>
+                    {tokens.themes.map((themeName) => {
+                      const supported = isCombinationSupported(manifest, item, themeName);
+                      const active = theme === themeName && brand === item;
+                      return (
+                        <td key={themeName}>
+                          <button
+                            type="button"
+                            className="themes__cell"
+                            aria-pressed={active}
+                            disabled={!supported}
+                            title={supported ? undefined : `${item} 不支持 ${themeName} 主题`}
+                            onClick={() => onSelect(themeName as Theme, item)}
+                          >
+                            {supported ? (active ? '当前组合' : '应用') : '不支持'}
+                          </button>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="themes__color-link">
             <a href={hrefFor('/color', { theme, brand })}>前往颜色页查看当前组合的解析值</a>
           </p>

@@ -9,13 +9,14 @@
 
 .preview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--docs-preview-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--docs-card-min)), 1fr));
   gap: var(--semantic-space-stack-lg);
 }
 
 .preview__panel {
   display: grid;
   gap: var(--semantic-space-stack-md);
+  min-width: 0;
   padding: var(--semantic-space-inset-lg);
   background: var(--semantic-color-bg-surface-raised);
   border: var(--docs-hairline) solid var(--semantic-color-border-subtle);

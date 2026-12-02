@@ -88,41 +88,43 @@ export default function OverviewPage({ theme, brand }: OverviewPageProps) {
       <section className="docs-section" aria-labelledby="support">
         <h2 id="support">支持矩阵</h2>
         <div className="docs-panel">
-          <table className="overview__matrix">
-            <thead>
-              <tr>
-                <th scope="col">品牌</th>
-                {tokens.themes.map((item) => (
-                  <th key={item} scope="col">
-                    {item}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {brands.map((item) => (
-                <tr key={item}>
-                  <th scope="row">{item}</th>
-                  {tokens.themes.map((themeName) => {
-                    const supported = supportedThemes(manifest, item).includes(
-                      themeName as Theme,
-                    );
-                    return (
-                      <td key={themeName}>
-                        <span
-                          className={`overview__pill${
-                            supported ? ' overview__pill--on' : ' overview__pill--off'
-                          }`}
-                        >
-                          {supported ? '支持' : '不支持'}
-                        </span>
-                      </td>
-                    );
-                  })}
+          <div className="overview__matrix-wrap">
+            <table className="overview__matrix">
+              <thead>
+                <tr>
+                  <th scope="col">品牌</th>
+                  {tokens.themes.map((item) => (
+                    <th key={item} scope="col">
+                      {item}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {brands.map((item) => (
+                  <tr key={item}>
+                    <th scope="row">{item}</th>
+                    {tokens.themes.map((themeName) => {
+                      const supported = supportedThemes(manifest, item).includes(
+                        themeName as Theme,
+                      );
+                      return (
+                        <td key={themeName}>
+                          <span
+                            className={`overview__pill${
+                              supported ? ' overview__pill--on' : ' overview__pill--off'
+                            }`}
+                          >
+                            {supported ? '支持' : '不支持'}
+                          </span>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
