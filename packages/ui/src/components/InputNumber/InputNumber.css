@@ -1,6 +1,8 @@
 .ds-input-number {
   display: grid;
   gap: var(--semantic-space-stack-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .ds-input-number__label {
@@ -15,6 +17,8 @@
   display: flex;
   align-items: center;
   box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   min-block-size: var(--semantic-size-control);
   background: var(--semantic-color-bg-surface);
   border-width: 1px;

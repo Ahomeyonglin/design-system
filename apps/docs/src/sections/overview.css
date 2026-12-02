@@ -1,6 +1,6 @@
 .overview__stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--docs-preview-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--docs-card-min)), 1fr));
   gap: var(--semantic-space-stack-md);
 }
 
@@ -20,6 +20,10 @@
   font-size: var(--semantic-text-heading-md-font-size);
   font-weight: var(--semantic-text-heading-md-font-weight);
   line-height: var(--semantic-text-heading-md-line-height);
+}
+
+.overview__matrix-wrap {
+  overflow-x: auto;
 }
 
 .overview__matrix {
@@ -61,7 +65,7 @@
 
 .overview__entries {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--docs-preview-min), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--docs-card-min)), 1fr));
   gap: var(--semantic-space-stack-md);
 }
 

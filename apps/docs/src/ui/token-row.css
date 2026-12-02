@@ -119,3 +119,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+@media (width < 768px) {
+  .token-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .token-row__actions {
+    justify-content: flex-start;
+  }
+}

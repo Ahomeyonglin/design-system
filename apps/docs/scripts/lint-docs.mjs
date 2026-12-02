@@ -35,6 +35,8 @@ const LITERAL_LENGTH = /(?<![\w-])(?:\d+\.?\d*|\.\d+)(?:px|rem|em|vh|vw)\b/;
 const RAW_ALLOWED = new Set(['lib/tokens.ts', 'sections/ColorPage.tsx']);
 
 const DECLARATION = /^\s*([a-zA-Z-]+)\s*:\s*([^;]+);?\s*$/;
+// 断点字面量只允许出现在媒体查询条件行；块内声明仍按原规则校验。
+const MEDIA_CONDITION = /^\s*@media\b/;
 
 const SPACING_PROPS = new Set([
   'padding',
@@ -112,6 +114,10 @@ function checkInlineStyles(rel, text) {
 }
 
 function checkCssDeclaration(rel, lineNumber, line, isLayout) {
+  if (MEDIA_CONDITION.test(line)) {
+    return;
+  }
+
   const declaration = line.match(DECLARATION);
   if (!declaration) {
     if (!isLayout && LITERAL_LENGTH.test(line)) {

@@ -51,3 +51,12 @@ test('视觉内联样式被拦截', () => {
 test('--docs-* 在 layout.css 之外声明被拦截', () => {
   expectFailure('docsvar', /Page\.css:2/);
 });
+
+test('媒体查询条件行允许断点字面量', () => {
+  const result = run('media');
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('媒体查询块内写死间距仍被拦截', () => {
+  expectFailure('media-decl', /Page\.css:3/);
+});

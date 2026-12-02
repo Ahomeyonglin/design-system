@@ -113,3 +113,9 @@
   font-size: var(--semantic-text-body-sm-font-size);
   line-height: var(--semantic-text-body-sm-line-height);
 }
+
+@media (width < 768px) {
+  .search-overlay {
+    padding-inline: var(--docs-content-inset);
+  }
+}

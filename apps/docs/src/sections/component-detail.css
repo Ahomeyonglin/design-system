@@ -1,8 +1,14 @@
 .component-detail__title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--semantic-space-inline-md);
+  min-width: 0;
   margin-bottom: var(--semantic-space-stack-sm);
+}
+
+.component-detail__title h1 {
+  overflow-wrap: anywhere;
 }
 
 .component-detail__import {
@@ -124,4 +130,15 @@
 .component-detail__tokens code,
 .component-detail__tokens a {
   overflow-wrap: anywhere;
+}
+
+@media (width < 768px) {
+  .component-detail__control {
+    align-items: flex-start;
+  }
+
+  .component-detail__label {
+    flex-basis: 100%;
+    min-width: 0;
+  }
 }
