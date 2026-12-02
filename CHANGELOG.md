@@ -10,7 +10,15 @@
 
 ## [Unreleased]
 
-暂无未发布变更
+### Added
+
+- docs: 新增响应式断点与移动端导航（`0a82810`）
+
+### Fixed
+
+- docs: 收口窄屏下的表格、token 行与详情页标题（`3f60921`）
+- docs: 修复组件地图卡片内容溢出（`7320897`）
+- ui: 收口 InputNumber、Select 与 TextField 的最小宽度（`5b1fc5b`）
 
 ## [0.5.0] - 2026-12-01
 
