@@ -2,6 +2,7 @@
  * 文档站布局与可视化尺寸的唯一集中声明处。
  * 这些值不属于设计 token 类别（容器、侧栏、断点、色块、示意条、图标、层级、偏移），
  * 其余样式文件只能引用 --docs-*，不得再写字面量尺寸。
+ * 断点唯一事实源：768px（移动端起点）、1024px（桌面端起点），只允许出现在 @media 条件行。
  */
 :root {
   --docs-hairline: 1px;
@@ -12,6 +13,9 @@
   --docs-sidebar-width: 248px;
   --docs-header-height: 64px;
   --docs-content-max: 1040px;
+  --docs-content-inset: var(--semantic-space-inset-xl);
+  --docs-breakpoint-mobile: 768px;
+  --docs-breakpoint-desktop: 1024px;
   --docs-swatch-size: 44px;
   --docs-swatch-size-sm: 28px;
   --docs-swatch-inset: 2px;
@@ -23,13 +27,25 @@
   --docs-motion-track-width: 160px;
   --docs-motion-dot-size: 12px;
   --docs-type-measure: 320px;
-  --docs-preview-min: 220px;
+  --docs-card-min: 240px;
   --docs-preview-height: 120px;
   --docs-control-label-width: 140px;
   --docs-search-trigger-width: 200px;
   --docs-search-panel-width: 640px;
   --docs-layer-header: 10;
   --docs-layer-dialog: 20;
+}
+
+@media (width < 1024px) {
+  :root {
+    --docs-content-inset: var(--semantic-space-inset-lg);
+  }
+}
+
+@media (width < 768px) {
+  :root {
+    --docs-content-inset: var(--semantic-space-inset-md);
+  }
 }
 
 .is-anchor-target {
