@@ -27,7 +27,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 
 ## 3. 当前阶段
 
-**S3（文档站与页面组装）已完成并上线**：九条路由与外壳、总览 / 排版 / 间距与圆角 / 主题与品牌 / 组件地图与详情 / 变更记录、全局搜索、文档站 lint、`page-assembly` skill 与项目设置样板页、GitHub Pages 部署；线上地址 <https://ahomeyonglin.github.io/design-system/>。
+**S3（文档站与页面组装）已完成并上线**：九条路由与外壳、总览 / 排版 / 间距与圆角 / 主题与品牌 / 组件地图与详情 / 变更记录、全局搜索、文档站 lint、`page-assembly` skill 与项目设置样板页、GitHub Pages 部署；线上地址 <https://ahomeyonglin.github.io/design-system/>。文档站响应式布局已于 2026-12-02 扩展至全端（768 / 1024 两档断点、移动端 `<details>` 导航），规格见 `specs/2026-12-02-docs-responsive-layout/`。
 
 **S4 治理进行中**：第一部分（CI 门禁与变更日志自动生成）、第二部分（semver 与发版规则）、token 弃用过渡（构建透传 `$deprecated`、组件消费拦截、移除门禁）与分发（公共 npm、构建产物）已完成，剩余跨仓升级 PR。规格见 `specs/2026-11-20-governance/`、`specs/2026-11-22-semver-and-release/`、`specs/2026-11-22-token-deprecation/` 与 `specs/2026-11-22-distribution/`。
 
