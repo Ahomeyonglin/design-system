@@ -46,7 +46,7 @@ pnpm install
 - 发版：`pnpm release:prepare <patch|minor|major>` → 全量校验 → 提交 → 打 `v*` tag → 推送。
 - 发布由 `.github/workflows/publish.yml` 在 tag 推送时执行，顺序 tokens → ui，已存在版本跳过。
 - 下游须自行引入 tokens 的 CSS（建议顺序 `theme-light.css` → `theme-dark.css` → `brand-*.css`）；生成物位于 `@layer tokens.theme` / `tokens.brand`，层级由层保证，加载顺序不影响结果。
-- 决策记录见 `specs/adr/0015-public-npm-distribution.md`。
+- 决策记录见 `specs/adr/0015-2026-11-22-public-npm-distribution.md`。
 
 ## 当前状态
 

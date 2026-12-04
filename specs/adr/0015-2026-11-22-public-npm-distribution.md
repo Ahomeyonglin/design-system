@@ -61,7 +61,7 @@ S4 最后一项「跨仓升级 PR」需要下游能拿到包，但三个包都�
 
 ## 参考
 
-- [ADR-0013](./0013-versioning-and-release.md)
-- [ADR-0005](./0005-registry-committed.md)
+- [ADR-0013](./0013-2026-11-22-versioning-and-release.md)
+- [ADR-0005](./0005-2026-11-14-registry-committed.md)
 - `specs/2026-11-22-distribution/requirements.md`
 - `specs/roadmap.md` S4

@@ -4,7 +4,7 @@
 - 决策日期：2026-11-23
 - 记录日期：2026-11-23
 - 决策者：项目所有者
-- 关联：[ADR-0012](./0012-brand-color-change.md)、[ADR-0017](./0017-brand-theme-overrides.md)
+- 关联：[ADR-0012](./0012-2026-11-19-brand-color-change.md)、[ADR-0017](./0017-2026-11-23-brand-theme-overrides.md)
 
 ## 背景
 
@@ -42,7 +42,7 @@ oklch(0.3734 0.1126 259.5882)  =  #183E7B
 | 900 | `0.16 0.055 259.59` | #010C24 |
 | 950 | `0.115 0.039 259.59` | #010413 |
 
-暗色下 `semantic.color.action.primary` 的 `bg` 与 `border` 指向品牌 400，`bg-hover` 与 `border-hover` 指向品牌 500，通过 [ADR-0017](./0017-brand-theme-overrides.md) 的机制只对 zhixing 生效。
+暗色下 `semantic.color.action.primary` 的 `bg` 与 `border` 指向品牌 400，`bg-hover` 与 `border-hover` 指向品牌 500，通过 [ADR-0017](./0017-2026-11-23-brand-theme-overrides.md) 的机制只对 zhixing 生效。
 
 ## 理由
 
@@ -68,7 +68,7 @@ oklch(0.3734 0.1126 259.5882)  =  #183E7B
 
 ## 参考
 
-- [ADR-0003](./0003-oklch-source.md)
-- [ADR-0012](./0012-brand-color-change.md)
-- [ADR-0017](./0017-brand-theme-overrides.md)
+- [ADR-0003](./0003-2026-11-14-oklch-source.md)
+- [ADR-0012](./0012-2026-11-19-brand-color-change.md)
+- [ADR-0017](./0017-2026-11-23-brand-theme-overrides.md)
 - `specs/2026-11-23-second-brand/requirements.md` B-D1–B-D7

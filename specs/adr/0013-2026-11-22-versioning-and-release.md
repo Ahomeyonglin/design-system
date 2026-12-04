@@ -61,7 +61,7 @@ S4 第一部分已经交付提交规范、`[Unreleased]` 自动生成与 CI 门�
 
 ## 参考
 
-- [ADR-0007](./0007-sdd-process.md)
-- [ADR-0009](./0009-token-naming.md)
+- [ADR-0007](./0007-2026-11-14-sdd-process.md)
+- [ADR-0009](./0009-2026-11-19-token-naming.md)
 - `specs/2026-11-22-semver-and-release/requirements.md`
 - `specs/2026-11-20-governance/requirements.md`

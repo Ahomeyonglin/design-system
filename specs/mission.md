@@ -69,6 +69,6 @@
 
 | 问题 | 结论 | 记录 |
 | --- | --- | --- |
-| 品牌色是否沿用现有红色系 | 沿用玫红系 `#CE1B6C`，作为最终品牌色，不再重定义（2026-11-22 确认） | [ADR-0012](./adr/0012-brand-color-change.md) |
-| 是否发布到 npm | 发布到公共 npm，MIT 许可；文档站不发布 | [ADR-0015](./adr/0015-public-npm-distribution.md) |
+| 品牌色是否沿用现有红色系 | 沿用玫红系 `#CE1B6C`，作为最终品牌色，不再重定义（2026-11-22 确认） | [ADR-0012](./adr/0012-2026-11-19-brand-color-change.md) |
+| 是否发布到 npm | 发布到公共 npm，MIT 许可；文档站不发布 | [ADR-0015](./adr/0015-2026-11-22-public-npm-distribution.md) |
 | 功能目录命名用序号还是日期 | 日期前缀，如 `2026-11-14-token-foundation/` | `specs/` 现有目录 |

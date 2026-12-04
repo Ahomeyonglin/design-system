@@ -1,6 +1,6 @@
 # Requirements — Token Foundation
 
-> 包名说明：文中 `@ds/*` 为当时的包名，已于 2026-11-22 改为 `@ahomeyonglin/*`（见 [ADR-0015](../adr/0015-public-npm-distribution.md)）。照抄命令时请替换包名。
+> 包名说明：文中 `@ds/*` 为当时的包名，已于 2026-11-22 改为 `@ahomeyonglin/*`（见 [ADR-0015](../adr/0015-2026-11-22-public-npm-distribution.md)）。照抄命令时请替换包名。
 
 > 阶段：S1 · 状态：已完成 · 创建 2026-11-14 · 更新 2026-11-24
 > 上游约束：`specs/mission.md`、`specs/tech-stack.md`、`specs/roadmap.md`
@@ -24,8 +24,8 @@ token 目前只存在于文档描述里，没有源文件、没有产物、没�
 | D3 | 品牌数量 | 只交付 1 个品牌，同时支持 light / dark；「不支持暗色」的矩阵逻辑用测试 fixture 验证，fixture 不进品牌清单 |
 | D4 | 色阶生成 | 关键级（如 500 / 600）手定，其余级别按 L/C/H 规则补全 |
 | D5 | component 层 token | S1 不建。没有组件就没有 component 层，S2 引入 |
-| D6 | 命名规则 | 三层用 `raw` / `semantic` / `comp` 前缀；语义层级用描述词；状态作角色后缀，默认态省略；品牌不进 token 路径（见 [ADR-0009](../adr/0009-token-naming.md)） |
-| D7 | 品牌基色 | `#CE1B6C`，对应 `oklch(0.5592 0.2131 1.33)`，作为 `raw.color.brand.500` 锚点；源文件只写 oklch（见 [ADR-0012](../adr/0012-brand-color-change.md)） |
+| D6 | 命名规则 | 三层用 `raw` / `semantic` / `comp` 前缀；语义层级用描述词；状态作角色后缀，默认态省略；品牌不进 token 路径（见 [ADR-0009](../adr/0009-2026-11-19-token-naming.md)） |
+| D7 | 品牌基色 | `#CE1B6C`，对应 `oklch(0.5592 0.2131 1.33)`，作为 `raw.color.brand.500` 锚点；源文件只写 oklch（见 [ADR-0012](../adr/0012-2026-11-19-brand-color-change.md)） |
 | D8 | 状态色色阶 | 每套只建 5 级：`50 / 100 / 200 / 700 / 950`，共 20 个 raw 颜色；后续按需增补 |
 | D9 | 排版组合 | 只建 6 个：`display.lg`、`heading.md`、`body.md`、`body.sm`、`label.md`、`code.md`；其余组合按真实需求增补 |
 | D10 | Action 状态 | S1 不建 hover / pressed / disabled，命名规则保留；待 S2 有 Button 时创建 |
@@ -34,7 +34,7 @@ token 目前只存在于文档描述里，没有源文件、没有产物、没�
 | D13 | 圆角 | raw 4 档，按 100 步进命名：`raw.radius.100`–`400`，值 0 / 8 / 12 / 9999px；semantic 为 `none` / `control` / `surface` / `pill`，当前全站直角，后三者均映射 0，映射见下文 |
 | D14 | 排版取值 | 6 个组合的字号 / 行高 / 字重见下文；单位 px；raw 只建被使用的档位 |
 | D15 | 品牌色阶 | 11 级，色相固定 1.33°，500 为 `#CE1B6C` → `oklch(0.5592 0.2131 1.33)`；取值见下文；hex 仅用于预览与产物回退 |
-| D16 | 解析器 | Terrazzo 2.10.0（parser / cli / plugin-css 同版本），原生支持 DTCG 2025.10 resolver 与 modifier（见 [ADR-0011](../adr/0011-parser.md)） |
+| D16 | 解析器 | Terrazzo 2.10.0（parser / cli / plugin-css 同版本），原生支持 DTCG 2025.10 resolver 与 modifier（见 [ADR-0011](../adr/0011-2026-11-19-parser.md)） |
 | D17 | Neutral 色阶 | 11 级纯灰，50 为 `#FFFFFF`、950 为 `#0C0C0C`；取值见下文；承载背景、文字、边框 |
 | D18 | 状态色 | success / warning / danger / info 四套，每套 `50 / 100 / 200 / 700 / 950` 五级；色相分别为 150 / 75 / 27 / 255；取值见下文 |
 | D19 | 语义颜色角色 | Background / Text / Border / Action / Status 五组共 32 个，亮色默认映射见下文；暗色映射在 P3 由 theme 覆盖 |
@@ -313,7 +313,7 @@ resolver 声明哪些品牌支持哪些 theme。单品牌（light + dark）是 S
 
 ## 7. 待输入
 
-无。非颜色基线与品牌基色已全部确定（D12–D20、[ADR-0012](../adr/0012-brand-color-change.md)）。
+无。非颜色基线与品牌基色已全部确定（D12–D20、[ADR-0012](../adr/0012-2026-11-19-brand-color-change.md)）。
 
 另有一项未决，不阻塞 R1–R4：文档站样式方案（Tailwind v4 或原生 CSS），影响 R5 写法。
 

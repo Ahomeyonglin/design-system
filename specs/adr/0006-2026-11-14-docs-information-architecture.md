@@ -71,4 +71,4 @@
 - `specs/tech-stack.md` §5
 - `specs/2026-11-14-token-foundation/requirements.md` R5、R7、R8
 - `specs/roadmap.md` S3
-- [ADR-0005](./0005-registry-committed.md)
+- [ADR-0005](./0005-2026-11-14-registry-committed.md)

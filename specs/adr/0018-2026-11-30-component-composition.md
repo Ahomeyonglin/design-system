@@ -4,7 +4,7 @@
 - 决策日期：2026-11-30
 - 记录日期：2026-11-30
 - 决策者：项目所有者
-- 关联：[ADR-0005](./0005-registry-committed.md)
+- 关联：[ADR-0005](./0005-2026-11-14-registry-committed.md)
 
 ## 背景
 
@@ -51,6 +51,6 @@
 
 ## 参考
 
-- [ADR-0005](./0005-registry-committed.md)
+- [ADR-0005](./0005-2026-11-14-registry-committed.md)
 - `packages/ui/AGENTS.md`「新增或修改组件」一节
 - `specs/2026-11-30-component-expansion/plan.md` 批次 1

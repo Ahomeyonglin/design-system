@@ -4,7 +4,7 @@
 - 决策日期：2026-11-23
 - 记录日期：2026-11-23
 - 决策者：项目所有者
-- 关联：[ADR-0004](./0004-theme-brand.md)、[ADR-0016](./0016-zhixing-brand-color.md)
+- 关联：[ADR-0004](./0004-2026-11-14-theme-brand.md)、[ADR-0016](./0016-2026-11-23-zhixing-brand-color.md)
 
 ## 背景
 
@@ -65,6 +65,6 @@
 
 ## 参考
 
-- [ADR-0004](./0004-theme-brand.md)
-- [ADR-0016](./0016-zhixing-brand-color.md)
+- [ADR-0004](./0004-2026-11-14-theme-brand.md)
+- [ADR-0016](./0016-2026-11-23-zhixing-brand-color.md)
 - `specs/2026-11-23-second-brand/requirements.md` R3–R5

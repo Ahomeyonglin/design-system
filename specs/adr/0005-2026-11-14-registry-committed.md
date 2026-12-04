@@ -56,4 +56,4 @@ C 不采用：没有稳定路径可指向，AI 每次都要扫目录，组件一
 
 - `packages/ui/AGENTS.md` §6
 - `specs/tech-stack.md` §4
-- [ADR-0001](./0001-monorepo.md)
+- [ADR-0001](./0001-2026-11-14-monorepo.md)

@@ -40,7 +40,7 @@ default/
 
 采用 DTCG 2025.10 的 Format / Color / Resolver 三件套，并在 `package.json` 中锁定该版本语义。
 
-解析器采用 `@terrazzo/parser@2.10.0`，配合 `@terrazzo/cli@2.10.0` 与 `@terrazzo/plugin-css@2.10.0`。P0 已验证其原生支持 resolver 与 modifier（见 [ADR-0011](./adr/0011-parser.md)）。CSS 的 hex 回退与数值保真由输出层自定义 transform / plugin 实现。
+解析器采用 `@terrazzo/parser@2.10.0`，配合 `@terrazzo/cli@2.10.0` 与 `@terrazzo/plugin-css@2.10.0`。P0 已验证其原生支持 resolver 与 modifier（见 [ADR-0011](./adr/0011-2026-11-19-parser.md)）。CSS 的 hex 回退与数值保真由输出层自定义 transform / plugin 实现。
 
 需要注意的定性：DTCG 2025.10 是 Community Group Final Report，**不是 W3C Standard**。这意味着格式可能继续演进，因此：
 
@@ -81,8 +81,8 @@ default/
 - 品牌可在 manifest 中声明 `overrides`，按主题覆盖已存在的 `semantic.*` token：只允许 alias、`$type` 必填且与目标一致、必须带非空 `$description`；支持非复合类型，复合 typography 改为调整组成 token。
 - CSS 输出 `2 + N` 份（N = 品牌数）。生成物放入 `@layer tokens.theme` / `tokens.brand`，品牌层固定高于主题层；主题 CSS 以 manifest 首个品牌为基准，品牌覆盖只写入 `brand-*.css`，不进入 `theme-*.css`。
 - 品牌必须提供完整色阶，不允许只覆盖部分级别。
-- `base` 品牌基色为 `#CE1B6C` → `oklch(0.5592 0.2131 1.33)`，锚定 `raw.color.brand.500`（见 [ADR-0012](./adr/0012-brand-color-change.md)）。
-- `zhixing` 品牌基色为 `#183E7B` → `oklch(0.3734 0.1126 259.5882)`；暗色下 `action.primary` 的 `bg`/`border` 使用品牌 400、`bg-hover`/`border-hover` 使用品牌 500（见 [ADR-0016](./adr/0016-zhixing-brand-color.md)、[ADR-0017](./adr/0017-brand-theme-overrides.md)）。
+- `base` 品牌基色为 `#CE1B6C` → `oklch(0.5592 0.2131 1.33)`，锚定 `raw.color.brand.500`（见 [ADR-0012](./adr/0012-2026-11-19-brand-color-change.md)）。
+- `zhixing` 品牌基色为 `#183E7B` → `oklch(0.3734 0.1126 259.5882)`；暗色下 `action.primary` 的 `bg`/`border` 使用品牌 400、`bg-hover`/`border-hover` 使用品牌 500（见 [ADR-0016](./adr/0016-2026-11-23-zhixing-brand-color.md)、[ADR-0017](./adr/0017-2026-11-23-brand-theme-overrides.md)）。
 - 由 manifest 声明支持矩阵；品牌不支持暗色时强制 light 并禁用切换 UI。
 
 ## 4. 组件层（packages/ui）
@@ -184,4 +184,4 @@ src/components/<PascalCase>/
 
 | 问题 | 建议 | 影响面 |
 | --- | --- | --- |
-| 分发方式 | 已确认：公共 npm，见 `specs/adr/0015-public-npm-distribution.md` | 影响 exports / files / 发布 workflow |
+| 分发方式 | 已确认：公共 npm，见 `specs/adr/0015-2026-11-22-public-npm-distribution.md` | 影响 exports / files / 发布 workflow |

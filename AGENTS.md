@@ -77,7 +77,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 9. **提交标题必须符合 `type(scope): 描述`**：type 与 scope 取值见 `specs/2026-11-20-governance/requirements.md`；允许中文描述。
 10. **版本号只能由 `pnpm release:prepare` 修改**：根与三个包锁步同版本，禁止手改 `version` 或手写版本区块。
 11. **破坏性改名必须先走 `$deprecated`**：token 改名/删除至少保留旧名一个 `minor`；判定清单见 `specs/2026-11-22-semver-and-release/requirements.md`。
-12. **发布只由 `v*` tag 触发**：本地不执行 `npm publish`；包名、产物形态与分发方式见 `specs/adr/0015-public-npm-distribution.md`。
+12. **发布只由 `v*` tag 触发**：本地不执行 `npm publish`；包名、产物形态与分发方式见 `specs/adr/0015-2026-11-22-public-npm-distribution.md`。
 13. **品牌按主题改语义 token 只能走 manifest `overrides`**：只允许 `semantic.*` 已有 token、alias 与非空 `$description`，`$type` 须与目标一致（typography 除外）；不得直接改 `themes/*.tokens.json` 或写新值。
 14. **易变事实只写一处**：包名、版本、发布状态、文档站 URL 只在 `AGENTS.md` §3 与对应规格中定义；`README.md`、`.trae/skills/` 只引用不复述。发版前必须审计这些副本。
 

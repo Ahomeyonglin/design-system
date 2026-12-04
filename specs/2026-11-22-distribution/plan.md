@@ -30,7 +30,7 @@ specs/2026-11-22-distribution/
 ├── plan.md
 └── validation.md
 
-specs/adr/0015-public-npm-distribution.md
+specs/adr/0015-2026-11-22-public-npm-distribution.md
 ```
 
 **修改**

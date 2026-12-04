@@ -4,7 +4,7 @@
 - 决策日期：2026-11-19
 - 记录日期：2026-11-19
 - 决策者：项目所有者
-- 取代：[ADR-0010](./0010-brand-color.md)
+- 取代：[ADR-0010](./0010-2026-11-19-brand-color.md)
 
 ## 背景
 
@@ -71,7 +71,7 @@ oklch(0.5592 0.2131 1.33)
 
 ## 参考
 
-- [ADR-0010](./0010-brand-color.md)（已被本 ADR 取代）
-- [ADR-0003](./0003-oklch-source.md)
-- [ADR-0009](./0009-token-naming.md)
+- [ADR-0010](./0010-2026-11-19-brand-color.md)（已被本 ADR 取代）
+- [ADR-0003](./0003-2026-11-14-oklch-source.md)
+- [ADR-0009](./0009-2026-11-19-token-naming.md)
 - `specs/2026-11-14-token-foundation/requirements.md` D7、D15

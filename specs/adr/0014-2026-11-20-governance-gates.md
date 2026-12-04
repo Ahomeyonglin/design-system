@@ -59,7 +59,7 @@ S3 上线后，`CHANGELOG.md` 完全手写，2026-11-20 的边框与遮罩调整
 
 ## 参考
 
-- [ADR-0007](./0007-sdd-process.md)
-- [ADR-0013](./0013-versioning-and-release.md)
+- [ADR-0007](./0007-2026-11-14-sdd-process.md)
+- [ADR-0013](./0013-2026-11-22-versioning-and-release.md)
 - `specs/2026-11-20-governance/requirements.md`
 - `specs/2026-11-20-governance/plan.md`

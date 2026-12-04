@@ -30,8 +30,8 @@ specs/2026-11-23-second-brand/
 ├── plan.md
 └── validation.md
 
-specs/adr/0016-zhixing-brand-color.md
-specs/adr/0017-brand-theme-overrides.md
+specs/adr/0016-2026-11-23-zhixing-brand-color.md
+specs/adr/0017-2026-11-23-brand-theme-overrides.md
 ```
 
 **修改**
