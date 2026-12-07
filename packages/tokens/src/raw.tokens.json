@@ -269,6 +269,22 @@
       "100": {
         "$value": { "value": 44, "unit": "px" },
         "$description": "控件高度 44px：满足 WCAG 2.5.5 最小目标尺寸。"
+      },
+      "200": {
+        "$value": { "value": 240, "unit": "px" },
+        "$description": "浮层窄宽 240px：就近说明这类短文案的浮层。"
+      },
+      "300": {
+        "$value": { "value": 360, "unit": "px" },
+        "$description": "浮层中宽 360px：全局提示面板。"
+      },
+      "400": {
+        "$value": { "value": 400, "unit": "px" },
+        "$description": "浮层宽 400px：侧向抽屉。"
+      },
+      "500": {
+        "$value": { "value": 560, "unit": "px" },
+        "$description": "浮层最宽 560px：阻断式对话框。"
       }
     },
     "shadow": {

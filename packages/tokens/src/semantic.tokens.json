@@ -309,6 +309,22 @@
         "$value": "{raw.size.100}",
         "$description": "可交互控件高度 44px，供 Button / TextField / Spinner 等消费；满足 WCAG 2.5.5 最小目标尺寸。"
       },
+      "tooltip": {
+        "$value": "{raw.size.200}",
+        "$description": "Tooltip 最大宽度 240px，避免短说明被拉成整行。"
+      },
+      "notice": {
+        "$value": "{raw.size.300}",
+        "$description": "Toast 与 Notification 面板宽度 360px。"
+      },
+      "drawer": {
+        "$value": "{raw.size.400}",
+        "$description": "Drawer 宽度 400px，仅右侧滑出。"
+      },
+      "modal": {
+        "$value": "{raw.size.500}",
+        "$description": "Modal 宽度 560px，居中阻断式对话框。"
+      },
       "indicator": {
         "$value": "{raw.space.300}",
         "$description": "红点角标直径 8px。"

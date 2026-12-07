@@ -778,6 +778,34 @@
           "unit": "px"
         }
       },
+      "raw.size.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "raw.size.300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "raw.size.400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "raw.size.500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
       "raw.space.100": {
         "$type": "dimension",
         "$value": {
@@ -1706,10 +1734,38 @@
           "unit": "px"
         }
       },
+      "semantic.size.drawer": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
       "semantic.size.indicator": {
         "$type": "dimension",
         "$value": {
           "value": 8,
+          "unit": "px"
+        }
+      },
+      "semantic.size.modal": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
+      "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.tooltip": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
           "unit": "px"
         }
       },
@@ -2737,6 +2793,34 @@
           "unit": "px"
         }
       },
+      "raw.size.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "raw.size.300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "raw.size.400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "raw.size.500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
       "raw.space.100": {
         "$type": "dimension",
         "$value": {
@@ -3665,10 +3749,38 @@
           "unit": "px"
         }
       },
+      "semantic.size.drawer": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
       "semantic.size.indicator": {
         "$type": "dimension",
         "$value": {
           "value": 8,
+          "unit": "px"
+        }
+      },
+      "semantic.size.modal": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
+      "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.tooltip": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
           "unit": "px"
         }
       },
@@ -4696,6 +4808,34 @@
           "unit": "px"
         }
       },
+      "raw.size.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "raw.size.300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "raw.size.400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "raw.size.500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
       "raw.space.100": {
         "$type": "dimension",
         "$value": {
@@ -5624,10 +5764,38 @@
           "unit": "px"
         }
       },
+      "semantic.size.drawer": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
       "semantic.size.indicator": {
         "$type": "dimension",
         "$value": {
           "value": 8,
+          "unit": "px"
+        }
+      },
+      "semantic.size.modal": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
+      "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.tooltip": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
           "unit": "px"
         }
       },
@@ -6655,6 +6823,34 @@
           "unit": "px"
         }
       },
+      "raw.size.200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "raw.size.300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "raw.size.400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "raw.size.500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
       "raw.space.100": {
         "$type": "dimension",
         "$value": {
@@ -7583,10 +7779,38 @@
           "unit": "px"
         }
       },
+      "semantic.size.drawer": {
+        "$type": "dimension",
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
       "semantic.size.indicator": {
         "$type": "dimension",
         "$value": {
           "value": 8,
+          "unit": "px"
+        }
+      },
+      "semantic.size.modal": {
+        "$type": "dimension",
+        "$value": {
+          "value": 560,
+          "unit": "px"
+        }
+      },
+      "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.tooltip": {
+        "$type": "dimension",
+        "$value": {
+          "value": 240,
           "unit": "px"
         }
       },
