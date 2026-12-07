@@ -1,0 +1,17 @@
+{
+  "comp": {
+    "$description": "组件层：只在组件确有独立调整需求时创建，全部 alias 到 semantic / raw，不写字面量。消费方仅限该组件自身。",
+    "progress": {
+      "$description": "Progress 的专属取值。",
+      "bar": {
+        "$type": "color",
+        "$description": "进度条填充。",
+        "bg": {
+          "$type": "color",
+          "$value": "{semantic.color.action.primary.bg}",
+          "$description": "brand tone 的进度条填充，默认跟随主操作色。"
+        }
+      }
+    }
+  }
+}

@@ -145,10 +145,7 @@ test('V4/V16/V17/V18 产物数量、分层与非颜色产物', () => {
   const badLayers = [];
   for (const [combo, tokens] of Object.entries(dist.combinations)) {
     for (const id of Object.keys(tokens)) {
-      if (!id.startsWith('raw.') && !id.startsWith('semantic.')) {
-        badLayers.push(`${combo} ${id}`);
-      }
-      if (id.startsWith('comp.')) {
+      if (!id.startsWith('raw.') && !id.startsWith('semantic.') && !id.startsWith('comp.')) {
         badLayers.push(`${combo} ${id}`);
       }
     }
@@ -156,7 +153,7 @@ test('V4/V16/V17/V18 产物数量、分层与非颜色产物', () => {
   assert.deepEqual(badLayers, [], `非法层级：${badLayers.join(', ')}`);
 
   for (const [combo, tokens] of Object.entries(dist.combinations)) {
-    assert.equal(Object.keys(tokens).length, 176, `${combo} token 数量应为 176`);
+    assert.equal(Object.keys(tokens).length, 177, `${combo} token 数量应为 177`);
     for (const [id, token] of Object.entries(tokens)) {
       if (token.$type === 'color') {
         assert.equal(token.$value.colorSpace, 'oklch', `${combo} ${id} 不是 oklch`);

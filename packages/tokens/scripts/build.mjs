@@ -355,6 +355,10 @@ for (const theme of themes) {
     declarations(id, unresolved[id], { honorAliases: true }),
   );
 
+  const compLines = sortedIds(unresolved, 'comp').flatMap((id) =>
+    declarations(id, unresolved[id], { honorAliases: true }),
+  );
+
   const colorOverrides = sortedIds(resolved, 'raw')
     .filter((id) => resolved[id].$type === 'color')
     .map((id) => `${cssVar(id)}: ${colorToOklch(resolved[id].$value)};`);
@@ -367,6 +371,9 @@ for (const theme of themes) {
       '',
       '/* semantic */',
       ...semanticLines,
+      '',
+      '/* comp */',
+      ...compLines,
     ].filter((line) => line !== undefined)),
     '',
     '@supports (color: oklch(0 0 0)) {',

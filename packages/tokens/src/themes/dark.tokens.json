@@ -177,5 +177,16 @@
         }
       }
     }
+  },
+  "comp": {
+    "$description": "暗色下的组件层覆盖：只重映射与亮色不同的组件 token。",
+    "progress": {
+      "bar": {
+        "bg": {
+          "$value": "{raw.color.brand.300}",
+          "$description": "暗色下用品牌 300：主操作色与轨道亮度接近，直接复用会低于 3:1；品牌 300 在 base 与 zhixing 下都能拉开对比。"
+        }
+      }
+    }
   }
 }

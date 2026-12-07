@@ -6,7 +6,8 @@
     "base": {
       "sources": [
         { "$ref": "raw.tokens.json" },
-        { "$ref": "semantic.tokens.json" }
+        { "$ref": "semantic.tokens.json" },
+        { "$ref": "comp.tokens.json" }
       ]
     }
   },
