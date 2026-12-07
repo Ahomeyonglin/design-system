@@ -1,0 +1,54 @@
+.ds-progress {
+  display: block;
+  overflow: hidden;
+  inline-size: 100%;
+  block-size: var(--semantic-space-inline-md);
+  background: var(--semantic-color-bg-subtle);
+  border-radius: var(--semantic-radius-pill);
+}
+
+.ds-progress__bar {
+  display: block;
+  inline-size: var(--ds-progress-value, 0%);
+  block-size: 100%;
+  border-radius: var(--semantic-radius-pill);
+  background: var(--semantic-color-action-primary-bg);
+}
+
+.ds-progress[data-tone='success'] .ds-progress__bar {
+  background: var(--semantic-color-status-success-text);
+}
+
+.ds-progress[data-tone='warning'] .ds-progress__bar {
+  background: var(--semantic-color-status-warning-text);
+}
+
+.ds-progress[data-tone='danger'] .ds-progress__bar {
+  background: var(--semantic-color-status-danger-text);
+}
+
+.ds-progress[data-indeterminate] .ds-progress__bar {
+  inline-size: 40%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-progress__bar {
+    transition: inline-size var(--semantic-motion-duration-base)
+      var(--semantic-motion-easing-standard);
+  }
+
+  .ds-progress[data-indeterminate] .ds-progress__bar {
+    animation: ds-progress-slide calc(var(--semantic-motion-duration-slow) * 3)
+      var(--semantic-motion-easing-standard) infinite;
+  }
+}
+
+@keyframes ds-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}

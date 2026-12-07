@@ -1,0 +1,51 @@
+{
+  "name": "Skeleton",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "占位骨架：内容加载前用弱化块占住版面，避免加载完成后布局跳动。",
+  "whenToUse": [
+    "已知内容结构，只需要等待数据返回。",
+    "列表或卡片的首屏加载，希望提前占住高度。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "耗时短且结构未知，只需要一个等待指示",
+      "use": "Spinner"
+    },
+    {
+      "when": "任务有明确完成比例",
+      "use": "Progress"
+    }
+  ],
+  "related": [
+    "Spinner",
+    "Progress",
+    "Empty"
+  ],
+  "props": [
+    {
+      "name": "lines",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "占位行数，每行高度取正文字号的行高。"
+    },
+    {
+      "name": "circle",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "渲染为圆形头像占位，直径取控件高度。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.motion.duration.slow",
+    "semantic.motion.easing.standard",
+    "semantic.radius.circle",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md"
+  ]
+}

@@ -1,0 +1,84 @@
+.ds-notification__region {
+  position: fixed;
+  inset-block-start: var(--semantic-space-inset-lg);
+  inset-inline-end: var(--semantic-space-inset-lg);
+  z-index: var(--semantic-z-index-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-space-stack-sm);
+  inline-size: var(--semantic-size-notice);
+  max-inline-size: calc(100vw - var(--semantic-space-inset-xl) * 2);
+  pointer-events: none;
+}
+
+.ds-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--semantic-space-inline-sm);
+  box-sizing: border-box;
+  padding: var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-toast);
+  pointer-events: auto;
+}
+
+.ds-notification__icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--semantic-text-body-md-font-size);
+}
+
+.ds-notification__content {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-notification__title {
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-notification__description {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-notification[data-tone='info'] .ds-notification__icon {
+  color: var(--semantic-color-status-info-text);
+}
+
+.ds-notification[data-tone='success'] .ds-notification__icon {
+  color: var(--semantic-color-status-success-text);
+}
+
+.ds-notification[data-tone='warning'] .ds-notification__icon {
+  color: var(--semantic-color-status-warning-text);
+}
+
+.ds-notification[data-tone='danger'] .ds-notification__icon {
+  color: var(--semantic-color-status-danger-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-notification {
+    animation: ds-notification-in var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-enter);
+  }
+}
+
+@keyframes ds-notification-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--semantic-space-stack-sm));
+  }
+}

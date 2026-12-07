@@ -1,0 +1,101 @@
+.ds-modal__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--semantic-z-index-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--semantic-space-inset-lg);
+  background: var(--semantic-color-bg-scrim);
+}
+
+.ds-modal__surface {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--semantic-size-modal);
+  max-block-size: 100%;
+  overflow-y: auto;
+  padding: var(--semantic-space-inset-lg);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface-raised);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-modal);
+}
+
+.ds-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--semantic-space-inline-md);
+  margin-block-end: var(--semantic-space-stack-md);
+}
+
+.ds-modal__title {
+  margin: 0;
+  font-family: var(--semantic-text-heading-md-font-family);
+  font-size: var(--semantic-text-heading-md-font-size);
+  font-weight: var(--semantic-text-heading-md-font-weight);
+  line-height: var(--semantic-text-heading-md-line-height);
+}
+
+.ds-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  color: var(--semantic-color-text-secondary);
+  background: transparent;
+  border-width: 0;
+  font-size: var(--semantic-text-heading-md-font-size);
+  cursor: pointer;
+}
+
+.ds-modal__close:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-modal__body {
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+}
+
+.ds-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-inline-sm);
+  margin-block-start: var(--semantic-space-stack-md);
+}
+
+@keyframes ds-modal-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ds-modal-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--semantic-space-stack-sm));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-modal__scrim {
+    animation: ds-modal-scrim-in var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-enter);
+  }
+
+  .ds-modal__surface {
+    animation: ds-modal-surface-in var(--semantic-motion-duration-base)
+      var(--semantic-motion-easing-enter);
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "Modal",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "阻断式对话框：需要用户处理完才能继续时使用，遮罩压暗页面，打开时焦点进入面板，关闭后回到触发元素。",
+  "whenToUse": [
+    "需要用户确认高风险操作或补充少量信息后才能继续。",
+    "内容较多，气泡放不下，但仍不该离开当前页面。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需要确认一个短操作",
+      "use": "Popconfirm"
+    },
+    {
+      "when": "内容是一个可并行浏览的侧栏任务",
+      "use": "Drawer"
+    }
+  ],
+  "related": [
+    "Drawer",
+    "Popconfirm",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "是否显示，必须受控；组件不自行改状态。"
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "请求关闭的回调，由调用方决定是否真的关闭。"
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "标题，同时作为面板的可读名称。"
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": true,
+      "description": "关闭按钮的读屏名称，组件不提供默认文案。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "面板正文。"
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "底部操作区插槽，组件不内置按钮。"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否允许 Esc 与点击遮罩关闭。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.scrim",
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.focus",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.elevation.modal",
+    "semantic.motion.duration.base",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.enter",
+    "semantic.radius.surface",
+    "semantic.size.modal",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.space.stack.md",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.heading.md",
+    "semantic.z-index.overlay"
+  ]
+}

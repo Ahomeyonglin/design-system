@@ -156,6 +156,13 @@ function scanFile(path) {
       if (/\bstyle\s*=/.test(line)) {
         report(rel, lineNumber, '出现内联样式 style=，请改用组件变体 express');
       }
+      if (/@floating-ui\/react/.test(line)) {
+        report(
+          rel,
+          lineNumber,
+          '组件内禁止直接引用 @floating-ui/react，浮层定位与焦点管理走 src/lib/overlay',
+        );
+      }
       if (/\b(?:className|style)\s*\??\s*:/.test(line)) {
         report(rel, lineNumber, 'props 类型包含 className / style，组件不对外暴露样式入口');
       }

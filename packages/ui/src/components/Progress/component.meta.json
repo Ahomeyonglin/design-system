@@ -1,0 +1,58 @@
+{
+  "name": "Progress",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "线形进度条：有 value 时显示确定进度，无 value 时显示不确定动画，用于表达任务正在推进。",
+  "whenToUse": [
+    "上传、导入等任务能给出完成比例。",
+    "任务耗时不确定，需要先给出「正在处理」的持续反馈。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是短暂等待，没有进度信息",
+      "use": "Spinner"
+    },
+    {
+      "when": "任务已经结束，需要展示结果",
+      "use": "Result"
+    }
+  ],
+  "related": [
+    "Spinner",
+    "Result",
+    "Skeleton"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "0–100 的完成百分比；省略时渲染不确定动画。"
+    },
+    {
+      "name": "tone",
+      "type": "\"brand\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"brand\"",
+      "description": "进度条语义色。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "进度条的可读名称，供辅助技术朗读。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.bg.subtle",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.text",
+    "semantic.motion.duration.base",
+    "semantic.motion.duration.slow",
+    "semantic.motion.easing.standard",
+    "semantic.radius.pill",
+    "semantic.space.inline.md"
+  ]
+}

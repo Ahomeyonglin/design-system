@@ -1,0 +1,36 @@
+.ds-tooltip__reference {
+  display: inline-flex;
+}
+
+.ds-tooltip {
+  z-index: var(--semantic-z-index-dropdown);
+  box-sizing: border-box;
+  max-inline-size: var(--semantic-size-tooltip);
+  padding-block: var(--semantic-space-stack-sm);
+  padding-inline: var(--semantic-space-inset-sm);
+  overflow-wrap: break-word;
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  box-shadow: var(--semantic-elevation-overlay);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-tooltip {
+    animation: ds-tooltip-in var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-enter);
+  }
+}
+
+@keyframes ds-tooltip-in {
+  from {
+    opacity: 0;
+  }
+}

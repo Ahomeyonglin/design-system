@@ -485,6 +485,96 @@
       ]
     },
     {
+      "id": "Drawer",
+      "name": "Drawer",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Drawer",
+      "$description": "侧向抽屉：从右侧滑出一块可滚动的面板，适合在不离开当前页面的情况下查看或编辑一组内容。",
+      "whenToUse": [
+        "需要在当前页面旁查看或编辑一组字段，且内容比气泡多。",
+        "希望保留页面上下文，用户能随时收起回到原处。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "操作必须处理完才能继续，需要完全阻断页面",
+          "use": "Modal"
+        },
+        {
+          "when": "只是展示一条简短说明",
+          "use": "Tooltip"
+        }
+      ],
+      "related": [
+        "Modal",
+        "Popover",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "是否显示，必须受控；组件不自行改状态。"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "请求关闭的回调，由调用方决定是否真的关闭。"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "标题，同时作为面板的可读名称。"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": true,
+          "description": "关闭按钮的读屏名称，组件不提供默认文案。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "抽屉正文。"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "底部操作区插槽，组件不内置按钮。"
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "是否允许 Esc 与点击遮罩关闭。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.scrim",
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.focus",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.elevation.modal",
+        "semantic.motion.duration.base",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.size.drawer",
+        "semantic.space.inline.md",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.stack.md",
+        "semantic.text.body.md",
+        "semantic.text.heading.md",
+        "semantic.z-index.overlay"
+      ]
+    },
+    {
       "id": "Empty",
       "name": "Empty",
       "category": "feedback",
@@ -715,6 +805,390 @@
       ]
     },
     {
+      "id": "Modal",
+      "name": "Modal",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Modal",
+      "$description": "阻断式对话框：需要用户处理完才能继续时使用，遮罩压暗页面，打开时焦点进入面板，关闭后回到触发元素。",
+      "whenToUse": [
+        "需要用户确认高风险操作或补充少量信息后才能继续。",
+        "内容较多，气泡放不下，但仍不该离开当前页面。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要确认一个短操作",
+          "use": "Popconfirm"
+        },
+        {
+          "when": "内容是一个可并行浏览的侧栏任务",
+          "use": "Drawer"
+        }
+      ],
+      "related": [
+        "Drawer",
+        "Popconfirm",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "是否显示，必须受控；组件不自行改状态。"
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": true,
+          "description": "请求关闭的回调，由调用方决定是否真的关闭。"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "标题，同时作为面板的可读名称。"
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": true,
+          "description": "关闭按钮的读屏名称，组件不提供默认文案。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "面板正文。"
+        },
+        {
+          "name": "footer",
+          "type": "ReactNode",
+          "required": false,
+          "description": "底部操作区插槽，组件不内置按钮。"
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "是否允许 Esc 与点击遮罩关闭。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.scrim",
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.focus",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.elevation.modal",
+        "semantic.motion.duration.base",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.radius.surface",
+        "semantic.size.modal",
+        "semantic.space.inline.md",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.stack.md",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.heading.md",
+        "semantic.z-index.overlay"
+      ]
+    },
+    {
+      "id": "Notification",
+      "name": "Notification",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Notification",
+      "$description": "通知：右上角堆叠显示较长反馈，默认 5 秒关闭，不抢焦点。业务代码通过 NotificationProvider 与 useNotification() 触发，而不是直接渲染 Notification。",
+      "whenToUse": [
+        "需要在右上角告知一条较长的结果或提醒，用户可能稍后再看。",
+        "后台任务完成、需要保留一小段时间的反馈。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "反馈只有一句结论，且应立即消失",
+          "use": "Toast"
+        },
+        {
+          "when": "提示必须留在页面内直到问题被处理",
+          "use": "Alert"
+        }
+      ],
+      "related": [
+        "Toast",
+        "Alert"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "一句话结论。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充说明，可为空。"
+        },
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "defaultValue": "\"info\"",
+          "description": "通知语义，决定前面图标与颜色。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.default",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.info.text",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.elevation.toast",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.radius.surface",
+        "semantic.size.notice",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.xl",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.toast"
+      ]
+    },
+    {
+      "id": "Popconfirm",
+      "name": "Popconfirm",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Popconfirm",
+      "$description": "二次确认气泡：在触发元素旁确认一个破坏性或不可撤销的操作，确认后自动关闭。",
+      "whenToUse": [
+        "删除、移除等操作需要用户再确认一次再执行。",
+        "确认内容短，不值得开一个完整对话框。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "确认内容需要表单或多个选项",
+          "use": "Modal"
+        },
+        {
+          "when": "只是展示信息，不需要用户决定",
+          "use": "Popover"
+        }
+      ],
+      "related": [
+        "Popover",
+        "Button",
+        "Modal"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "一句话确认问题，例如「删除这个文件？」。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充后果说明。"
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "required": true,
+          "description": "确认按钮文案，组件不提供默认文案。"
+        },
+        {
+          "name": "cancelText",
+          "type": "string",
+          "required": true,
+          "description": "取消按钮文案，组件不提供默认文案。"
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"warning\"",
+          "required": false,
+          "defaultValue": "\"danger\"",
+          "description": "确认标题的语义色：破坏性操作用 danger，可逆但需谨慎用 warning。"
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": false,
+          "description": "确认回调，调用后浮层自动关闭。"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "受控显隐，原样透传给 Popover。"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "显隐变化回调，原样透传给 Popover。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "触发元素。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.status.danger.text",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.secondary",
+        "semantic.space.inline.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Popover",
+      "name": "Popover",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Popover",
+      "$description": "交互气泡：点击触发，浮层里可以放任意节点（表单、按钮、说明），Esc 与点击外部关闭。",
+      "whenToUse": [
+        "触发元素旁边需要展开一块可交互的临时内容。",
+        "筛选、快捷操作或补充设置不值得单独开一个对话框。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要一句不可交互的解释",
+          "use": "Tooltip"
+        },
+        {
+          "when": "操作需要阻断当前流程并等待用户决定",
+          "use": "Modal"
+        }
+      ],
+      "related": [
+        "Tooltip",
+        "Popconfirm",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true,
+          "description": "浮层内容，可以放任意节点。"
+        },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\"",
+          "required": false,
+          "defaultValue": "\"bottom-start\"",
+          "description": "浮层相对触发元素的朝向。"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "受控显隐；传入后点击只上报 onOpenChange，显隐完全由该值决定。"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "显隐变化回调，受控与非受控都会触发。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "触发元素。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.default",
+        "semantic.color.text.primary",
+        "semantic.elevation.overlay",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.radius.surface",
+        "semantic.space.inset.md",
+        "semantic.space.inset.xl",
+        "semantic.text.body.sm",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
+      "id": "Progress",
+      "name": "Progress",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Progress",
+      "$description": "线形进度条：有 value 时显示确定进度，无 value 时显示不确定动画，用于表达任务正在推进。",
+      "whenToUse": [
+        "上传、导入等任务能给出完成比例。",
+        "任务耗时不确定，需要先给出「正在处理」的持续反馈。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是短暂等待，没有进度信息",
+          "use": "Spinner"
+        },
+        {
+          "when": "任务已经结束，需要展示结果",
+          "use": "Result"
+        }
+      ],
+      "related": [
+        "Spinner",
+        "Result",
+        "Skeleton"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "0–100 的完成百分比；省略时渲染不确定动画。"
+        },
+        {
+          "name": "tone",
+          "type": "\"brand\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "defaultValue": "\"brand\"",
+          "description": "进度条语义色。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "进度条的可读名称，供辅助技术朗读。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.bg.subtle",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.text",
+        "semantic.motion.duration.base",
+        "semantic.motion.duration.slow",
+        "semantic.motion.easing.standard",
+        "semantic.radius.pill",
+        "semantic.space.inline.md"
+      ]
+    },
+    {
       "id": "Radio",
       "name": "Radio",
       "category": "form",
@@ -841,6 +1315,80 @@
       ]
     },
     {
+      "id": "Result",
+      "name": "Result",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Result",
+      "$description": "结果块：用图标、结论、说明与操作表达一个流程的最终状态，适合放在页面或卡片中替代空白内容。",
+      "whenToUse": [
+        "提交、支付、导入等流程结束后需要给出明确结论。",
+        "空状态需要区分「成功但无数据」与「出错需处理」。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是流程进行中的等待反馈",
+          "use": "Progress"
+        },
+        {
+          "when": "需要用户立刻处理的风险，且尚未结束",
+          "use": "Alert"
+        }
+      ],
+      "related": [
+        "Empty",
+        "Alert",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "defaultValue": "\"info\"",
+          "description": "结果语义，决定图标与配色。"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "一句话结论。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充原因或下一步说明。"
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false,
+          "description": "操作插槽，通常放一个或两个 Button。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.status.danger.bg",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.info.bg",
+        "semantic.color.status.info.text",
+        "semantic.color.status.success.bg",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.bg",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.secondary",
+        "semantic.radius.circle",
+        "semantic.size.control",
+        "semantic.size.notice",
+        "semantic.space.inline.lg",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.xl",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.heading.md"
+      ]
+    },
+    {
       "id": "Select",
       "name": "Select",
       "category": "form",
@@ -931,6 +1479,58 @@
         "semantic.space.stack.sm",
         "semantic.text.body.md",
         "semantic.z-index.dropdown"
+      ]
+    },
+    {
+      "id": "Skeleton",
+      "name": "Skeleton",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Skeleton",
+      "$description": "占位骨架：内容加载前用弱化块占住版面，避免加载完成后布局跳动。",
+      "whenToUse": [
+        "已知内容结构，只需要等待数据返回。",
+        "列表或卡片的首屏加载，希望提前占住高度。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "耗时短且结构未知，只需要一个等待指示",
+          "use": "Spinner"
+        },
+        {
+          "when": "任务有明确完成比例",
+          "use": "Progress"
+        }
+      ],
+      "related": [
+        "Spinner",
+        "Progress",
+        "Empty"
+      ],
+      "props": [
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "占位行数，每行高度取正文字号的行高。"
+        },
+        {
+          "name": "circle",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "渲染为圆形头像占位，直径取控件高度。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.subtle",
+        "semantic.motion.duration.slow",
+        "semantic.motion.easing.standard",
+        "semantic.radius.circle",
+        "semantic.radius.control",
+        "semantic.size.control",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md"
       ]
     },
     {
@@ -1372,6 +1972,148 @@
         "semantic.text.body.md",
         "semantic.text.body.sm",
         "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Toast",
+      "name": "Toast",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Toast",
+      "$description": "轻提示：顶部居中短暂显示一条状态反馈，默认 3 秒自动关闭，最多同时 3 条。业务代码通过 ToastProvider 与 useToast() 触发，而不是直接渲染 Toast。",
+      "whenToUse": [
+        "操作完成后的短反馈，例如保存成功、已复制。",
+        "失败原因需要告知，但不阻断用户继续操作。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "提示需要长时间停留，或需要带操作按钮",
+          "use": "Notification"
+        },
+        {
+          "when": "提示必须留在页面内，直到问题被处理",
+          "use": "Alert"
+        }
+      ],
+      "related": [
+        "Notification",
+        "Alert"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "一句话结论，例如「设置已保存」。"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "补充说明，可为空。"
+        },
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false,
+          "defaultValue": "\"info\"",
+          "description": "提示语义，决定前面图标与颜色。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.default",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.info.text",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.elevation.toast",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.radius.surface",
+        "semantic.size.notice",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.toast"
+      ]
+    },
+    {
+      "id": "Tooltip",
+      "name": "Tooltip",
+      "category": "feedback",
+      "importPath": "@ahomeyonglin/ui/Tooltip",
+      "$description": "就近说明气泡：hover 或 focus 显示一句纯文本解释，Esc 关闭；不承载按钮等交互内容。",
+      "whenToUse": [
+        "图标按钮或缩写需要一个简短的补充说明。",
+        "字段或指标的含义无法在界面内展开说明，只能就近提示。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "浮层里需要放按钮、链接等可交互内容",
+          "use": "Popover"
+        },
+        {
+          "when": "说明需要一直可见，且可能有多行结构与操作",
+          "use": "Alert"
+        }
+      ],
+      "related": [
+        "Popover",
+        "Icon",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": true,
+          "description": "说明文本，只能是纯文本。"
+        },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\"",
+          "required": false,
+          "defaultValue": "\"top\"",
+          "description": "浮层相对触发元素的朝向。"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "受控显隐；传入后显隐只由该值决定，hover 与 focus 只上报 onOpenChange。"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "显隐变化回调，受控与非受控都会触发。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "触发元素，通常是一个可聚焦控件。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.surface-raised",
+        "semantic.color.border.default",
+        "semantic.color.text.primary",
+        "semantic.elevation.overlay",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.enter",
+        "semantic.radius.control",
+        "semantic.size.tooltip",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.sm",
+        "semantic.z-index.dropdown"
       ]
     }
   ]

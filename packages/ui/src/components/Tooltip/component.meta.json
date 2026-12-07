@@ -1,0 +1,72 @@
+{
+  "name": "Tooltip",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "就近说明气泡：hover 或 focus 显示一句纯文本解释，Esc 关闭；不承载按钮等交互内容。",
+  "whenToUse": [
+    "图标按钮或缩写需要一个简短的补充说明。",
+    "字段或指标的含义无法在界面内展开说明，只能就近提示。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "浮层里需要放按钮、链接等可交互内容",
+      "use": "Popover"
+    },
+    {
+      "when": "说明需要一直可见，且可能有多行结构与操作",
+      "use": "Alert"
+    }
+  ],
+  "related": [
+    "Popover",
+    "Icon",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "content",
+      "type": "string",
+      "required": true,
+      "description": "说明文本，只能是纯文本。"
+    },
+    {
+      "name": "placement",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\"",
+      "required": false,
+      "defaultValue": "\"top\"",
+      "description": "浮层相对触发元素的朝向。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "受控显隐；传入后显隐只由该值决定，hover 与 focus 只上报 onOpenChange。"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "显隐变化回调，受控与非受控都会触发。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "触发元素，通常是一个可聚焦控件。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.default",
+    "semantic.color.text.primary",
+    "semantic.elevation.overlay",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.enter",
+    "semantic.radius.control",
+    "semantic.size.tooltip",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.sm",
+    "semantic.z-index.dropdown"
+  ]
+}

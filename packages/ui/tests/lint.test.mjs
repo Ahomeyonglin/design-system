@@ -110,6 +110,17 @@ test('R5 反例：内联 style 失败', () => {
   assert.match(result.output, /内联样式/);
 });
 
+test('R10 反例：组件直接引用 Floating UI 失败', () => {
+  const result = runLint((src) => {
+    append(
+      join(src, 'components/Text/Text.tsx'),
+      "\nimport { useFloating } from '@floating-ui/react';\n",
+    );
+  });
+  assert.notEqual(result.code, 0);
+  assert.match(result.output, /src\/lib\/overlay/);
+});
+
 test('R5 反例：props 含 className 失败', () => {
   const result = runLint((src) => {
     const file = join(src, 'components/Text/Text.tsx');

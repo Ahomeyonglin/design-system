@@ -1,0 +1,89 @@
+{
+  "name": "Drawer",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "侧向抽屉：从右侧滑出一块可滚动的面板，适合在不离开当前页面的情况下查看或编辑一组内容。",
+  "whenToUse": [
+    "需要在当前页面旁查看或编辑一组字段，且内容比气泡多。",
+    "希望保留页面上下文，用户能随时收起回到原处。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "操作必须处理完才能继续，需要完全阻断页面",
+      "use": "Modal"
+    },
+    {
+      "when": "只是展示一条简短说明",
+      "use": "Tooltip"
+    }
+  ],
+  "related": [
+    "Modal",
+    "Popover",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": true,
+      "description": "是否显示，必须受控；组件不自行改状态。"
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": true,
+      "description": "请求关闭的回调，由调用方决定是否真的关闭。"
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "标题，同时作为面板的可读名称。"
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": true,
+      "description": "关闭按钮的读屏名称，组件不提供默认文案。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "抽屉正文。"
+    },
+    {
+      "name": "footer",
+      "type": "ReactNode",
+      "required": false,
+      "description": "底部操作区插槽，组件不内置按钮。"
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否允许 Esc 与点击遮罩关闭。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.scrim",
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.focus",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.elevation.modal",
+    "semantic.motion.duration.base",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.enter",
+    "semantic.size.drawer",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.space.stack.md",
+    "semantic.text.body.md",
+    "semantic.text.heading.md",
+    "semantic.z-index.overlay"
+  ]
+}

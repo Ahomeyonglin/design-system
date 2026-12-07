@@ -1,0 +1,34 @@
+.ds-popover__reference {
+  display: inline-flex;
+}
+
+.ds-popover {
+  z-index: var(--semantic-z-index-dropdown);
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - var(--semantic-space-inset-xl) * 2);
+  padding: var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-overlay);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-popover {
+    animation: ds-popover-in var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-enter);
+  }
+}
+
+@keyframes ds-popover-in {
+  from {
+    opacity: 0;
+  }
+}

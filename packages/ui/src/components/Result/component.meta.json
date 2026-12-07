@@ -1,0 +1,73 @@
+{
+  "name": "Result",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "结果块：用图标、结论、说明与操作表达一个流程的最终状态，适合放在页面或卡片中替代空白内容。",
+  "whenToUse": [
+    "提交、支付、导入等流程结束后需要给出明确结论。",
+    "空状态需要区分「成功但无数据」与「出错需处理」。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是流程进行中的等待反馈",
+      "use": "Progress"
+    },
+    {
+      "when": "需要用户立刻处理的风险，且尚未结束",
+      "use": "Alert"
+    }
+  ],
+  "related": [
+    "Empty",
+    "Alert",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"info\"",
+      "description": "结果语义，决定图标与配色。"
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "一句话结论。"
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "补充原因或下一步说明。"
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "操作插槽，通常放一个或两个 Button。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.status.danger.bg",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.info.bg",
+    "semantic.color.status.info.text",
+    "semantic.color.status.success.bg",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.bg",
+    "semantic.color.status.warning.text",
+    "semantic.color.text.secondary",
+    "semantic.radius.circle",
+    "semantic.size.control",
+    "semantic.size.notice",
+    "semantic.space.inline.lg",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.space.inset.xl",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.heading.md"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "Popconfirm",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "二次确认气泡：在触发元素旁确认一个破坏性或不可撤销的操作，确认后自动关闭。",
+  "whenToUse": [
+    "删除、移除等操作需要用户再确认一次再执行。",
+    "确认内容短，不值得开一个完整对话框。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "确认内容需要表单或多个选项",
+      "use": "Modal"
+    },
+    {
+      "when": "只是展示信息，不需要用户决定",
+      "use": "Popover"
+    }
+  ],
+  "related": [
+    "Popover",
+    "Button",
+    "Modal"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "一句话确认问题，例如「删除这个文件？」。"
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "补充后果说明。"
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "required": true,
+      "description": "确认按钮文案，组件不提供默认文案。"
+    },
+    {
+      "name": "cancelText",
+      "type": "string",
+      "required": true,
+      "description": "取消按钮文案，组件不提供默认文案。"
+    },
+    {
+      "name": "tone",
+      "type": "\"danger\" | \"warning\"",
+      "required": false,
+      "defaultValue": "\"danger\"",
+      "description": "确认标题的语义色：破坏性操作用 danger，可逆但需谨慎用 warning。"
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void",
+      "required": false,
+      "description": "确认回调，调用后浮层自动关闭。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "受控显隐，原样透传给 Popover。"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "显隐变化回调，原样透传给 Popover。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "触发元素。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.status.danger.text",
+    "semantic.color.status.warning.text",
+    "semantic.color.text.secondary",
+    "semantic.space.inline.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.label.md"
+  ]
+}

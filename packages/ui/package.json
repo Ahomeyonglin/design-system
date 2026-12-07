@@ -95,6 +95,46 @@
     "./Switch": {
       "types": "./dist/components/Switch/Switch.d.ts",
       "default": "./dist/components/Switch/Switch.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/components/Tooltip/Tooltip.d.ts",
+      "default": "./dist/components/Tooltip/Tooltip.js"
+    },
+    "./Popover": {
+      "types": "./dist/components/Popover/Popover.d.ts",
+      "default": "./dist/components/Popover/Popover.js"
+    },
+    "./Popconfirm": {
+      "types": "./dist/components/Popconfirm/Popconfirm.d.ts",
+      "default": "./dist/components/Popconfirm/Popconfirm.js"
+    },
+    "./Modal": {
+      "types": "./dist/components/Modal/Modal.d.ts",
+      "default": "./dist/components/Modal/Modal.js"
+    },
+    "./Drawer": {
+      "types": "./dist/components/Drawer/Drawer.d.ts",
+      "default": "./dist/components/Drawer/Drawer.js"
+    },
+    "./Toast": {
+      "types": "./dist/components/Toast/Toast.d.ts",
+      "default": "./dist/components/Toast/Toast.js"
+    },
+    "./Notification": {
+      "types": "./dist/components/Notification/Notification.d.ts",
+      "default": "./dist/components/Notification/Notification.js"
+    },
+    "./Progress": {
+      "types": "./dist/components/Progress/Progress.d.ts",
+      "default": "./dist/components/Progress/Progress.js"
+    },
+    "./Result": {
+      "types": "./dist/components/Result/Result.d.ts",
+      "default": "./dist/components/Result/Result.js"
+    },
+    "./Skeleton": {
+      "types": "./dist/components/Skeleton/Skeleton.d.ts",
+      "default": "./dist/components/Skeleton/Skeleton.js"
     }
   },
   "publishConfig": {

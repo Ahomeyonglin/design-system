@@ -1,0 +1,71 @@
+{
+  "name": "Popover",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "交互气泡：点击触发，浮层里可以放任意节点（表单、按钮、说明），Esc 与点击外部关闭。",
+  "whenToUse": [
+    "触发元素旁边需要展开一块可交互的临时内容。",
+    "筛选、快捷操作或补充设置不值得单独开一个对话框。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需要一句不可交互的解释",
+      "use": "Tooltip"
+    },
+    {
+      "when": "操作需要阻断当前流程并等待用户决定",
+      "use": "Modal"
+    }
+  ],
+  "related": [
+    "Tooltip",
+    "Popconfirm",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": "浮层内容，可以放任意节点。"
+    },
+    {
+      "name": "placement",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"top-start\" | \"top-end\" | \"bottom-start\" | \"bottom-end\"",
+      "required": false,
+      "defaultValue": "\"bottom-start\"",
+      "description": "浮层相对触发元素的朝向。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "受控显隐；传入后点击只上报 onOpenChange，显隐完全由该值决定。"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "显隐变化回调，受控与非受控都会触发。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "触发元素。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.default",
+    "semantic.color.text.primary",
+    "semantic.elevation.overlay",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.enter",
+    "semantic.radius.surface",
+    "semantic.space.inset.md",
+    "semantic.space.inset.xl",
+    "semantic.text.body.sm",
+    "semantic.z-index.dropdown"
+  ]
+}

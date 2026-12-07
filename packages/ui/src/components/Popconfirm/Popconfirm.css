@@ -1,0 +1,32 @@
+.ds-popconfirm {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-popconfirm__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-popconfirm__description {
+  color: var(--semantic-color-text-secondary);
+}
+
+.ds-popconfirm__actions {
+  display: inline-flex;
+  justify-content: flex-end;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-popconfirm[data-tone='danger'] .ds-popconfirm__title {
+  color: var(--semantic-color-status-danger-text);
+}
+
+.ds-popconfirm[data-tone='warning'] .ds-popconfirm__title {
+  color: var(--semantic-color-status-warning-text);
+}

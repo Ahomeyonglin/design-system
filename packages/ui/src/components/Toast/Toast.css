@@ -1,0 +1,86 @@
+.ds-toast__region {
+  position: fixed;
+  inset-block-start: var(--semantic-space-inset-lg);
+  inset-inline: 0;
+  z-index: var(--semantic-z-index-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--semantic-space-stack-sm);
+  padding-inline: var(--semantic-space-inset-lg);
+  pointer-events: none;
+}
+
+.ds-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--semantic-space-inline-sm);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--semantic-size-notice);
+  padding: var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-toast);
+  pointer-events: auto;
+}
+
+.ds-toast__icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--semantic-text-body-md-font-size);
+}
+
+.ds-toast__content {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-toast__title {
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-toast__description {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-toast[data-tone='info'] .ds-toast__icon {
+  color: var(--semantic-color-status-info-text);
+}
+
+.ds-toast[data-tone='success'] .ds-toast__icon {
+  color: var(--semantic-color-status-success-text);
+}
+
+.ds-toast[data-tone='warning'] .ds-toast__icon {
+  color: var(--semantic-color-status-warning-text);
+}
+
+.ds-toast[data-tone='danger'] .ds-toast__icon {
+  color: var(--semantic-color-status-danger-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-toast {
+    animation: ds-toast-in var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-enter);
+  }
+}
+
+@keyframes ds-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--semantic-space-stack-sm) * -1));
+  }
+}

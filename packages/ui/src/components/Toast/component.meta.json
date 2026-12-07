@@ -1,0 +1,68 @@
+{
+  "name": "Toast",
+  "category": "feedback",
+  "schemaVersion": 2,
+  "$description": "轻提示：顶部居中短暂显示一条状态反馈，默认 3 秒自动关闭，最多同时 3 条。业务代码通过 ToastProvider 与 useToast() 触发，而不是直接渲染 Toast。",
+  "whenToUse": [
+    "操作完成后的短反馈，例如保存成功、已复制。",
+    "失败原因需要告知，但不阻断用户继续操作。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "提示需要长时间停留，或需要带操作按钮",
+      "use": "Notification"
+    },
+    {
+      "when": "提示必须留在页面内，直到问题被处理",
+      "use": "Alert"
+    }
+  ],
+  "related": [
+    "Notification",
+    "Alert"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "一句话结论，例如「设置已保存」。"
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "补充说明，可为空。"
+    },
+    {
+      "name": "tone",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"info\"",
+      "description": "提示语义，决定前面图标与颜色。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.surface-raised",
+    "semantic.color.border.default",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.info.text",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.text",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.elevation.toast",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.enter",
+    "semantic.radius.surface",
+    "semantic.size.notice",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.space.inset.md",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md",
+    "semantic.z-index.toast"
+  ]
+}

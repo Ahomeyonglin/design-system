@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -27,3 +27,27 @@ test('浮层底座：lib 三件齐全且不进入 registry', () => {
   assert.equal(ids.includes('Overlay'), false);
   assert.equal(ids.includes('OverlayPortal'), false);
 });
+
+test('浮层底座：ModalSurface 存在且组件不直接引用 Floating UI', () => {
+  assert.ok(
+    existsSync(join(pkgRoot, 'src/lib/overlay/ModalSurface.tsx')),
+    '缺少 ModalSurface',
+  );
+
+  const componentsDir = join(pkgRoot, 'src/components');
+  const offenders = readdirSync(componentsDir, { recursive: true })
+    .map((file) => String(file))
+    .filter((file) => file.endsWith('.tsx'))
+    .filter((file) =>
+      readFileSync(join(componentsDir, file), 'utf8').includes('@floating-ui/react'),
+    );
+
+  assert.deepEqual(offenders, [], `组件内直接引用 Floating UI：${offenders.join(', ')}`);
+});
+
+test('全局提示底座：队列与计时逻辑在 src/lib/notice', () => {
+  for (const file of ['queue.ts', 'useNoticeQueue.ts']) {
+    assert.ok(existsSync(join(pkgRoot, 'src/lib/notice', file)), `缺少 ${file}`);
+  }
+});
+
