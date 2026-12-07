@@ -166,6 +166,7 @@ src/components/<PascalCase>/
 | 版本一致性 | 根与三个包锁步同版本，包间依赖固定 `workspace:*`；`pnpm release:check` |
 | 发版状态 | 最新 `v*` tag 必须等于 `v<version>`，`CHANGELOG.md` 含对应版本区块 |
 | token 弃用 | 构建保留 `$deprecated`；组件 lint 禁止消费已弃用 token；删除需最近 `v*` tag 中已弃用 |
+| 前端运行时行为 | 焦点与键盘、减弱动效、四主题配色不做浏览器自动化（ADR-0020）；发版前按 `specs/release-checklist.md` 人工验收并回填当批 `validation.md` |
 | 发布 | 推送 `v*` tag 触发 `.github/workflows/publish.yml`：先校验版本，再按 tokens → ui 发布，已存在版本跳过 |
 
 ## 7. 明确禁止

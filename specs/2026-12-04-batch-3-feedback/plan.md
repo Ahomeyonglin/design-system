@@ -67,6 +67,6 @@ pnpm release:check
 | 焦点捕获与还原在多层浮层下失效 | 先做单层 Modal / Drawer，验证 Tab 循环与焦点还原，再接入 Popconfirm |
 | 队列计时器使测试不稳定 | 队列纯函数化（入队 / 出队 / 到期），计时器通过参数注入，测试用假定时器 |
 | 浮层动画与 `prefers-reduced-motion` 冲突 | 动画只写在 `@media (prefers-reduced-motion: no-preference)` 内，降级路径无过渡 |
-| 预览需要交互才能看到浮层，截图为空 | 预览使用默认展开的受控示例（`Modal` / `Drawer` 用 `open` 固定示例），docs test 只校验登记完整性 |
+| 预览需要交互才能看到浮层，截图为空 | 预览默认关闭，浮层由点击 / 悬停打开，卡片只展示触发按钮。不采用「默认展开」：组件地图页会同时挂载全部预览，默认展开会叠加多个模态、锁死页面滚动并自动弹出提示 |
 | 新增宽度 token 影响快照与展示页 | token 先行提交，快照与 `/space` 同步验证后再动组件 |
 | 组件内直接引用 Floating UI 导致底座分裂 | 在 `scripts/lint-components.mjs` 新增检查：`src/components/**` 禁止 import `@floating-ui/react` |

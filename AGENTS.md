@@ -33,7 +33,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 
 **第二品牌 zhixing 已接入**：品牌级暗色语义覆盖（dark 下 `action.primary` 使用品牌 400/500），规格见 `specs/2026-11-23-second-brand/`，决策见 ADR-0016 / ADR-0017。
 
-**S5 组件全面化进行中**：目标是对标 Ant Design / TDesign 的通用组件覆盖（约 60 个，排除移动端、强业务与纯装饰组件），分六批交付；允许按规格先于页面需求建设组件，但组件内部仍禁止预埋参数。阶段 0 基础设施、批次 1 与批次 2（数据录入：Checkbox / CheckboxGroup / Radio / RadioGroup / Switch / Slider / InputNumber / Select，`TextField` 增加多行）已完成，下一批为批次 3。规格见 `specs/2026-11-30-component-expansion/` 与 `specs/2026-12-01-batch-2-data-entry/`。
+**S5 组件全面化进行中**：目标是对标 Ant Design / TDesign 的通用组件覆盖（约 60 个，排除移动端、强业务与纯装饰组件），分六批交付；允许按规格先于页面需求建设组件，但组件内部仍禁止预埋参数。阶段 0 基础设施、批次 1、批次 2（数据录入：Checkbox / CheckboxGroup / Radio / RadioGroup / Switch / Slider / InputNumber / Select，`TextField` 增加多行）与批次 3（浮层与反馈：Tooltip / Popover / Popconfirm / Modal / Drawer / Toast / Notification / Progress / Result / Skeleton）已完成，下一批为批次 4。规格见 `specs/2026-11-30-component-expansion/`、`specs/2026-12-01-batch-2-data-entry/` 与 `specs/2026-12-04-batch-3-feedback/`。
 
 因此：
 
@@ -95,6 +95,7 @@ specs/             宪法、功能规格与 ADR（决策记录见 specs/adr/READ
 | 新增组件 | 同步 `exports`、`registry.json`、meta 三段说明与文档站预览映射；组件地图缺预览视为未完成 |
 | 组件 props / 变体 | 同步 `component.meta.json`；用法属于 `registry.json` 与 meta，不写进 `AGENTS.md` |
 | 阶段状态 / 包名 / 发布方式 / 文档站 URL | 审计 `README.md`、`specs/roadmap.md` 与 `.trae/skills/` 中的相关陈述；易变事实只在一处定义，其余引用 |
+| 发版前 | 按 `specs/release-checklist.md` 逐项执行人工验收，结果回填到当批 `validation.md` |
 
 ## 7. 工作方式
 
