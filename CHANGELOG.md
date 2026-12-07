@@ -12,9 +12,14 @@
 
 ### Added
 
+- tokens: 新增 comp 层与 Progress 进度条 token（`4abae45`）
 - docs: 补齐批次 3 组件预览与尺寸展示（`a180bbb`）
 - ui: 新增批次 3 浮层与反馈组件与共用底座（`569080d`）
 - tokens: 新增浮层与反馈的四个尺寸 token（`de5e4c6`）
+
+### Fixed
+
+- ui: 深色下进度条改用 comp token 修正对比度（`b79e274`）
 
 ## [0.6.0] - 2026-12-02
 
