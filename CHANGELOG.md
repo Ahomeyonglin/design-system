@@ -10,6 +10,10 @@
 
 ## [Unreleased]
 
+暂无未发布变更
+
+## [0.7.0] - 2026-12-07
+
 ### Added
 
 - tokens: 新增 comp 层与 Progress 进度条 token（`4abae45`）
