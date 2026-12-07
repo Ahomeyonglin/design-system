@@ -48,7 +48,7 @@
 | V13 | 代码审查：`Progress`、`Skeleton`、`Toast` / `Notification` / `Tooltip` / `Popover` / `Modal` / `Drawer` 的动画全部写在 `@media (prefers-reduced-motion: no-preference)` 内，降级路径无过渡；浏览器 reduce 模式未实测 | 2026-12-04 | 部分通过（待人工） |
 | V14 | 触发式浮层统一走 `src/lib/overlay/useControllableOpen`：传入 `open` 时内部不再改状态、只上报 `onOpenChange`；`Modal` / `Drawer` 的关闭只调 `onClose`。仓库无 DOM 测试环境，未做自动化 | 2026-12-04 | 部分通过（代码审查） |
 | V15 | Edge + Playwright 临时验证（依赖与用例已移除，不留实现）：点击「打开对话框」后 `role="dialog"` 与 `aria-modal="true"` 通过、焦点进入面板、`body.overflow` 为 `hidden`、Esc 关闭后恢复为空；**连续按 Tab 约 4 次后焦点逃出面板**，焦点守卫未生效，尚未区分组件缺陷与测试写法；另观察到预览挂载即展开时焦点进入不稳定（两次结果不一致） | 2026-12-04 | 部分通过（发现 Tab 逃逸，待人工定性） |
-| V16 | 未验证：四种主题组合下的遮罩、投影、tone 与 Skeleton 配色需人工浏览 | — | 未执行 |
+| V16 | token 层 WCAG 对比度（Node 计算，不启动浏览器）：正文 16.33–19.56、次级文字 7.57–13.65、四种状态色 5.75–12.26，四组合全部达标；Skeleton 块 1.06–1.48、进度轨道 1.11–1.29，弱化程度合理；深色进度条原用主操作色，对轨道仅 2.51（base）/ 2.16（zhixing），低于 3:1，已新增 `comp.progress.bar.bg` 并在暗色改用品牌 300，现为 6.68 / 4.07。遮罩透明度 0.5 与设计值一致；遮罩观感与投影层次无法由数值判断 | 2026-12-07 | 部分通过（数值通过，观感待人工） |
 | 评审补充 | 组件地图页把每个组件的预览都渲染在卡片里，而批次 3 的浮层预览默认展开、Toast / Notification 预览在挂载时自动弹一条，导致该页同时出现 Modal、Drawer 与两条提示，并把页面滚动锁死。叠加 `useScrollLock` 每个实例各自记录 `previousOverflow`，多个模态关闭顺序不同会把 `hidden` 残留回去，表现为关掉弹窗后仍然滚不动。已改为：预览默认关闭、提示只在点击后出现；`useScrollLock` 改为模块级引用计数，最后一个关闭时才还原 | 2026-12-04 | 已修复 |
 
 ## 4. 未通过的处理
