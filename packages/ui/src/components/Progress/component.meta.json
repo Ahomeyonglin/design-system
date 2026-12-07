@@ -44,7 +44,7 @@
     }
   ],
   "tokens": [
-    "semantic.color.action.primary.bg",
+    "comp.progress.bar.bg",
     "semantic.color.bg.subtle",
     "semantic.color.status.danger.text",
     "semantic.color.status.success.text",
