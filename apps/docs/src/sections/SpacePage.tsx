@@ -113,7 +113,13 @@ export default function SpacePage({ theme, brand }: SpacePageProps) {
                 demo={
                   <span
                     className="size-demo"
-                    style={{ '--control-height': `var(${cssVar(token.id)})` } as CSSProperties}
+                    data-kind={
+                      token.id === 'semantic.size.control' ||
+                      token.id === 'semantic.size.indicator'
+                        ? 'height'
+                        : 'width'
+                    }
+                    style={{ '--size': `var(${cssVar(token.id)})` } as CSSProperties}
                   />
                 }
                 link={linkTo(token.id)}

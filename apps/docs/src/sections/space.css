@@ -9,10 +9,16 @@
 
 .size-demo {
   display: block;
-  width: var(--docs-size-demo-width);
-  height: var(--control-height);
+  width: var(--size);
+  max-width: 100%;
+  height: var(--semantic-space-inline-md);
   background: var(--semantic-color-bg-subtle);
   border: var(--docs-hairline) solid var(--semantic-color-border-default);
+}
+
+.size-demo[data-kind='height'] {
+  width: var(--docs-size-demo-width);
+  height: var(--size);
 }
 
 .elevation-demo {

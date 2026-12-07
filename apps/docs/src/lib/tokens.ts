@@ -170,18 +170,12 @@ function orderedIds(
 }
 
 export function sizeTokens(combination: Record<string, TokenEntry>): DimensionToken[] {
-  const id = 'semantic.size.control';
-  const token = combination[id];
-  if (!token) {
-    return [];
-  }
-  return [
-    {
-      id,
-      description: token.$description ?? '',
-      value: token.$value as DimensionValue,
-    },
-  ];
+  const order = ['control', 'tooltip', 'notice', 'drawer', 'modal', 'indicator'];
+  return orderedIds(combination, 'semantic.size.', order).map((id) => ({
+    id,
+    description: combination[id].$description ?? '',
+    value: combination[id].$value as DimensionValue,
+  }));
 }
 
 export interface SimpleToken {
