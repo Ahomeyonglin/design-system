@@ -1,0 +1,54 @@
+{
+  "name": "Steps",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "横向步骤条：用序号、完成勾选与连接线表达多步流程的当前位置。",
+  "whenToUse": [
+    "任务需要按顺序完成若干步骤，用户需要知道当前走到哪一步、还剩几步。",
+    "创建向导、审批流程等有明显先后顺序的场景。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是平级内容分区，没有先后顺序",
+      "use": "Tabs"
+    },
+    {
+      "when": "只需要展示某一时刻的进度百分比",
+      "use": "Progress"
+    }
+  ],
+  "related": [
+    "Icon",
+    "Tabs",
+    "Progress"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ key: string; title: ReactNode; description?: ReactNode }[]",
+      "required": true,
+      "description": "按顺序排列的步骤；key 唯一，title 必填。"
+    },
+    {
+      "name": "current",
+      "type": "number",
+      "required": true,
+      "description": "当前步骤下标，从 0 开始；之前的步骤显示为完成。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.text",
+    "semantic.color.border.default",
+    "semantic.color.border.subtle",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.radius.circle",
+    "semantic.size.marker",
+    "semantic.space.inline.sm",
+    "semantic.space.stack.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

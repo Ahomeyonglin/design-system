@@ -1,0 +1,51 @@
+{
+  "name": "Timeline",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "时间流：按时间顺序排列事件，用圆点颜色区分事件性质。",
+  "whenToUse": [
+    "需要按时间顺序展示一组已发生的事件，如操作日志、审批记录。",
+    "事件有轻重之分，需要用小面积状态色区分。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要表达流程剩余步骤，而不是历史事件",
+      "use": "Steps"
+    },
+    {
+      "when": "事件之间没有时间先后关系",
+      "use": "Descriptions"
+    }
+  ],
+  "related": [
+    "Steps",
+    "Descriptions",
+    "Tag"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ key: string; title: ReactNode; description?: ReactNode; time?: ReactNode; tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }[]",
+      "required": true,
+      "description": "按时间顺序排列的事件；tone 默认 neutral，仅改变圆点颜色。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.strong",
+    "semantic.color.border.subtle",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.info.text",
+    "semantic.color.status.success.text",
+    "semantic.color.status.warning.text",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.radius.circle",
+    "semantic.size.indicator",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.stack.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

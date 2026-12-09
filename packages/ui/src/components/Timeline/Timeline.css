@@ -1,0 +1,93 @@
+.ds-timeline {
+  display: grid;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-timeline__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--semantic-space-inline-md);
+  min-inline-size: 0;
+}
+
+.ds-timeline__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block-start: var(--semantic-space-inline-sm);
+}
+
+.ds-timeline__dot {
+  flex: none;
+  inline-size: var(--semantic-size-indicator);
+  block-size: var(--semantic-size-indicator);
+  background: var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-circle);
+}
+
+.ds-timeline__line {
+  flex: 1 1 auto;
+  inline-size: 1px;
+  min-block-size: var(--semantic-space-stack-md);
+  background: var(--semantic-color-border-subtle);
+}
+
+.ds-timeline__item:last-child .ds-timeline__line {
+  display: none;
+}
+
+.ds-timeline__body {
+  display: grid;
+  gap: var(--semantic-space-inline-sm);
+  padding-block-end: var(--semantic-space-stack-md);
+}
+
+.ds-timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-timeline__title {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-timeline__time {
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-timeline__description {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-timeline__item[data-tone='info'] .ds-timeline__dot {
+  background: var(--semantic-color-status-info-text);
+}
+
+.ds-timeline__item[data-tone='success'] .ds-timeline__dot {
+  background: var(--semantic-color-status-success-text);
+}
+
+.ds-timeline__item[data-tone='warning'] .ds-timeline__dot {
+  background: var(--semantic-color-status-warning-text);
+}
+
+.ds-timeline__item[data-tone='danger'] .ds-timeline__dot {
+  background: var(--semantic-color-status-danger-text);
+}

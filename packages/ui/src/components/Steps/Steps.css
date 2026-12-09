@@ -1,0 +1,90 @@
+.ds-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--semantic-space-stack-md);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-steps__item {
+  display: grid;
+  flex: 1 1 0;
+  gap: var(--semantic-space-inline-sm);
+  min-inline-size: 0;
+}
+
+.ds-steps__head {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-steps__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-marker);
+  block-size: var(--semantic-size-marker);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-circle);
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-steps__line {
+  flex: 1 1 auto;
+  block-size: 0;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--semantic-color-border-subtle);
+}
+
+.ds-steps__body {
+  display: grid;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-steps__title {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-steps__description {
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-steps__item[data-status='complete'] .ds-steps__marker {
+  color: var(--semantic-color-action-primary-text);
+  background: var(--semantic-color-action-primary-bg);
+  border-color: var(--semantic-color-action-primary-bg);
+}
+
+.ds-steps__item[data-status='complete'] .ds-steps__line {
+  border-top-color: var(--semantic-color-action-primary-bg);
+}
+
+.ds-steps__item[data-status='complete'] .ds-steps__title,
+.ds-steps__item[data-status='current'] .ds-steps__title {
+  color: var(--semantic-color-text-primary);
+}
+
+.ds-steps__item[data-status='current'] .ds-steps__marker {
+  border-width: 2px;
+  border-color: var(--semantic-color-action-primary-bg);
+  color: var(--semantic-color-text-primary);
+}
