@@ -1,0 +1,62 @@
+{
+  "name": "CollapseItem",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "Collapse 的子项：一个可折叠面板，包含标题与展开后的内容。",
+  "whenToUse": [
+    "作为 Collapse 的子项声明一个可折叠面板。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "内容需要常驻可见，不需要收起",
+      "use": "Card"
+    }
+  ],
+  "related": [
+    "Collapse",
+    "Card"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "该面板的唯一标识，与 Collapse 的 openKeys 对应。"
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "折叠标题，即触发器文案。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "展开后显示的内容。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用该面板，触发器不可点击。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.focus",
+    "semantic.color.border.subtle",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.motion.duration.base",
+    "semantic.motion.duration.fast",
+    "semantic.motion.easing.standard",
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.space.inset.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

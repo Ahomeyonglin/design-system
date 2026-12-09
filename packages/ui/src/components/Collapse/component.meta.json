@@ -1,0 +1,49 @@
+{
+  "name": "Collapse",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "折叠分组容器：同时展开多个面板，默认收起次要内容。",
+  "whenToUse": [
+    "页面包含多组次要信息，默认收起以降低首屏密度。",
+    "设置项按主题分组，用户可以只看关心的一组。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "平级内容需要随时互相比对，不应折叠",
+      "use": "Tabs"
+    },
+    {
+      "when": "只需要展示一个对象的若干只读字段",
+      "use": "Descriptions"
+    }
+  ],
+  "related": [
+    "CollapseItem",
+    "Descriptions",
+    "Tabs"
+  ],
+  "props": [
+    {
+      "name": "openKeys",
+      "type": "string[]",
+      "required": true,
+      "description": "当前展开的面板 value 集合；受控，支持同时展开多个。"
+    },
+    {
+      "name": "onChange",
+      "type": "(openKeys: string[]) => void",
+      "required": true,
+      "description": "展开集合变化时回传新的 value 数组。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "CollapseItem 子项集合。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.subtle",
+    "semantic.radius.surface"
+  ]
+}

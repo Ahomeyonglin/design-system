@@ -1,0 +1,79 @@
+.ds-collapse-item + .ds-collapse-item {
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-top-color: var(--semantic-color-border-subtle);
+}
+
+.ds-collapse-item__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-inline-md);
+  inline-size: 100%;
+  min-block-size: var(--semantic-size-control);
+  padding: var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-primary);
+  background: transparent;
+  border-width: 0;
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-collapse-item__trigger:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-collapse-item__trigger:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-collapse-item__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--semantic-color-text-tertiary);
+}
+
+.ds-collapse-item[data-open] .ds-collapse-item__icon {
+  transform: rotate(180deg);
+}
+
+.ds-collapse-item__panel {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow: hidden;
+}
+
+.ds-collapse-item[data-open] .ds-collapse-item__panel {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.ds-collapse-item__content {
+  min-block-size: 0;
+  overflow: hidden;
+  padding: 0 var(--semantic-space-inset-md) var(--semantic-space-inset-md);
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ds-collapse-item__panel {
+    transition: grid-template-rows var(--semantic-motion-duration-base)
+      var(--semantic-motion-easing-standard);
+  }
+
+  .ds-collapse-item__icon {
+    transition: transform var(--semantic-motion-duration-fast)
+      var(--semantic-motion-easing-standard);
+  }
+}
