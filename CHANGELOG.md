@@ -10,6 +10,10 @@
 
 ## [Unreleased]
 
+暂无未发布变更
+
+## [0.8.0] - 2026-12-09
+
 ### Added
 
 - ui: 新增 Collapse 与 CollapseItem（`32f74e5`）
