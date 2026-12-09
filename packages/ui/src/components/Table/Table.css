@@ -1,0 +1,57 @@
+.ds-table__scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-subtle);
+  border-radius: var(--semantic-radius-surface);
+}
+
+.ds-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-table th {
+  padding: var(--semantic-space-inset-sm);
+  color: var(--semantic-color-text-secondary);
+  background: var(--semantic-color-bg-subtle);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--semantic-color-border-subtle);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+  text-align: start;
+  white-space: nowrap;
+}
+
+.ds-table td {
+  padding: var(--semantic-space-inset-sm);
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--semantic-color-border-subtle);
+  vertical-align: top;
+}
+
+.ds-table tbody tr:last-child td {
+  border-bottom-width: 0;
+}
+
+.ds-table [data-align='center'] {
+  text-align: center;
+}
+
+.ds-table [data-align='end'] {
+  text-align: end;
+}
+
+.ds-table__placeholder {
+  padding: var(--semantic-space-inset-lg);
+}

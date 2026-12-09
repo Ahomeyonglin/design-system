@@ -1,0 +1,34 @@
+.ds-statistic {
+  display: grid;
+  gap: var(--semantic-space-inline-sm);
+  min-inline-size: 0;
+}
+
+.ds-statistic__label {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-statistic__value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--semantic-space-inline-sm);
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-display-lg-font-family);
+  font-size: var(--semantic-text-display-lg-font-size);
+  font-weight: var(--semantic-text-display-lg-font-weight);
+  line-height: var(--semantic-text-display-lg-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-statistic__affix {
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+}

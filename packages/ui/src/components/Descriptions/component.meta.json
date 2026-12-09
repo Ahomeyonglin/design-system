@@ -1,0 +1,49 @@
+{
+  "name": "Descriptions",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "只读字段列表：把单个对象的若干键值对按列对齐展示。",
+  "whenToUse": [
+    "详情页展示一个对象的多个只读字段，字段数量有限。",
+    "需要让用户快速扫读字段名与值的对应关系。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要对比多条记录的同一字段",
+      "use": "Table"
+    },
+    {
+      "when": "字段值需要分组折叠，默认收起次要信息",
+      "use": "Collapse"
+    }
+  ],
+  "related": [
+    "Table",
+    "Collapse",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "{ key?: string; label: ReactNode; value: ReactNode }[]",
+      "required": true,
+      "description": "字段列表；label 为字段名，value 为字段值。"
+    },
+    {
+      "name": "columns",
+      "type": "1 | 2",
+      "required": false,
+      "defaultValue": "2",
+      "description": "桌面端列数；窄于 768px 时强制单列。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.space.inline.sm",
+    "semantic.space.inline.xl",
+    "semantic.space.stack.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

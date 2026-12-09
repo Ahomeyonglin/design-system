@@ -1,0 +1,59 @@
+{
+  "name": "Statistic",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "统计数值：突出展示一个关键指标的当前值，可带前后缀单位。",
+  "whenToUse": [
+    "概览页需要突出一个关键指标的数值，如总量、金额、转化率。",
+    "多个指标并排展示，每个指标都需要标签与数值的固定关系。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要展示指标的构成或分组明细",
+      "use": "Descriptions"
+    },
+    {
+      "when": "需要表达某项任务的完成进度",
+      "use": "Progress"
+    }
+  ],
+  "related": [
+    "Progress",
+    "Descriptions",
+    "Text"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "指标名称，显示在数值上方。"
+    },
+    {
+      "name": "value",
+      "type": "string | number",
+      "required": true,
+      "description": "指标数值，原样输出，不做本地化或精度格式化。"
+    },
+    {
+      "name": "prefix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "数值前缀，如货币符号。"
+    },
+    {
+      "name": "suffix",
+      "type": "ReactNode",
+      "required": false,
+      "description": "数值后缀，如单位。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.space.inline.sm",
+    "semantic.text.body.md",
+    "semantic.text.display.lg",
+    "semantic.text.label.md"
+  ]
+}
