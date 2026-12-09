@@ -265,7 +265,11 @@
     },
     "size": {
       "$type": "dimension",
-      "$description": "尺寸尺度，按 100 步进命名。数字只是序号，不代表像素值。",
+      "$description": "尺寸尺度，按序号命名。数字只是序号，不代表像素值；050 为小于控件的小尺寸半档。",
+      "050": {
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "小尺寸 24px：步骤条序号圆点等标记类元素，小于控件高度。"
+      },
       "100": {
         "$value": { "value": 44, "unit": "px" },
         "$description": "控件高度 44px：满足 WCAG 2.5.5 最小目标尺寸。"
