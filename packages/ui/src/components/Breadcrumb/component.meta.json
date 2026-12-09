@@ -1,0 +1,40 @@
+{
+  "name": "Breadcrumb",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "层级位置导航：显示当前页在站点结构中的路径，末项为当前页。",
+  "whenToUse": [
+    "页面有明确的多级层级，用户需要知道自己在哪一层并快速回到上层。",
+    "详情页、设置子页等深于一级的页面。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "同级页面之间切换，没有层级关系",
+      "use": "Tabs"
+    }
+  ],
+  "related": [
+    "Link",
+    "Tabs"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "导航区域的读屏名称，必填，组件不内置文案。"
+    },
+    {
+      "name": "items",
+      "type": "{ label: ReactNode; href?: string }[]",
+      "required": true,
+      "description": "从上级到当前页的顺序排列；最后一项不带 href，渲染为当前页文本。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.space.inline.sm",
+    "semantic.text.body.sm"
+  ]
+}

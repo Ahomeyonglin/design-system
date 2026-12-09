@@ -1,0 +1,28 @@
+.ds-breadcrumb {
+  max-inline-size: 100%;
+}
+
+.ds-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-breadcrumb__separator {
+  color: var(--semantic-color-text-tertiary);
+}

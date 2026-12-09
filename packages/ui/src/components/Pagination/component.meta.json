@@ -1,0 +1,80 @@
+{
+  "name": "Pagination",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "长列表的分页导航：首页、末页与当前页相邻页码，其余折为省略号。",
+  "whenToUse": [
+    "列表数据总量已知，且需要按页浏览而不是一次性加载。",
+    "需要让用户跳到已知的靠前或靠后位置。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "数据量小、一屏可以完整展示",
+      "use": "Table"
+    }
+  ],
+  "related": [
+    "Table",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "page",
+      "type": "number",
+      "required": true,
+      "description": "当前页码，从 1 开始；受控，越界会被收敛到合法范围。"
+    },
+    {
+      "name": "pageCount",
+      "type": "number",
+      "required": true,
+      "description": "总页数，由调用方按总数与每页条数算出。"
+    },
+    {
+      "name": "onChange",
+      "type": "(page: number) => void",
+      "required": true,
+      "description": "页码变化时回传目标页，组件不发起请求。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "分页导航区域的读屏名称，必填。"
+    },
+    {
+      "name": "prevLabel",
+      "type": "string",
+      "required": true,
+      "description": "上一页按钮的读屏名称，必填。"
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "required": true,
+      "description": "下一页按钮的读屏名称，必填。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用整个分页，翻页与页码按钮都不可点击。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.ghost.bg",
+    "semantic.color.action.ghost.bg-hover",
+    "semantic.color.action.ghost.text",
+    "semantic.color.action.secondary.bg",
+    "semantic.color.action.secondary.border",
+    "semantic.color.action.secondary.text",
+    "semantic.color.border.focus",
+    "semantic.color.text.disabled",
+    "semantic.color.text.tertiary",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inline.sm",
+    "semantic.text.label.md"
+  ]
+}
