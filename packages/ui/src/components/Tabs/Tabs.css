@@ -1,0 +1,61 @@
+.ds-tabs {
+  display: grid;
+  gap: var(--semantic-space-stack-md);
+  max-inline-size: 100%;
+}
+
+.ds-tabs__list {
+  display: flex;
+  gap: var(--semantic-space-inline-lg);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--semantic-color-border-subtle);
+}
+
+.ds-tabs__tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 0 var(--semantic-space-inline-sm);
+  color: var(--semantic-color-text-secondary);
+  background: transparent;
+  border-width: 0;
+  border-bottom-width: 2px;
+  border-bottom-style: solid;
+  border-bottom-color: transparent;
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+  block-size: var(--semantic-size-control);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-tabs__tab:not(:disabled):hover {
+  color: var(--semantic-color-text-primary);
+}
+
+.ds-tabs__tab[aria-selected='true'] {
+  color: var(--semantic-color-text-primary);
+  border-bottom-color: var(--semantic-color-action-primary-bg);
+}
+
+.ds-tabs__tab:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-tabs__tab:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}
+
+.ds-tabs__panels {
+  display: grid;
+  gap: var(--semantic-space-stack-md);
+}

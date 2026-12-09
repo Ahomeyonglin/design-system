@@ -1,0 +1,58 @@
+{
+  "name": "Tabs",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "同页多视图切换：标签栏加各自面板，同一时刻只显示一个面板。",
+  "whenToUse": [
+    "页面内容需要分成若干平级分区，且用户会在分区之间来回切换。",
+    "需要同时暴露所有分区的标题，让用户知道还有哪些内容。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是同一份数据的视图或密度切换，不需要内容分区",
+      "use": "Segmented"
+    },
+    {
+      "when": "需要表达多步流程的先后与进度",
+      "use": "Steps"
+    }
+  ],
+  "related": [
+    "Segmented",
+    "Steps",
+    "Tab"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "当前选中标签的 value；受控，无默认值。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "标签切换时回传新 value。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Tab 子项集合，每个 Tab 同时提供标签文案与面板内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.border.focus",
+    "semantic.color.border.subtle",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.size.control",
+    "semantic.space.inline.lg",
+    "semantic.space.inline.sm",
+    "semantic.space.stack.md",
+    "semantic.text.label.md"
+  ]
+}

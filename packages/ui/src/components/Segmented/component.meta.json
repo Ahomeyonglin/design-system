@@ -1,0 +1,59 @@
+{
+  "name": "Segmented",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "紧凑的互斥选择：在同一份数据的不同视图、密度或范围之间切换。",
+  "whenToUse": [
+    "切换只改变同一份数据的呈现方式，不需要解释分区含义。",
+    "可选项少且固定（2 到 5 个），需要一眼看到全部选项。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "每个选项对应一块独立内容分区，需要面板与标题层级",
+      "use": "Tabs"
+    },
+    {
+      "when": "选项来自表单取值，需要与字段标签、错误信息一起出现",
+      "use": "RadioGroup"
+    }
+  ],
+  "related": [
+    "Tabs",
+    "RadioGroup"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "当前选中项的 value；受控，无默认值。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "选择变化时回传新 value，方向键切换也会触发。"
+    },
+    {
+      "name": "options",
+      "type": "{ value: string; label: ReactNode; disabled?: boolean }[]",
+      "required": true,
+      "description": "选项数组；每项至少包含 value 与 label。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.subtle",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inline.lg",
+    "semantic.space.inline.sm",
+    "semantic.text.label.md"
+  ]
+}

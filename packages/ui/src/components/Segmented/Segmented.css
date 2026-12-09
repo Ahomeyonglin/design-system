@@ -1,0 +1,54 @@
+.ds-segmented {
+  display: inline-flex;
+  gap: var(--semantic-space-inline-sm);
+  max-inline-size: 100%;
+  overflow-x: auto;
+  background: var(--semantic-color-bg-subtle);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-subtle);
+  border-radius: var(--semantic-radius-control);
+}
+
+.ds-segmented__item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--semantic-space-inline-lg);
+  color: var(--semantic-color-text-secondary);
+  background: transparent;
+  border-width: 1px;
+  border-style: solid;
+  border-color: transparent;
+  border-radius: var(--semantic-radius-control);
+  block-size: var(--semantic-size-control);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-segmented__item:not(:disabled):hover {
+  color: var(--semantic-color-text-primary);
+}
+
+.ds-segmented__item[aria-checked='true'] {
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface);
+  border-color: var(--semantic-color-border-default);
+}
+
+.ds-segmented__item:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-segmented__item:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}

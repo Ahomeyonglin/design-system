@@ -1,0 +1,15 @@
+.ds-tab {
+  display: grid;
+  gap: var(--semantic-space-stack-md);
+}
+
+.ds-tab[hidden] {
+  display: none;
+}
+
+.ds-tab:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: 2px;
+}

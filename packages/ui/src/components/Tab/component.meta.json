@@ -1,0 +1,49 @@
+{
+  "name": "Tab",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "Tabs 的子项：声明一个标签的 value、标签文案与对应面板内容。",
+  "whenToUse": [
+    "作为 Tabs 的子项声明一个视图分区。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "不是同页视图切换，而是可折叠的成组内容",
+      "use": "Collapse"
+    }
+  ],
+  "related": [
+    "Tabs"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "该标签的唯一标识，与 Tabs 的 value 对应。"
+    },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "标签栏文案。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用该标签，不可点击且跳过键盘切换。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "选中时显示的面板内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.border.focus",
+    "semantic.space.stack.md"
+  ]
+}
