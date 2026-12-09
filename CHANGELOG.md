@@ -10,7 +10,14 @@
 
 ## [Unreleased]
 
-暂无未发布变更
+### Added
+
+- ui: 新增 Collapse 与 CollapseItem（`32f74e5`）
+- ui: 新增 Table、Descriptions 与 Statistic（`2ca3321`）
+- ui: 新增 Steps 与 Timeline（`051f581`）
+- ui: 新增 Breadcrumb 与 Pagination（`e8779fb`）
+- ui: 新增 Tabs、Tab 与 Segmented（`f3ffcf8`）
+- tokens: 新增 marker 尺寸 token（`a0d7859`）
 
 ## [0.7.0] - 2026-12-07
 
