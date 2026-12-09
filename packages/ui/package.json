@@ -135,6 +135,54 @@
     "./Skeleton": {
       "types": "./dist/components/Skeleton/Skeleton.d.ts",
       "default": "./dist/components/Skeleton/Skeleton.js"
+    },
+    "./Tabs": {
+      "types": "./dist/components/Tabs/Tabs.d.ts",
+      "default": "./dist/components/Tabs/Tabs.js"
+    },
+    "./Tab": {
+      "types": "./dist/components/Tab/Tab.d.ts",
+      "default": "./dist/components/Tab/Tab.js"
+    },
+    "./Segmented": {
+      "types": "./dist/components/Segmented/Segmented.d.ts",
+      "default": "./dist/components/Segmented/Segmented.js"
+    },
+    "./Breadcrumb": {
+      "types": "./dist/components/Breadcrumb/Breadcrumb.d.ts",
+      "default": "./dist/components/Breadcrumb/Breadcrumb.js"
+    },
+    "./Pagination": {
+      "types": "./dist/components/Pagination/Pagination.d.ts",
+      "default": "./dist/components/Pagination/Pagination.js"
+    },
+    "./Steps": {
+      "types": "./dist/components/Steps/Steps.d.ts",
+      "default": "./dist/components/Steps/Steps.js"
+    },
+    "./Table": {
+      "types": "./dist/components/Table/Table.d.ts",
+      "default": "./dist/components/Table/Table.js"
+    },
+    "./Descriptions": {
+      "types": "./dist/components/Descriptions/Descriptions.d.ts",
+      "default": "./dist/components/Descriptions/Descriptions.js"
+    },
+    "./Collapse": {
+      "types": "./dist/components/Collapse/Collapse.d.ts",
+      "default": "./dist/components/Collapse/Collapse.js"
+    },
+    "./CollapseItem": {
+      "types": "./dist/components/CollapseItem/CollapseItem.d.ts",
+      "default": "./dist/components/CollapseItem/CollapseItem.js"
+    },
+    "./Timeline": {
+      "types": "./dist/components/Timeline/Timeline.d.ts",
+      "default": "./dist/components/Timeline/Timeline.js"
+    },
+    "./Statistic": {
+      "types": "./dist/components/Statistic/Statistic.d.ts",
+      "default": "./dist/components/Statistic/Statistic.js"
     }
   },
   "publishConfig": {

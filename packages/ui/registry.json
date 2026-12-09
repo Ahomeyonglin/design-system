@@ -185,6 +185,47 @@
       ]
     },
     {
+      "id": "Breadcrumb",
+      "name": "Breadcrumb",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Breadcrumb",
+      "$description": "层级位置导航：显示当前页在站点结构中的路径，末项为当前页。",
+      "whenToUse": [
+        "页面有明确的多级层级，用户需要知道自己在哪一层并快速回到上层。",
+        "详情页、设置子页等深于一级的页面。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "同级页面之间切换，没有层级关系",
+          "use": "Tabs"
+        }
+      ],
+      "related": [
+        "Link",
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "导航区域的读屏名称，必填，组件不内置文案。"
+        },
+        {
+          "name": "items",
+          "type": "{ label: ReactNode; href?: string }[]",
+          "required": true,
+          "description": "从上级到当前页的顺序排列；最后一项不带 href，渲染为当前页文本。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.space.inline.sm",
+        "semantic.text.body.sm"
+      ]
+    },
+    {
       "id": "Button",
       "name": "Button",
       "category": "action",
@@ -439,6 +480,169 @@
       ],
       "tokens": [
         "semantic.space.stack.sm"
+      ]
+    },
+    {
+      "id": "Collapse",
+      "name": "Collapse",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Collapse",
+      "$description": "折叠分组容器：同时展开多个面板，默认收起次要内容。",
+      "whenToUse": [
+        "页面包含多组次要信息，默认收起以降低首屏密度。",
+        "设置项按主题分组，用户可以只看关心的一组。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "平级内容需要随时互相比对，不应折叠",
+          "use": "Tabs"
+        },
+        {
+          "when": "只需要展示一个对象的若干只读字段",
+          "use": "Descriptions"
+        }
+      ],
+      "related": [
+        "CollapseItem",
+        "Descriptions",
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "openKeys",
+          "type": "string[]",
+          "required": true,
+          "description": "当前展开的面板 value 集合；受控，支持同时展开多个。"
+        },
+        {
+          "name": "onChange",
+          "type": "(openKeys: string[]) => void",
+          "required": true,
+          "description": "展开集合变化时回传新的 value 数组。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "CollapseItem 子项集合。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.subtle",
+        "semantic.radius.surface"
+      ]
+    },
+    {
+      "id": "CollapseItem",
+      "name": "CollapseItem",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/CollapseItem",
+      "$description": "Collapse 的子项：一个可折叠面板，包含标题与展开后的内容。",
+      "whenToUse": [
+        "作为 Collapse 的子项声明一个可折叠面板。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "内容需要常驻可见，不需要收起",
+          "use": "Card"
+        }
+      ],
+      "related": [
+        "Collapse",
+        "Card"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "该面板的唯一标识，与 Collapse 的 openKeys 对应。"
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true,
+          "description": "折叠标题，即触发器文案。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "展开后显示的内容。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用该面板，触发器不可点击。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.focus",
+        "semantic.color.border.subtle",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.motion.duration.base",
+        "semantic.motion.duration.fast",
+        "semantic.motion.easing.standard",
+        "semantic.size.control",
+        "semantic.space.inline.md",
+        "semantic.space.inset.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Descriptions",
+      "name": "Descriptions",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Descriptions",
+      "$description": "只读字段列表：把单个对象的若干键值对按列对齐展示。",
+      "whenToUse": [
+        "详情页展示一个对象的多个只读字段，字段数量有限。",
+        "需要让用户快速扫读字段名与值的对应关系。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要对比多条记录的同一字段",
+          "use": "Table"
+        },
+        {
+          "when": "字段值需要分组折叠，默认收起次要信息",
+          "use": "Collapse"
+        }
+      ],
+      "related": [
+        "Table",
+        "Collapse",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{ key?: string; label: ReactNode; value: ReactNode }[]",
+          "required": true,
+          "description": "字段列表；label 为字段名，value 为字段值。"
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2",
+          "required": false,
+          "defaultValue": "2",
+          "description": "桌面端列数；窄于 768px 时强制单列。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.space.inline.sm",
+        "semantic.space.inline.xl",
+        "semantic.space.stack.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
       ]
     },
     {
@@ -967,6 +1171,87 @@
       ]
     },
     {
+      "id": "Pagination",
+      "name": "Pagination",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Pagination",
+      "$description": "长列表的分页导航：首页、末页与当前页相邻页码，其余折为省略号。",
+      "whenToUse": [
+        "列表数据总量已知，且需要按页浏览而不是一次性加载。",
+        "需要让用户跳到已知的靠前或靠后位置。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "数据量小、一屏可以完整展示",
+          "use": "Table"
+        }
+      ],
+      "related": [
+        "Table",
+        "Icon"
+      ],
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true,
+          "description": "当前页码，从 1 开始；受控，越界会被收敛到合法范围。"
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "required": true,
+          "description": "总页数，由调用方按总数与每页条数算出。"
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "required": true,
+          "description": "页码变化时回传目标页，组件不发起请求。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "分页导航区域的读屏名称，必填。"
+        },
+        {
+          "name": "prevLabel",
+          "type": "string",
+          "required": true,
+          "description": "上一页按钮的读屏名称，必填。"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": true,
+          "description": "下一页按钮的读屏名称，必填。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用整个分页，翻页与页码按钮都不可点击。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.ghost.bg",
+        "semantic.color.action.ghost.bg-hover",
+        "semantic.color.action.ghost.text",
+        "semantic.color.action.secondary.bg",
+        "semantic.color.action.secondary.border",
+        "semantic.color.action.secondary.text",
+        "semantic.color.border.focus",
+        "semantic.color.text.disabled",
+        "semantic.color.text.tertiary",
+        "semantic.radius.control",
+        "semantic.size.control",
+        "semantic.space.inline.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
       "id": "Popconfirm",
       "name": "Popconfirm",
       "category": "feedback",
@@ -1389,6 +1674,66 @@
       ]
     },
     {
+      "id": "Segmented",
+      "name": "Segmented",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Segmented",
+      "$description": "紧凑的互斥选择：在同一份数据的不同视图、密度或范围之间切换。",
+      "whenToUse": [
+        "切换只改变同一份数据的呈现方式，不需要解释分区含义。",
+        "可选项少且固定（2 到 5 个），需要一眼看到全部选项。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "每个选项对应一块独立内容分区，需要面板与标题层级",
+          "use": "Tabs"
+        },
+        {
+          "when": "选项来自表单取值，需要与字段标签、错误信息一起出现",
+          "use": "RadioGroup"
+        }
+      ],
+      "related": [
+        "Tabs",
+        "RadioGroup"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "当前选中项的 value；受控，无默认值。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "选择变化时回传新 value，方向键切换也会触发。"
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: ReactNode; disabled?: boolean }[]",
+          "required": true,
+          "description": "选项数组；每项至少包含 value 与 label。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.subtle",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.radius.control",
+        "semantic.size.control",
+        "semantic.space.inline.lg",
+        "semantic.space.inline.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
       "id": "Select",
       "name": "Select",
       "category": "form",
@@ -1644,6 +1989,121 @@
       ]
     },
     {
+      "id": "Statistic",
+      "name": "Statistic",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Statistic",
+      "$description": "统计数值：突出展示一个关键指标的当前值，可带前后缀单位。",
+      "whenToUse": [
+        "概览页需要突出一个关键指标的数值，如总量、金额、转化率。",
+        "多个指标并排展示，每个指标都需要标签与数值的固定关系。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要展示指标的构成或分组明细",
+          "use": "Descriptions"
+        },
+        {
+          "when": "需要表达某项任务的完成进度",
+          "use": "Progress"
+        }
+      ],
+      "related": [
+        "Progress",
+        "Descriptions",
+        "Text"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "指标名称，显示在数值上方。"
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true,
+          "description": "指标数值，原样输出，不做本地化或精度格式化。"
+        },
+        {
+          "name": "prefix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "数值前缀，如货币符号。"
+        },
+        {
+          "name": "suffix",
+          "type": "ReactNode",
+          "required": false,
+          "description": "数值后缀，如单位。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.space.inline.sm",
+        "semantic.text.body.md",
+        "semantic.text.display.lg",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Steps",
+      "name": "Steps",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Steps",
+      "$description": "横向步骤条：用序号、完成勾选与连接线表达多步流程的当前位置。",
+      "whenToUse": [
+        "任务需要按顺序完成若干步骤，用户需要知道当前走到哪一步、还剩几步。",
+        "创建向导、审批流程等有明显先后顺序的场景。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是平级内容分区，没有先后顺序",
+          "use": "Tabs"
+        },
+        {
+          "when": "只需要展示某一时刻的进度百分比",
+          "use": "Progress"
+        }
+      ],
+      "related": [
+        "Icon",
+        "Tabs",
+        "Progress"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{ key: string; title: ReactNode; description?: ReactNode }[]",
+          "required": true,
+          "description": "按顺序排列的步骤；key 唯一，title 必填。"
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "required": true,
+          "description": "当前步骤下标，从 0 开始；之前的步骤显示为完成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.border.default",
+        "semantic.color.border.subtle",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.radius.circle",
+        "semantic.size.marker",
+        "semantic.space.inline.sm",
+        "semantic.space.stack.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
       "id": "Switch",
       "name": "Switch",
       "category": "form",
@@ -1714,6 +2174,186 @@
         "semantic.space.inline.md",
         "semantic.space.stack.sm",
         "semantic.text.body.md"
+      ]
+    },
+    {
+      "id": "Tab",
+      "name": "Tab",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Tab",
+      "$description": "Tabs 的子项：声明一个标签的 value、标签文案与对应面板内容。",
+      "whenToUse": [
+        "作为 Tabs 的子项声明一个视图分区。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "不是同页视图切换，而是可折叠的成组内容",
+          "use": "Collapse"
+        }
+      ],
+      "related": [
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "该标签的唯一标识，与 Tabs 的 value 对应。"
+        },
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "标签栏文案。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用该标签，不可点击且跳过键盘切换。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "选中时显示的面板内容。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.focus",
+        "semantic.space.stack.md"
+      ]
+    },
+    {
+      "id": "Table",
+      "name": "Table",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Table",
+      "$description": "只读数据表格：按列定义渲染行数据，自带加载与空态，不含排序筛选与选择。",
+      "whenToUse": [
+        "需要按固定列展示多条同构记录，并让用户横向比较字段。",
+        "列表页的只读结果区，排序、筛选与分页由调用方与 Pagination 组合完成。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是少量键值对，用于详情页展示单个对象",
+          "use": "Descriptions"
+        },
+        {
+          "when": "数据需要按分组折叠查看，而不是按列横向比较",
+          "use": "Collapse"
+        }
+      ],
+      "related": [
+        "Pagination",
+        "Empty",
+        "Skeleton",
+        "Descriptions"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "{ key: string; header: ReactNode; render?: (row: TableRow) => ReactNode; align?: 'start' | 'center' | 'end' }[]",
+          "required": true,
+          "description": "列定义；key 对应行数据的字段名，render 用于自定义单元格内容，align 默认 start。"
+        },
+        {
+          "name": "data",
+          "type": "TableRow[]",
+          "required": true,
+          "description": "行数据数组；空数组时渲染空态。"
+        },
+        {
+          "name": "rowKey",
+          "type": "(row: TableRow) => string",
+          "required": true,
+          "description": "返回每行唯一标识，用于 React key。"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "为 true 时保留表头，表体渲染骨架占位。"
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false,
+          "description": "无数据时的自定义空态；不传时渲染 Empty。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.bg.subtle",
+        "semantic.color.border.subtle",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.radius.surface",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.sm",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Tabs",
+      "name": "Tabs",
+      "category": "navigation",
+      "importPath": "@ahomeyonglin/ui/Tabs",
+      "$description": "同页多视图切换：标签栏加各自面板，同一时刻只显示一个面板。",
+      "whenToUse": [
+        "页面内容需要分成若干平级分区，且用户会在分区之间来回切换。",
+        "需要同时暴露所有分区的标题，让用户知道还有哪些内容。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是同一份数据的视图或密度切换，不需要内容分区",
+          "use": "Segmented"
+        },
+        {
+          "when": "需要表达多步流程的先后与进度",
+          "use": "Steps"
+        }
+      ],
+      "related": [
+        "Segmented",
+        "Steps",
+        "Tab"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "当前选中标签的 value；受控，无默认值。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "标签切换时回传新 value。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Tab 子项集合，每个 Tab 同时提供标签文案与面板内容。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.border.focus",
+        "semantic.color.border.subtle",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.size.control",
+        "semantic.space.inline.lg",
+        "semantic.space.inline.sm",
+        "semantic.space.stack.md",
+        "semantic.text.label.md"
       ]
     },
     {
@@ -1970,6 +2610,58 @@
         "semantic.space.inset.sm",
         "semantic.space.stack.sm",
         "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Timeline",
+      "name": "Timeline",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Timeline",
+      "$description": "时间流：按时间顺序排列事件，用圆点颜色区分事件性质。",
+      "whenToUse": [
+        "需要按时间顺序展示一组已发生的事件，如操作日志、审批记录。",
+        "事件有轻重之分，需要用小面积状态色区分。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要表达流程剩余步骤，而不是历史事件",
+          "use": "Steps"
+        },
+        {
+          "when": "事件之间没有时间先后关系",
+          "use": "Descriptions"
+        }
+      ],
+      "related": [
+        "Steps",
+        "Descriptions",
+        "Tag"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{ key: string; title: ReactNode; description?: ReactNode; time?: ReactNode; tone?: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }[]",
+          "required": true,
+          "description": "按时间顺序排列的事件；tone 默认 neutral，仅改变圆点颜色。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.border.strong",
+        "semantic.color.border.subtle",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.info.text",
+        "semantic.color.status.success.text",
+        "semantic.color.status.warning.text",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.radius.circle",
+        "semantic.size.indicator",
+        "semantic.space.inline.md",
+        "semantic.space.inline.sm",
+        "semantic.space.stack.md",
         "semantic.text.body.sm",
         "semantic.text.label.md"
       ]

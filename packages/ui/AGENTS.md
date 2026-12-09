@@ -42,6 +42,8 @@ src/components/<PascalCase>/
 7. 禁止消费带 `$deprecated` 的 token；lint 同时检查组件样式与 `component.meta.json`。
 8. 控件高度统一 44px，映射 `semantic.size.control`；不暴露 `size`，禁止组件自定义像素高度。
 9. 图标统一来自 `Icon` 的固定图标集，禁止组件内自绘图标或引入图标库。
+10. 导航类组件按语义分工，不互相替代：内容分区用 `Tabs`，同一份数据的视图 / 密度切换用 `Segmented`，层级路径用 `Breadcrumb`，流程进度用 `Steps`。
+11. `Table` 不含分页、排序、筛选与行点击：分页由 `Pagination` 与调用方组合，单元格内交互放在 `columns[].render` 里，不要给 `Table` 加业务参数。
 
 ## 5. 新增组件的流程
 
