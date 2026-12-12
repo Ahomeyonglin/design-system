@@ -1,7 +1,7 @@
 # Validation — 批次 4 · 导航与数据展示组件
 
 > 对应规格：`requirements.md`（v1.0）· `plan.md`
-> 状态：自动化项通过；人工项待发版前按 `specs/release-checklist.md` 执行 · 更新 2026-12-09
+> 状态：自动化项通过；人工项 V13–V16 **未在发版前执行**，已随批次 4 发版上线，结论待补（见 §6）· 更新 2026-12-12
 > 规则：每一项必须有可复现证据（命令输出、产物片段、截图），不接受「看起来没问题」。
 
 ## 1. 自动化检查
@@ -70,4 +70,16 @@
 
 未覆盖：dark / zhixing 配色、键盘路径、768px 与 375px 窄屏、整体 44px 密度观感仍待发版前人工执行。
 
-| V13–V16 | 部分人工：2026-12-09 已在 light / base 下逐页检查 Collapse、Steps、Timeline、Pagination 并修复 3 处问题（见 §3）；dark / zhixing 配色、键盘路径、窄屏未执行 | — | 部分通过 |
+## 6. 未关闭项（已随批次 4 发版上线，结论待补）
+
+> 本批内容已随批次 4 发版上线，但下表人工项在发版前**没有执行**。`validation.md` 是验收证据，不是愿望清单：补做前保持「未执行」，不得改记为通过；完成后把证据回填本表，并同步关闭 `specs/roadmap.md` 的遗留项 `L2`。
+
+| # | 检查 | 当前状态 | 补做方式 |
+| --- | --- | --- | --- |
+| V13 | 四组合配色 | 未执行（仅 light / base 走过 §5） | `pnpm --filter @ahomeyonglin/docs dev`，逐页切换 light / dark × base / zhixing，核对表头与行分隔、Tabs 选中下划线、Segmented 选中块、Steps 完成态、Timeline 五种 `tone`、Pagination 当前页的可辨识度与文字对比度 |
+| V14 | 键盘 | 未执行 | Tabs 左右方向键与 Home / End；Segmented 方向键；Collapse Enter / Space 展开且焦点不丢；Pagination 省略号不可聚焦 |
+| V15 | 窄屏 | 未执行 | DevTools 分别设 768px、375px：Table 容器横向滚动、页面不横向溢出；Descriptions 降为单列；Tabs 标签栏可横向滚动 |
+| V16 | 44px 密度观感 | 未执行 | 在真实中后台页面（非文档站预览）判断 Tabs / Pagination 的密度；不可接受时先改 `requirements.md` 再调 token，不在组件内局部改尺寸 |
+| V17 | 运行时冒烟 | 通过（2026-12-09，见 §4） | — |
+
+风险提示：本批 12 个组件已在未完成人工验收的情况下公开发布，`L2` 关闭前不得把「批次 4 已完成」当作可引用的定论。

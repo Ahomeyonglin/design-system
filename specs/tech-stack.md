@@ -99,7 +99,7 @@ src/components/<PascalCase>/
 - 控件高度不得低于 44px（WCAG 2.5.5 目标尺寸）：当前唯一档为 44px；新增交互控件同样遵守该下限。
 - 图标统一来自 `Icon` 的固定图标集，组件内不自绘 SVG。
 - 允许的第三方依赖只有 headless 能力库：`@floating-ui/react@0.27.20` 负责浮层定位，`date-fns@4.4.0` 负责日期计算；样式与交互组件本体必须自建。
-- 依赖版本必须精确锁定（不写 `^` / `~`）；`@floating-ui/react` 已装入 `packages/ui`，`date-fns` 在批次 5 接入时再装。
+- 依赖版本必须精确锁定（不写 `^` / `~`）；`@floating-ui/react` 与 `date-fns` 均已在批次 5 装入 `packages/ui`，版本锁定 0.27.20 / 4.4.0。
 - 禁止引入 Ant Design、MUI、Radix Themes 等带样式的 UI 组件库；新增 headless 依赖须先在本文件登记。
 - `registry.json` 由脚本聚合生成：固定字段、固定排序，保证 diff 稳定。
 - `packages/ui/AGENTS.md` 写明「怎么用这套组件」，与 registry 互为索引。
