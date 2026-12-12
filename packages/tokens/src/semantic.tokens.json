@@ -336,6 +336,18 @@
       "panel": {
         "$value": "{raw.size.300}",
         "$description": "浮层面板边长 360px：日期与时间选择面板宽度、Transfer 列表面板高度；内容超出时面板内部滚动。"
+      },
+      "header": {
+        "$value": "{raw.size.600}",
+        "$description": "应用外壳顶栏高度 64px，供 Header 消费。"
+      },
+      "sider": {
+        "$value": "{raw.size.200}",
+        "$description": "应用外壳侧栏展开宽度 240px，供 Sider 消费。"
+      },
+      "sider-collapsed": {
+        "$value": "{raw.size.700}",
+        "$description": "应用外壳侧栏折叠宽度 80px，供 Sider 收起态消费。"
       }
     },
     "elevation": {

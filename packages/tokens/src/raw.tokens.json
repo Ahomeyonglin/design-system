@@ -289,6 +289,14 @@
       "500": {
         "$value": { "value": 560, "unit": "px" },
         "$description": "浮层最宽 560px：阻断式对话框。"
+      },
+      "600": {
+        "$value": { "value": 64, "unit": "px" },
+        "$description": "顶栏高度 64px：应用外壳 Header。"
+      },
+      "700": {
+        "$value": { "value": 80, "unit": "px" },
+        "$description": "侧栏折叠宽 80px：应用外壳 Sider 收起后的宽度。"
       }
     },
     "shadow": {
