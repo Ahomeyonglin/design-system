@@ -1,0 +1,115 @@
+.ds-calendar__panel {
+  box-sizing: border-box;
+  inline-size: var(--semantic-size-panel);
+  max-inline-size: calc(100vw - var(--semantic-space-inset-lg) * 2);
+  padding: var(--semantic-space-inset-sm);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-overlay);
+  z-index: var(--semantic-z-index-dropdown);
+}
+
+.ds-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-calendar__month {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-calendar__nav {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-secondary);
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--semantic-radius-control);
+  cursor: pointer;
+}
+
+.ds-calendar__nav:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-calendar__nav:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-calendar__weekdays,
+.ds-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.ds-calendar__weekday {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-calendar__day {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-primary);
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--semantic-radius-control);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+  cursor: pointer;
+}
+
+.ds-calendar__day:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-calendar__day[data-outside] {
+  color: var(--semantic-color-text-tertiary);
+}
+
+.ds-calendar__day[aria-selected='true'] {
+  color: var(--semantic-color-action-primary-text);
+  background: var(--semantic-color-action-primary-bg);
+}
+
+.ds-calendar__day[data-in-range] {
+  background: var(--semantic-color-action-secondary-bg);
+}
+
+.ds-calendar__day:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-calendar__day:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}

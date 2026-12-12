@@ -1,0 +1,105 @@
+.ds-transfer {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ds-transfer__column {
+  display: grid;
+  align-content: start;
+  gap: var(--semantic-space-stack-sm);
+  box-sizing: border-box;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  block-size: var(--semantic-size-panel);
+  padding: var(--semantic-space-inset-sm);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+}
+
+.ds-transfer__title {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-transfer__list {
+  display: grid;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.ds-transfer__item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  padding-inline: var(--semantic-space-inset-sm);
+  color: var(--semantic-color-text-primary);
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--semantic-radius-control);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ds-transfer__item:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-transfer__item[aria-selected='true'] {
+  color: var(--semantic-color-action-primary-text);
+  background: var(--semantic-color-action-primary-bg);
+}
+
+.ds-transfer__item:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-transfer__item:focus-visible,
+.ds-transfer__action:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-transfer__actions {
+  display: grid;
+  flex: none;
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-transfer__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-secondary);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  cursor: pointer;
+}
+
+.ds-transfer__action:disabled {
+  color: var(--semantic-color-text-disabled);
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-subtle);
+  cursor: not-allowed;
+}

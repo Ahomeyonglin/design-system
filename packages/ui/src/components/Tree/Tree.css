@@ -1,0 +1,77 @@
+.ds-tree {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ds-tree__root,
+.ds-tree__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-tree__group {
+  padding-inline-start: var(--semantic-space-stack-md);
+}
+
+.ds-tree__item {
+  outline: none;
+}
+
+.ds-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  padding-inline: var(--semantic-space-inset-sm);
+  color: var(--semantic-color-text-primary);
+  border-radius: var(--semantic-radius-control);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  cursor: pointer;
+}
+
+.ds-tree__item:hover > .ds-tree__row {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-tree__item[aria-selected='true'] > .ds-tree__row {
+  color: var(--semantic-color-action-primary-text);
+  background: var(--semantic-color-action-primary-bg);
+}
+
+.ds-tree__item[aria-disabled='true'] > .ds-tree__row {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-tree__item:focus-visible > .ds-tree__row {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-tree__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-tertiary);
+}
+
+.ds-tree__toggle[data-hidden] {
+  visibility: hidden;
+}
+
+.ds-tree__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,150 @@
+.ds-upload__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ds-upload__zone {
+  display: grid;
+  justify-items: center;
+  gap: var(--semantic-space-stack-sm);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--semantic-space-inset-lg);
+  color: var(--semantic-color-text-secondary);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: dashed;
+  border-color: var(--semantic-color-border-strong);
+  border-radius: var(--semantic-radius-surface);
+  font-family: var(--semantic-text-body-md-font-family);
+  font-size: var(--semantic-text-body-md-font-size);
+  font-weight: var(--semantic-text-body-md-font-weight);
+  line-height: var(--semantic-text-body-md-line-height);
+  cursor: pointer;
+}
+
+.ds-upload__zone:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-upload__zone[data-dragging] {
+  color: var(--semantic-color-action-primary-text);
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-focus);
+}
+
+.ds-upload__zone:focus-visible {
+  border-color: var(--semantic-color-border-focus);
+  outline: none;
+}
+
+.ds-upload__zone:disabled {
+  color: var(--semantic-color-text-disabled);
+  background: var(--semantic-color-bg-subtle);
+  border-color: var(--semantic-color-border-default);
+  cursor: not-allowed;
+}
+
+.ds-upload__icon {
+  display: inline-flex;
+  color: var(--semantic-color-text-tertiary);
+}
+
+.ds-upload__prompt {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-upload__hint {
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-upload__list {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-upload__item {
+  display: flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-md);
+  box-sizing: border-box;
+  min-block-size: var(--semantic-size-control);
+  padding-inline: var(--semantic-space-inset-sm);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-subtle);
+  border-radius: var(--semantic-radius-control);
+}
+
+.ds-upload__file {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-upload__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-upload__item[data-status='done'] .ds-upload__status {
+  color: var(--semantic-color-status-success-text);
+}
+
+.ds-upload__item[data-status='error'] .ds-upload__status {
+  color: var(--semantic-color-status-danger-text);
+}
+
+.ds-upload__remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-tertiary);
+  background: transparent;
+  border-width: 0;
+  border-radius: var(--semantic-radius-control);
+  cursor: pointer;
+}
+
+.ds-upload__remove:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-upload__remove:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}

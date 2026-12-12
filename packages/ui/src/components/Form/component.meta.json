@@ -1,0 +1,42 @@
+{
+  "name": "Form",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "表单排版容器：只负责列数与字段间距，不做校验、不维护字段状态。",
+  "whenToUse": [
+    "把多个字段按单列或双列排布，并保持统一间距。",
+    "校验由使用方完成，只需稳定的排版骨架。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "单个字段需要标签与错误展示",
+      "use": "FormItem"
+    },
+    {
+      "when": "需要校验状态机",
+      "use": "TextField"
+    }
+  ],
+  "related": [
+    "FormItem",
+    "TextField"
+  ],
+  "props": [
+    {
+      "name": "columns",
+      "type": "1 | 2",
+      "required": false,
+      "defaultValue": "1",
+      "description": "字段列数，窄屏下由使用方决定是否降为单列。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "表单内容，通常为 FormItem。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.stack.lg"
+  ]
+}

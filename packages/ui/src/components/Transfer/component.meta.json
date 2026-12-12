@@ -1,0 +1,90 @@
+{
+  "name": "Transfer",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "双栏穿梭选择：在左右两个列表间移动条目，受控 targetKeys。",
+  "whenToUse": [
+    "需要在两个集合之间分配条目，例如权限、成员。",
+    "两侧都需要看到当前归属。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只是从列表中多选",
+      "use": "Select"
+    },
+    {
+      "when": "需要按层级选择",
+      "use": "Tree"
+    }
+  ],
+  "related": [
+    "Select",
+    "CheckboxGroup"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "穿梭框组的读屏名称。"
+    },
+    {
+      "name": "items",
+      "type": "TransferItem[]",
+      "required": true,
+      "description": "全部条目；TransferItem 为 { key, label }。"
+    },
+    {
+      "name": "sourceTitle",
+      "type": "string",
+      "required": true,
+      "description": "左栏标题，同时作为左栏读屏名称。"
+    },
+    {
+      "name": "targetTitle",
+      "type": "string",
+      "required": true,
+      "description": "右栏标题，同时作为右栏读屏名称。"
+    },
+    {
+      "name": "targetKeys",
+      "type": "string[]",
+      "required": true,
+      "description": "已移动到右栏的条目 key，受控。"
+    },
+    {
+      "name": "onChange",
+      "type": "(keys: string[]) => void",
+      "required": true,
+      "description": "移动后回调，参数为新的 targetKeys。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态：条目与移动按钮均不可操作。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.subtle",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.size.control",
+    "semantic.size.panel",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.label.md"
+  ]
+}

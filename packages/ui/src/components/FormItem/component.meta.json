@@ -1,0 +1,71 @@
+{
+  "name": "FormItem",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "字段排版单元：负责标签、必填星号、说明与错误文案，字段控件由调用方传入。",
+  "whenToUse": [
+    "字段需要统一标签与错误展示，但不引入校验状态机。",
+    "错误由使用方校验后通过 error 传入。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需要字段自身的错误展示",
+      "use": "TextField"
+    },
+    {
+      "when": "需要整体表单排版",
+      "use": "Form"
+    }
+  ],
+  "related": [
+    "Form",
+    "TextField"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "字段标签。"
+    },
+    {
+      "name": "htmlFor",
+      "type": "string",
+      "required": false,
+      "description": "关联单控件的 id，须与字段组件的 id 一致；分组字段（如 CheckboxGroup）不传，改用 aria-labelledby 关联标签。"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "字段说明，显示在控件下方。"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "错误文案；存在时通过 aria-describedby 关联到控件组。"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否必填，仅用于标签星号展示。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "字段控件。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.status.danger.text",
+    "semantic.color.text.primary",
+    "semantic.color.text.tertiary",
+    "semantic.space.stack.sm",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

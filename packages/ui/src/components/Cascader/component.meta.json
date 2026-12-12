@@ -1,0 +1,123 @@
+{
+  "name": "Cascader",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "级联选择器：多列面板逐层展开，受控值为完整路径字符串数组。",
+  "whenToUse": [
+    "层级固定且每层选项较多，如省市区、类目。",
+    "需要一次性看到每一层，而不是逐层下钻。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "层级不定、更像树结构",
+      "use": "TreeSelect"
+    },
+    {
+      "when": "只有一层选项",
+      "use": "Select"
+    }
+  ],
+  "related": [
+    "TreeSelect",
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "options",
+      "type": "CascaderOption[]",
+      "required": true,
+      "description": "级联数据；CascaderOption 为 { value, label, children? }。"
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": true,
+      "description": "选中的完整路径，按层级顺序排列。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string[]) => void",
+      "required": true,
+      "description": "路径变化回调；点击叶子层后关闭。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "字段标签，同时作为面板或列表的无障碍名称。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": true,
+      "description": "未选择时的占位文案，组件不内置文案。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态：触发器不可点击。"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "字段说明，显示在控件下方。"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否必填，仅用于标签星号展示。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.invalid",
+    "semantic.color.border.strong",
+    "semantic.color.status.danger.text",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.elevation.overlay",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.size.control",
+    "semantic.size.panel",
+    "semantic.space.inset.lg",
+    "semantic.space.inset.md",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md",
+    "semantic.z-index.dropdown"
+  ]
+}

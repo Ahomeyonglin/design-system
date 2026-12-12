@@ -1,0 +1,117 @@
+{
+  "name": "TimePicker",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "时间选择器：小时与分钟两列滚动列表，受控值为 HH:mm 字符串。",
+  "whenToUse": [
+    "需要选择一天内的具体时刻，例如提醒时间、截止时间。",
+    "与 DatePicker 并列使用，分别采集日期与时刻。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要选择日期",
+      "use": "DatePicker"
+    },
+    {
+      "when": "需要选择日期区间",
+      "use": "DateRangePicker"
+    }
+  ],
+  "related": [
+    "DatePicker",
+    "DateRangePicker"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": true,
+      "description": "当前值，HH:mm；null 表示未选择，非法串也按未选择处理。"
+    },
+    {
+      "name": "onChange",
+      "type": "((value: string) => void)",
+      "required": true,
+      "description": "点击分钟列后回调，值为 HH:mm。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "字段标签，同时作为面板或列表的无障碍名称。"
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": true,
+      "description": "未选择时的占位文案，组件不内置文案。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态：触发器不可点击。"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "字段说明，显示在控件下方。"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否必填，仅用于标签星号展示。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.invalid",
+    "semantic.color.border.strong",
+    "semantic.color.status.danger.text",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.elevation.overlay",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.size.control",
+    "semantic.size.panel",
+    "semantic.space.inset.lg",
+    "semantic.space.inset.md",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md",
+    "semantic.z-index.dropdown"
+  ]
+}

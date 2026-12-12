@@ -1,0 +1,15 @@
+.ds-tree-select__panel {
+  box-sizing: border-box;
+  inline-size: var(--semantic-size-panel);
+  max-inline-size: calc(100vw - var(--semantic-space-inset-lg) * 2);
+  max-block-size: var(--semantic-size-panel);
+  overflow-y: auto;
+  padding: var(--semantic-space-inset-sm);
+  background: var(--semantic-color-bg-surface-raised);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-surface);
+  box-shadow: var(--semantic-elevation-overlay);
+  z-index: var(--semantic-z-index-dropdown);
+}

@@ -1,0 +1,123 @@
+{
+  "name": "Upload",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "附件上传：拖拽区加文件列表，上传动作由 onUpload 注入，组件只管理展示状态。",
+  "whenToUse": [
+    "需要选择本地文件并展示上传结果，例如导入模板、附件。",
+    "上传接口由使用方提供，组件不主动发请求。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需要选择文件路径、不展示列表",
+      "use": "TextField"
+    }
+  ],
+  "related": [
+    "TextField",
+    "Button"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "字段标签。"
+    },
+    {
+      "name": "prompt",
+      "type": "string",
+      "required": true,
+      "description": "拖拽区主文案，组件不内置文案。"
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "description": "拖拽区副文案，如格式与体积限制说明。"
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "透传给文件选择框的 accept。"
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否允许一次选择多个文件。"
+    },
+    {
+      "name": "statusLabels",
+      "type": "Record<\"uploading\" | \"done\" | \"error\", string>",
+      "required": true,
+      "description": "三种文件状态的文案，组件不内置文案常量。"
+    },
+    {
+      "name": "onUpload",
+      "type": "(file: File) => Promise<void>",
+      "required": true,
+      "description": "上传动作；resolve 标记完成，reject 标记失败。"
+    },
+    {
+      "name": "onRemove",
+      "type": "(file: File) => void",
+      "required": false,
+      "description": "从列表移除文件后的通知回调。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态：不可选择或拖入文件。"
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "错误文案，显示在控件下方。"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "字段说明。"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否必填，仅用于标签星号展示。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.border.strong",
+    "semantic.color.border.subtle",
+    "semantic.color.status.danger.text",
+    "semantic.color.status.success.text",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.sm",
+    "semantic.text.body.md",
+    "semantic.text.body.sm",
+    "semantic.text.label.md"
+  ]
+}

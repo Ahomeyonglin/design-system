@@ -1,0 +1,40 @@
+.ds-form-item {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ds-form-item__label {
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-text-label-md-font-family);
+  font-size: var(--semantic-text-label-md-font-size);
+  font-weight: var(--semantic-text-label-md-font-weight);
+  line-height: var(--semantic-text-label-md-line-height);
+}
+
+.ds-form-item__required {
+  color: var(--semantic-color-status-danger-text);
+}
+
+.ds-form-item__control {
+  display: grid;
+  gap: var(--semantic-space-stack-sm);
+  min-inline-size: 0;
+}
+
+.ds-form-item__description {
+  color: var(--semantic-color-text-tertiary);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-form-item__error {
+  color: var(--semantic-color-status-danger-text);
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}

@@ -1,0 +1,77 @@
+{
+  "name": "Tree",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "树形列表：展开收起与单选，受控 expandedKeys 与 selectedKey，支持键盘导航。",
+  "whenToUse": [
+    "需要在层级数据中选择一个节点，如组织、目录。",
+    "层级深度不固定，需要用户逐层展开。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "字段形态需要浮层选择层级",
+      "use": "TreeSelect"
+    },
+    {
+      "when": "需要多列层级选择",
+      "use": "Cascader"
+    }
+  ],
+  "related": [
+    "TreeSelect",
+    "Cascader"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "树的读屏名称。"
+    },
+    {
+      "name": "items",
+      "type": "TreeNode[]",
+      "required": true,
+      "description": "树数据；TreeNode 为 { key, label, children?, disabled? }。"
+    },
+    {
+      "name": "expandedKeys",
+      "type": "string[]",
+      "required": true,
+      "description": "展开的节点 key，受控。"
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(keys: string[]) => void",
+      "required": true,
+      "description": "展开状态变化回调。"
+    },
+    {
+      "name": "selectedKey",
+      "type": "string | null",
+      "required": true,
+      "description": "选中的节点 key，受控；null 表示未选。"
+    },
+    {
+      "name": "onSelect",
+      "type": "(key: string) => void",
+      "required": true,
+      "description": "选中节点回调，点击或 Enter / Space 触发。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.primary.text",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.focus",
+    "semantic.color.text.disabled",
+    "semantic.color.text.primary",
+    "semantic.color.text.tertiary",
+    "semantic.radius.control",
+    "semantic.size.control",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.sm",
+    "semantic.space.stack.md",
+    "semantic.text.body.md"
+  ]
+}

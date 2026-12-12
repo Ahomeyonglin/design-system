@@ -18,6 +18,7 @@ export type IconName =
   | 'loading'
   | 'more'
   | 'calendar'
+  | 'clock'
   | 'upload'
   | 'download'
   | 'external'
@@ -77,6 +78,12 @@ const GLYPHS: Record<IconName, ReactNode> = {
     </>
   ),
   upload: <path d="M12 16V4M7 9l5-5 5 5M4 20h16" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
   download: <path d="M12 4v12M7 11l5 5 5-5M4 20h16" />,
   external: <path d="M14 4h6v6M20 4l-9 9M19 14v5H5V5h5" />,
   eye: (

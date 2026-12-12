@@ -1,0 +1,14 @@
+.ds-form {
+  display: grid;
+  gap: var(--semantic-space-stack-lg);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.ds-form[data-columns='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ds-form[data-columns='2'] > * {
+  min-inline-size: 0;
+}
