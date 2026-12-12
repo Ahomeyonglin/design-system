@@ -1,0 +1,54 @@
+.ds-sider {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  inline-size: var(--semantic-size-sider);
+  background: var(--semantic-color-bg-surface);
+  border-inline-end-width: 1px;
+  border-inline-end-style: solid;
+  border-inline-end-color: var(--semantic-color-border-default);
+  transition:
+    inline-size var(--semantic-motion-duration-base) var(--semantic-motion-easing-standard);
+}
+
+.ds-sider--collapsed {
+  inline-size: var(--semantic-size-sider-collapsed);
+}
+
+.ds-sider__body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--semantic-space-inset-md);
+}
+
+.ds-sider--collapsed .ds-sider__body {
+  padding: var(--semantic-space-inset-sm);
+}
+
+.ds-sider__toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-secondary);
+  background: transparent;
+  border-width: 0;
+  border-block-start-width: 1px;
+  border-block-start-style: solid;
+  border-block-start-color: var(--semantic-color-border-default);
+  cursor: pointer;
+}
+
+.ds-sider__toggle:hover {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-sider__toggle:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}

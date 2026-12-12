@@ -1,0 +1,87 @@
+{
+  "name": "ColorPicker",
+  "category": "form",
+  "schemaVersion": 2,
+  "$description": "颜色选择：触发器为色块 + hex 文本，浮层为预设色板；受控值为 hex 字符串。",
+  "whenToUse": [
+    "需要从预设色板中选取一个颜色时。",
+    "配置项需要指定色值（如主题色、标签色）时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要自由输入任意色值或透明度 / 渐变",
+      "use": "TextField"
+    }
+  ],
+  "related": [
+    "TextField",
+    "Select"
+  ],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "字段标签，同时作为浮层的无障碍名称。"
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": true,
+      "description": "当前色值，#RRGGBB；null 表示未选择。"
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": "选中颜色回调，值为 #RRGGBB。"
+    },
+    {
+      "name": "presetColors",
+      "type": "string[]",
+      "required": false,
+      "description": "预设色板；缺省用内置固定色板。"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "禁用态。"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "表单字段名，渲染为同名隐藏输入。"
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "控件 id，未传时自动生成。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.control",
+    "semantic.size.indicator",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.md",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.strong",
+    "semantic.color.border.focus",
+    "semantic.color.border.invalid",
+    "semantic.color.text.primary",
+    "semantic.color.text.disabled",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.radius.circle",
+    "semantic.elevation.overlay",
+    "semantic.z-index.dropdown",
+    "semantic.text.body.md"
+  ]
+}

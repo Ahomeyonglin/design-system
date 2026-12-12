@@ -1,0 +1,11 @@
+.ds-header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  block-size: var(--semantic-size-header);
+  padding-inline: var(--semantic-space-inset-lg);
+  background: var(--semantic-color-bg-surface);
+  border-block-end-width: 1px;
+  border-block-end-style: solid;
+  border-block-end-color: var(--semantic-color-border-default);
+}

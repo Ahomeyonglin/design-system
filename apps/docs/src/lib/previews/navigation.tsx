@@ -1,6 +1,10 @@
 import { useState } from 'react';
+import { Anchor } from '@ahomeyonglin/ui/Anchor';
 import { Breadcrumb } from '@ahomeyonglin/ui/Breadcrumb';
+import { Button } from '@ahomeyonglin/ui/Button';
+import { Dropdown } from '@ahomeyonglin/ui/Dropdown';
 import { Link } from '@ahomeyonglin/ui/Link';
+import { Menu } from '@ahomeyonglin/ui/Menu';
 import { Pagination } from '@ahomeyonglin/ui/Pagination';
 import { Steps } from '@ahomeyonglin/ui/Steps';
 import { Tab } from '@ahomeyonglin/ui/Tab';
@@ -60,7 +64,80 @@ function StepsPreview() {
   );
 }
 
+function MenuPreview() {
+  const [selectedKeys, setSelectedKeys] = useState<string[]>(['overview']);
+  const [openKeys, setOpenKeys] = useState<string[]>(['settings']);
+
+  return (
+    <Menu
+      items={[
+        { key: 'overview', label: '概览' },
+        {
+          key: 'settings',
+          type: 'submenu',
+          label: '设置',
+          children: [
+            { key: 'profile', label: '个人资料' },
+            { key: 'security', label: '安全' },
+          ],
+        },
+        {
+          key: 'team',
+          type: 'group',
+          label: '协作',
+          children: [
+            { key: 'members', label: '成员' },
+            { key: 'roles', label: '角色' },
+          ],
+        },
+      ]}
+      selectedKeys={selectedKeys}
+      onSelect={(key) => setSelectedKeys([key])}
+      openKeys={openKeys}
+      onOpenChange={setOpenKeys}
+    />
+  );
+}
+
+function DropdownPreview() {
+  return (
+    <Dropdown
+      items={[
+        { key: 'edit', label: '编辑' },
+        { key: 'duplicate', label: '复制' },
+        { key: 'delete', label: '删除', danger: true },
+      ]}
+    >
+      <Button variant="secondary">更多操作</Button>
+    </Dropdown>
+  );
+}
+
+function AnchorPreview() {
+  return (
+    <Anchor
+      items={[
+        { key: 'overview', href: '#anchor-overview', title: '概览' },
+        { key: 'usage', href: '#anchor-usage', title: '用法' },
+        { key: 'tokens', href: '#anchor-tokens', title: 'Token' },
+      ]}
+    />
+  );
+}
+
 export default function NavigationPreview({ id }: { id: PreviewId; state: PreviewState }) {
+  if (id === 'Menu') {
+    return <MenuPreview />;
+  }
+
+  if (id === 'Dropdown') {
+    return <DropdownPreview />;
+  }
+
+  if (id === 'Anchor') {
+    return <AnchorPreview />;
+  }
+
   if (id === 'Link') {
     return (
       <Text as="p" variant="body.md">

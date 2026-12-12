@@ -1,0 +1,46 @@
+.ds-anchor__root,
+.ds-anchor__group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ds-anchor__item {
+  margin: 0;
+  padding: 0;
+}
+
+.ds-anchor__link {
+  display: block;
+  padding-inline: var(--semantic-space-inset-sm);
+  padding-block: var(--semantic-space-inset-sm);
+  color: var(--semantic-color-text-secondary);
+  border-inline-start-width: 2px;
+  border-inline-start-style: solid;
+  border-inline-start-color: transparent;
+  text-decoration: none;
+  font-family: var(--semantic-text-body-sm-font-family);
+  font-size: var(--semantic-text-body-sm-font-size);
+  font-weight: var(--semantic-text-body-sm-font-weight);
+  line-height: var(--semantic-text-body-sm-line-height);
+}
+
+.ds-anchor__link:hover {
+  color: var(--semantic-color-text-primary);
+}
+
+.ds-anchor__link--active {
+  color: var(--semantic-color-action-primary-text);
+  border-inline-start-color: var(--semantic-color-action-primary-bg);
+}
+
+.ds-anchor__link:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-anchor__group {
+  padding-inline-start: var(--semantic-space-inset-md);
+}

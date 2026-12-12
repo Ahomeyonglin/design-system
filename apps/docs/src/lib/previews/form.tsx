@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Cascader } from '@ahomeyonglin/ui/Cascader';
 import { Checkbox } from '@ahomeyonglin/ui/Checkbox';
 import { CheckboxGroup } from '@ahomeyonglin/ui/CheckboxGroup';
+import { ColorPicker } from '@ahomeyonglin/ui/ColorPicker';
 import { DatePicker } from '@ahomeyonglin/ui/DatePicker';
 import { DateRangePicker } from '@ahomeyonglin/ui/DateRangePicker';
 import { Form } from '@ahomeyonglin/ui/Form';
@@ -66,6 +67,12 @@ const cascaderOptions = [
   },
 ];
 
+
+function ColorPickerPreview({ state }: { state: PreviewState }) {
+  const [value, setValue] = useState<string | null>(null);
+
+  return <ColorPicker label="品牌色" value={value} onChange={setValue} disabled={state.disabled} />;
+}
 
 function DatePickerPreview({ state }: { state: PreviewState }) {
   const [value, setValue] = useState<string | null>('2026-12-09');
@@ -370,6 +377,10 @@ function TextFieldPreview({ state }: { state: PreviewState }) {
 }
 
 export default function FormPreview({ id, state }: { id: PreviewId; state: PreviewState }) {
+  if (id === 'ColorPicker') {
+    return <ColorPickerPreview state={state} />;
+  }
+
   if (id === 'DatePicker') {
     return <DatePickerPreview state={state} />;
   }

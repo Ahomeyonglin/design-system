@@ -1,0 +1,74 @@
+.ds-carousel {
+  position: relative;
+}
+
+.ds-carousel__viewport {
+  overflow: hidden;
+}
+
+.ds-carousel__slide {
+  display: none;
+}
+
+.ds-carousel__slide[data-active] {
+  display: block;
+}
+
+.ds-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--semantic-space-inline-md);
+  margin-block-start: var(--semantic-space-stack-sm);
+}
+
+.ds-carousel__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--semantic-size-control);
+  block-size: var(--semantic-size-control);
+  color: var(--semantic-color-text-primary);
+  background: var(--semantic-color-bg-surface);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--semantic-color-border-default);
+  border-radius: var(--semantic-radius-control);
+  cursor: pointer;
+}
+
+.ds-carousel__nav:hover:not(:disabled) {
+  background: var(--semantic-color-bg-subtle);
+}
+
+.ds-carousel__nav:disabled {
+  color: var(--semantic-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-carousel__nav:focus-visible {
+  outline-width: 2px;
+  outline-style: solid;
+  outline-color: var(--semantic-color-border-focus);
+  outline-offset: -2px;
+}
+
+.ds-carousel__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-carousel__dot {
+  inline-size: var(--semantic-size-indicator);
+  block-size: var(--semantic-size-indicator);
+  padding: 0;
+  background: var(--semantic-color-border-default);
+  border-width: 0;
+  border-radius: var(--semantic-radius-circle);
+  cursor: pointer;
+}
+
+.ds-carousel__dot[data-active] {
+  background: var(--semantic-color-action-primary-bg);
+}

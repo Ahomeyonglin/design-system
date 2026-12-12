@@ -1,0 +1,24 @@
+.ds-row {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+}
+
+.ds-row--sm {
+  column-gap: var(--semantic-space-inline-sm);
+  row-gap: var(--semantic-space-inline-sm);
+}
+
+.ds-row--md {
+  column-gap: var(--semantic-space-inline-md);
+  row-gap: var(--semantic-space-inline-md);
+}
+
+.ds-row--lg {
+  column-gap: var(--semantic-space-inline-lg);
+  row-gap: var(--semantic-space-inline-lg);
+}
+
+.ds-row--xl {
+  column-gap: var(--semantic-space-inline-xl);
+  row-gap: var(--semantic-space-inline-xl);
+}

@@ -1,0 +1,52 @@
+.ds-col {
+  min-inline-size: 0;
+}
+
+.ds-col--span-1 { grid-column: span 1; }
+.ds-col--span-2 { grid-column: span 2; }
+.ds-col--span-3 { grid-column: span 3; }
+.ds-col--span-4 { grid-column: span 4; }
+.ds-col--span-5 { grid-column: span 5; }
+.ds-col--span-6 { grid-column: span 6; }
+.ds-col--span-7 { grid-column: span 7; }
+.ds-col--span-8 { grid-column: span 8; }
+.ds-col--span-9 { grid-column: span 9; }
+.ds-col--span-10 { grid-column: span 10; }
+.ds-col--span-11 { grid-column: span 11; }
+.ds-col--span-12 { grid-column: span 12; }
+.ds-col--span-13 { grid-column: span 13; }
+.ds-col--span-14 { grid-column: span 14; }
+.ds-col--span-15 { grid-column: span 15; }
+.ds-col--span-16 { grid-column: span 16; }
+.ds-col--span-17 { grid-column: span 17; }
+.ds-col--span-18 { grid-column: span 18; }
+.ds-col--span-19 { grid-column: span 19; }
+.ds-col--span-20 { grid-column: span 20; }
+.ds-col--span-21 { grid-column: span 21; }
+.ds-col--span-22 { grid-column: span 22; }
+.ds-col--span-23 { grid-column: span 23; }
+.ds-col--span-24 { grid-column: span 24; }
+
+.ds-col--offset-1 { grid-column-start: 2; }
+.ds-col--offset-2 { grid-column-start: 3; }
+.ds-col--offset-3 { grid-column-start: 4; }
+.ds-col--offset-4 { grid-column-start: 5; }
+.ds-col--offset-5 { grid-column-start: 6; }
+.ds-col--offset-6 { grid-column-start: 7; }
+.ds-col--offset-7 { grid-column-start: 8; }
+.ds-col--offset-8 { grid-column-start: 9; }
+.ds-col--offset-9 { grid-column-start: 10; }
+.ds-col--offset-10 { grid-column-start: 11; }
+.ds-col--offset-11 { grid-column-start: 12; }
+.ds-col--offset-12 { grid-column-start: 13; }
+.ds-col--offset-13 { grid-column-start: 14; }
+.ds-col--offset-14 { grid-column-start: 15; }
+.ds-col--offset-15 { grid-column-start: 16; }
+.ds-col--offset-16 { grid-column-start: 17; }
+.ds-col--offset-17 { grid-column-start: 18; }
+.ds-col--offset-18 { grid-column-start: 19; }
+.ds-col--offset-19 { grid-column-start: 20; }
+.ds-col--offset-20 { grid-column-start: 21; }
+.ds-col--offset-21 { grid-column-start: 22; }
+.ds-col--offset-22 { grid-column-start: 23; }
+.ds-col--offset-23 { grid-column-start: 24; }

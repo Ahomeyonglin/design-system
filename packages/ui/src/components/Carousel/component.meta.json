@@ -1,0 +1,75 @@
+{
+  "name": "Carousel",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "轮播：手动切换 + 指示点，受控 activeIndex，不做自动播放与循环。",
+  "whenToUse": [
+    "需要展示一组可切换的内容（图片或卡片）时。",
+    "内容区块需要在有限空间内轮换展示时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需并列展示多个区块，无需轮换",
+      "use": "Row"
+    }
+  ],
+  "related": [
+    "Row",
+    "Image"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "ReactNode[]",
+      "required": true,
+      "description": "轮播内容列表。"
+    },
+    {
+      "name": "activeIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "受控当前页索引。"
+    },
+    {
+      "name": "onChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "切换页回调。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "轮播区的无障碍名称。"
+    },
+    {
+      "name": "prevLabel",
+      "type": "string",
+      "required": true,
+      "description": "上一张按钮的无障碍名称。"
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "required": true,
+      "description": "下一张按钮的无障碍名称。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.control",
+    "semantic.size.indicator",
+    "semantic.space.inline.md",
+    "semantic.space.inline.sm",
+    "semantic.space.stack.sm",
+    "semantic.color.text.primary",
+    "semantic.color.text.disabled",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.action.primary.bg",
+    "semantic.radius.control",
+    "semantic.radius.circle"
+  ]
+}

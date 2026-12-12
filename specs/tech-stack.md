@@ -17,7 +17,7 @@
 | 组件元数据 | 每组件 `component.meta.json` → 聚合 `registry.json` | 已定 |
 | 文档站框架 | Vite + React + TS | 已定（2026-11-16） |
 | 样式方案 | 原生 CSS + `--semantic-*` 变量，不引入 Tailwind | 已定（2026-11-19） |
-| 第三方依赖 | 仅 headless 能力库：`@floating-ui/react@0.27.20`、`date-fns@4.4.0`，不引入带样式的 UI 库 | 已定（2026-11-30） |
+| 第三方依赖 | 仅 headless 能力库：`@floating-ui/react@0.27.20`、`date-fns@4.4.0`、`qrcode@1.5.4`，不引入带样式的 UI 库 | 已定（2026-11-30） |
 
 ## 2. 仓库与包管理
 
@@ -98,8 +98,8 @@ src/components/<PascalCase>/
 - 控件高度统一 44px，映射 `semantic.size.control`；组件不暴露 `size`，不写像素高度。
 - 控件高度不得低于 44px（WCAG 2.5.5 目标尺寸）：当前唯一档为 44px；新增交互控件同样遵守该下限。
 - 图标统一来自 `Icon` 的固定图标集，组件内不自绘 SVG。
-- 允许的第三方依赖只有 headless 能力库：`@floating-ui/react@0.27.20` 负责浮层定位，`date-fns@4.4.0` 负责日期计算；样式与交互组件本体必须自建。
-- 依赖版本必须精确锁定（不写 `^` / `~`）；`@floating-ui/react` 与 `date-fns` 均已在批次 5 装入 `packages/ui`，版本锁定 0.27.20 / 4.4.0。
+- 允许的第三方依赖只有 headless 能力库：`@floating-ui/react@0.27.20` 负责浮层定位，`date-fns@4.4.0` 负责日期计算，`qrcode@1.5.4` 负责二维码矩阵生成；样式与交互组件本体必须自建。
+- 依赖版本必须精确锁定（不写 `^` / `~`）；`@floating-ui/react`、`date-fns`、`qrcode` 均已装入 `packages/ui`，版本锁定 0.27.20 / 4.4.0 / 1.5.4。
 - 禁止引入 Ant Design、MUI、Radix Themes 等带样式的 UI 组件库；新增 headless 依赖须先在本文件登记。
 - `registry.json` 由脚本聚合生成：固定字段、固定排序，保证 diff 稳定。
 - `packages/ui/AGENTS.md` 写明「怎么用这套组件」，与 registry 互为索引。

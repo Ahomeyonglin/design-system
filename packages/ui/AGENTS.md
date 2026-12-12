@@ -42,11 +42,13 @@ src/components/<PascalCase>/
 7. 禁止消费带 `$deprecated` 的 token；lint 同时检查组件样式与 `component.meta.json`。
 8. 控件高度统一 44px，映射 `semantic.size.control`；不暴露 `size`，禁止组件自定义像素高度。
 9. 图标统一来自 `Icon` 的固定图标集，禁止组件内自绘图标或引入图标库。
-10. 导航类组件按语义分工，不互相替代：内容分区用 `Tabs`，同一份数据的视图 / 密度切换用 `Segmented`，层级路径用 `Breadcrumb`，流程进度用 `Steps`。
+10. 导航类组件按语义分工，不互相替代：内容分区用 `Tabs`，同一份数据的视图 / 密度切换用 `Segmented`，层级路径用 `Breadcrumb`，流程进度用 `Steps`，常驻导航（侧栏 / 顶栏）用 `Menu`，点击触发的命令列表用 `Dropdown`，页内锚点用 `Anchor`。
 11. `Table` 不含分页、排序、筛选与行点击：分页由 `Pagination` 与调用方组合，单元格内交互放在 `columns[].render` 里，不要给 `Table` 加业务参数。
 12. 日期与时刻是两个字段：`DatePicker` 只采集 `YYYY-MM-DD`，`TimePicker` 只采集 `HH:mm`，`DateRangePicker` 采集两端日期；需要日期加时刻时并排两个字段，不要让任一组件同时返回两者。
 13. `Form` / `FormItem` 只做排版与错误展示，不含校验状态机：校验由调用方完成后通过 `error` 传入；字段自带 `error` 时优先用字段自己的，`FormItem` 的 `error` 留给分组控件。
 14. `TreeSelect` 的浮层必须复用 `Tree`，禁止另写一份「精简树」；`Tree` 只支持单选与展开，需要复选、半选或虚拟滚动时先改规格，不要在组件里预埋。
+15. 布局类组件按语义分工，不互相替代：一行内联元素的等间距用 `Space`，多栏栅格排版用 `Row` / `Col`（`Col` 只能放 `Row` 内），整页应用外壳用 `Layout` / `Header` / `Sider` / `Content` / `Footer`。
+16. `Calendar` 复用 `src/lib/date` 的月网格与 `calendar.css`，禁止另写一份精简月网格；常驻月视图选日用 `Calendar`，需要触发器 + 浮层选日期用 `DatePicker`。
 
 ## 5. 新增组件的流程
 

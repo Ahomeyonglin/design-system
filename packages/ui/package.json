@@ -16,6 +16,10 @@
       "types": "./dist/components/Alert/Alert.d.ts",
       "default": "./dist/components/Alert/Alert.js"
     },
+    "./Anchor": {
+      "types": "./dist/components/Anchor/Anchor.d.ts",
+      "default": "./dist/components/Anchor/Anchor.js"
+    },
     "./Avatar": {
       "types": "./dist/components/Avatar/Avatar.d.ts",
       "default": "./dist/components/Avatar/Avatar.js"
@@ -32,9 +36,17 @@
       "types": "./dist/components/Button/Button.d.ts",
       "default": "./dist/components/Button/Button.js"
     },
+    "./Calendar": {
+      "types": "./dist/components/Calendar/Calendar.d.ts",
+      "default": "./dist/components/Calendar/Calendar.js"
+    },
     "./Card": {
       "types": "./dist/components/Card/Card.d.ts",
       "default": "./dist/components/Card/Card.js"
+    },
+    "./Carousel": {
+      "types": "./dist/components/Carousel/Carousel.d.ts",
+      "default": "./dist/components/Carousel/Carousel.js"
     },
     "./Cascader": {
       "types": "./dist/components/Cascader/Cascader.d.ts",
@@ -48,6 +60,10 @@
       "types": "./dist/components/CheckboxGroup/CheckboxGroup.d.ts",
       "default": "./dist/components/CheckboxGroup/CheckboxGroup.js"
     },
+    "./Col": {
+      "types": "./dist/components/Col/Col.d.ts",
+      "default": "./dist/components/Col/Col.js"
+    },
     "./Collapse": {
       "types": "./dist/components/Collapse/Collapse.d.ts",
       "default": "./dist/components/Collapse/Collapse.js"
@@ -55,6 +71,14 @@
     "./CollapseItem": {
       "types": "./dist/components/CollapseItem/CollapseItem.d.ts",
       "default": "./dist/components/CollapseItem/CollapseItem.js"
+    },
+    "./ColorPicker": {
+      "types": "./dist/components/ColorPicker/ColorPicker.d.ts",
+      "default": "./dist/components/ColorPicker/ColorPicker.js"
+    },
+    "./Content": {
+      "types": "./dist/components/Content/Content.d.ts",
+      "default": "./dist/components/Content/Content.js"
     },
     "./DatePicker": {
       "types": "./dist/components/DatePicker/DatePicker.d.ts",
@@ -76,9 +100,17 @@
       "types": "./dist/components/Drawer/Drawer.d.ts",
       "default": "./dist/components/Drawer/Drawer.js"
     },
+    "./Dropdown": {
+      "types": "./dist/components/Dropdown/Dropdown.d.ts",
+      "default": "./dist/components/Dropdown/Dropdown.js"
+    },
     "./Empty": {
       "types": "./dist/components/Empty/Empty.d.ts",
       "default": "./dist/components/Empty/Empty.js"
+    },
+    "./Footer": {
+      "types": "./dist/components/Footer/Footer.d.ts",
+      "default": "./dist/components/Footer/Footer.js"
     },
     "./Form": {
       "types": "./dist/components/Form/Form.d.ts",
@@ -88,17 +120,33 @@
       "types": "./dist/components/FormItem/FormItem.d.ts",
       "default": "./dist/components/FormItem/FormItem.js"
     },
+    "./Header": {
+      "types": "./dist/components/Header/Header.d.ts",
+      "default": "./dist/components/Header/Header.js"
+    },
     "./Icon": {
       "types": "./dist/components/Icon/Icon.d.ts",
       "default": "./dist/components/Icon/Icon.js"
+    },
+    "./Image": {
+      "types": "./dist/components/Image/Image.d.ts",
+      "default": "./dist/components/Image/Image.js"
     },
     "./InputNumber": {
       "types": "./dist/components/InputNumber/InputNumber.d.ts",
       "default": "./dist/components/InputNumber/InputNumber.js"
     },
+    "./Layout": {
+      "types": "./dist/components/Layout/Layout.d.ts",
+      "default": "./dist/components/Layout/Layout.js"
+    },
     "./Link": {
       "types": "./dist/components/Link/Link.d.ts",
       "default": "./dist/components/Link/Link.js"
+    },
+    "./Menu": {
+      "types": "./dist/components/Menu/Menu.d.ts",
+      "default": "./dist/components/Menu/Menu.js"
     },
     "./Modal": {
       "types": "./dist/components/Modal/Modal.d.ts",
@@ -124,6 +172,10 @@
       "types": "./dist/components/Progress/Progress.d.ts",
       "default": "./dist/components/Progress/Progress.js"
     },
+    "./QRCode": {
+      "types": "./dist/components/QRCode/QRCode.d.ts",
+      "default": "./dist/components/QRCode/QRCode.js"
+    },
     "./Radio": {
       "types": "./dist/components/Radio/Radio.d.ts",
       "default": "./dist/components/Radio/Radio.js"
@@ -136,6 +188,10 @@
       "types": "./dist/components/Result/Result.d.ts",
       "default": "./dist/components/Result/Result.js"
     },
+    "./Row": {
+      "types": "./dist/components/Row/Row.d.ts",
+      "default": "./dist/components/Row/Row.js"
+    },
     "./Segmented": {
       "types": "./dist/components/Segmented/Segmented.d.ts",
       "default": "./dist/components/Segmented/Segmented.js"
@@ -144,6 +200,10 @@
       "types": "./dist/components/Select/Select.d.ts",
       "default": "./dist/components/Select/Select.js"
     },
+    "./Sider": {
+      "types": "./dist/components/Sider/Sider.d.ts",
+      "default": "./dist/components/Sider/Sider.js"
+    },
     "./Skeleton": {
       "types": "./dist/components/Skeleton/Skeleton.d.ts",
       "default": "./dist/components/Skeleton/Skeleton.js"
@@ -151,6 +211,10 @@
     "./Slider": {
       "types": "./dist/components/Slider/Slider.d.ts",
       "default": "./dist/components/Slider/Slider.js"
+    },
+    "./Space": {
+      "types": "./dist/components/Space/Space.d.ts",
+      "default": "./dist/components/Space/Space.js"
     },
     "./Spinner": {
       "types": "./dist/components/Spinner/Spinner.d.ts",
@@ -245,6 +309,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
@@ -253,6 +318,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "0.27.20",
-    "date-fns": "4.4.0"
+    "date-fns": "4.4.0",
+    "qrcode": "1.5.4"
   }
 }

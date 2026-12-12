@@ -1,0 +1,10 @@
+.ds-layout {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.ds-layout--has-sider {
+  flex-direction: row;
+}

@@ -1,0 +1,31 @@
+{
+  "name": "Layout",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "应用外壳容器：Header / Sider / Content / Footer 的骨架，检测到直接子元素含 Sider 时切换为横向排列。",
+  "whenToUse": [
+    "搭建中后台页面的整页外壳。",
+    "需要「侧栏 + 主内容区」的横向布局时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需局部栅格排版，不是整页外壳",
+      "use": "Row"
+    }
+  ],
+  "related": [
+    "Header",
+    "Sider",
+    "Content",
+    "Footer"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Header / Sider / Content / Footer 的组合；嵌套 Layout 可实现更复杂外壳。"
+    }
+  ],
+  "tokens": []
+}

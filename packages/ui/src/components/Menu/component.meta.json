@@ -1,0 +1,83 @@
+{
+  "name": "Menu",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "导航菜单：支持子菜单展开与分组，受控 selectedKeys / openKeys，vertical 或 horizontal 排列。",
+  "whenToUse": [
+    "中后台侧栏或顶部的常驻导航菜单。",
+    "需要多级子菜单或分组导航时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "点击触发的命令 / 操作列表，不是常驻导航",
+      "use": "Dropdown"
+    }
+  ],
+  "related": [
+    "Sider",
+    "Dropdown",
+    "Link"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "MenuItem[]",
+      "required": true,
+      "description": "菜单数据：普通项 / 子菜单项 / 分组项三种。"
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "受控选中项 key 集合。"
+    },
+    {
+      "name": "onSelect",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": "选中普通菜单项的回调。"
+    },
+    {
+      "name": "openKeys",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "受控展开的子菜单 key 集合。"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": "子菜单展开 / 收起回调。"
+    },
+    {
+      "name": "mode",
+      "type": "'vertical' | 'horizontal'",
+      "required": false,
+      "defaultValue": "vertical",
+      "description": "排列方向：纵向（侧栏）或横向（顶部）。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.control",
+    "semantic.space.inline.md",
+    "semantic.space.inset.md",
+    "semantic.space.inset.sm",
+    "semantic.color.text.primary",
+    "semantic.color.text.tertiary",
+    "semantic.color.text.disabled",
+    "semantic.color.bg.subtle",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.action.primary.text",
+    "semantic.color.action.primary.bg",
+    "semantic.color.border.focus",
+    "semantic.color.border.default",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.elevation.overlay",
+    "semantic.z-index.dropdown",
+    "semantic.text.body.md",
+    "semantic.text.label.md"
+  ]
+}

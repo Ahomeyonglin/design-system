@@ -1,0 +1,52 @@
+{
+  "name": "Space",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "间距容器：给一组元素统一行内或纵向间隔，替代手写 margin。",
+  "whenToUse": [
+    "工具栏、表单行里多个控件需要固定间隔时。",
+    "纵向堆叠一组说明或操作项时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要多栏栅格排版，而不是简单等间距",
+      "use": "Row"
+    }
+  ],
+  "related": [
+    "Row",
+    "Col"
+  ],
+  "props": [
+    {
+      "name": "direction",
+      "type": "'horizontal' | 'vertical'",
+      "required": false,
+      "defaultValue": "horizontal",
+      "description": "排列方向：水平排列或纵向堆叠。"
+    },
+    {
+      "name": "size",
+      "type": "'sm' | 'md' | 'lg' | 'xl'",
+      "required": false,
+      "defaultValue": "md",
+      "description": "间距档位，映射 semantic.space.inline.* / stack.*。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "需要统一间隔的内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.inline.sm",
+    "semantic.space.inline.md",
+    "semantic.space.inline.lg",
+    "semantic.space.inline.xl",
+    "semantic.space.stack.sm",
+    "semantic.space.stack.md",
+    "semantic.space.stack.lg",
+    "semantic.space.stack.xl"
+  ]
+}

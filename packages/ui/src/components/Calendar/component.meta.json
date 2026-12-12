@@ -1,0 +1,80 @@
+{
+  "name": "Calendar",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "常驻月视图日历：可选中某一天，复用日期纯函数与月网格样式。",
+  "whenToUse": [
+    "页面内嵌一块常驻日历，用于选日或展示日期。",
+    "需要月视图浏览日期并选中某天时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "表单字段里点开选日期，需要触发器与浮层",
+      "use": "DatePicker"
+    }
+  ],
+  "related": [
+    "DatePicker",
+    "DateRangePicker"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": "选中日期，YYYY-MM-DD；null 表示未选中。"
+    },
+    {
+      "name": "onSelect",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "选中日期回调，值为 YYYY-MM-DD。"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "required": false,
+      "description": "受控展示月，YYYY-MM；未传时由内部维护。"
+    },
+    {
+      "name": "onMonthChange",
+      "type": "(month: string) => void",
+      "required": false,
+      "description": "切换月份回调，值为 YYYY-MM。"
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "required": false,
+      "description": "可选下限，YYYY-MM-DD。"
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "required": false,
+      "description": "可选上限，YYYY-MM-DD。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.panel",
+    "semantic.size.control",
+    "semantic.space.inset.sm",
+    "semantic.space.inline.sm",
+    "semantic.space.inset.lg",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.text.primary",
+    "semantic.color.text.secondary",
+    "semantic.color.text.tertiary",
+    "semantic.color.text.disabled",
+    "semantic.color.action.primary.text",
+    "semantic.color.action.primary.bg",
+    "semantic.color.action.secondary.bg",
+    "semantic.radius.surface",
+    "semantic.radius.control",
+    "semantic.text.label.md",
+    "semantic.text.body.sm"
+  ]
+}

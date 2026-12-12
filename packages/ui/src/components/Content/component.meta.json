@@ -1,0 +1,33 @@
+{
+  "name": "Content",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "应用外壳内容区，占据剩余空间。",
+  "whenToUse": [
+    "作为 Layout 外壳的主内容区时。",
+    "需要内容区自适应剩余高度 / 宽度时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "独立卡片区块，不需要占据外壳剩余空间",
+      "use": "Card"
+    }
+  ],
+  "related": [
+    "Layout",
+    "Header",
+    "Sider",
+    "Footer"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "主内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.inset.lg"
+  ]
+}

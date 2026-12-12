@@ -1,0 +1,48 @@
+{
+  "name": "QRCode",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "二维码：用 headless 库 qrcode 生成，size 为图形边长。",
+  "whenToUse": [
+    "需要把文本或链接编码为可扫描的二维码时。",
+    "页面需要展示分享链接 / 标识的二维码时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "需要自定义二维码前景色或嵌入图标",
+      "use": "Image"
+    }
+  ],
+  "related": [
+    "Image"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "要编码的文本或链接。"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "128",
+      "description": "二维码边长，像素。"
+    },
+    {
+      "name": "errorCorrectionLevel",
+      "type": "'L' | 'M' | 'Q' | 'H'",
+      "required": false,
+      "defaultValue": "M",
+      "description": "纠错等级。"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "required": false,
+      "description": "二维码的无障碍描述，说明扫码内容。"
+    }
+  ],
+  "tokens": []
+}

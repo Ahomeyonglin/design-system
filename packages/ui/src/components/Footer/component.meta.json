@@ -1,0 +1,33 @@
+{
+  "name": "Footer",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "应用外壳底栏，放版权或次要信息。",
+  "whenToUse": [
+    "页面底部需要版权、备案等次要信息时。",
+    "作为 Layout 外壳的底部区域时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "区块底部的操作按钮，不是全局底栏",
+      "use": "Space"
+    }
+  ],
+  "related": [
+    "Layout",
+    "Header",
+    "Content"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "底栏内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.subtle",
+    "semantic.space.inset.lg"
+  ]
+}

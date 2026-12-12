@@ -1,0 +1,45 @@
+.ds-space {
+  display: flex;
+}
+
+.ds-space--horizontal {
+  flex-direction: row;
+  align-items: center;
+}
+
+.ds-space--vertical {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ds-space--horizontal.ds-space--sm {
+  gap: var(--semantic-space-inline-sm);
+}
+
+.ds-space--horizontal.ds-space--md {
+  gap: var(--semantic-space-inline-md);
+}
+
+.ds-space--horizontal.ds-space--lg {
+  gap: var(--semantic-space-inline-lg);
+}
+
+.ds-space--horizontal.ds-space--xl {
+  gap: var(--semantic-space-inline-xl);
+}
+
+.ds-space--vertical.ds-space--sm {
+  gap: var(--semantic-space-stack-sm);
+}
+
+.ds-space--vertical.ds-space--md {
+  gap: var(--semantic-space-stack-md);
+}
+
+.ds-space--vertical.ds-space--lg {
+  gap: var(--semantic-space-stack-lg);
+}
+
+.ds-space--vertical.ds-space--xl {
+  gap: var(--semantic-space-stack-xl);
+}

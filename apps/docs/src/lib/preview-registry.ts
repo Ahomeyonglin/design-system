@@ -9,7 +9,7 @@ export interface PreviewState {
  * 有预览的组件登记表。
  * 新增组件必须在此登记，或加入 NO_PREVIEW 并写明原因，否则 docs test 失败。
  */
-export const PREVIEW_IDS = ['Alert', 'Avatar', 'Badge', 'Breadcrumb', 'Button', 'Card', 'Cascader', 'Checkbox', 'CheckboxGroup', 'Collapse', 'CollapseItem', 'DatePicker', 'DateRangePicker', 'Descriptions', 'Divider', 'Drawer', 'Empty', 'Form', 'FormItem', 'Icon', 'InputNumber', 'Link', 'Modal', 'Notification', 'Pagination', 'Popconfirm', 'Popover', 'Progress', 'Radio', 'RadioGroup', 'Result', 'Segmented', 'Select', 'Skeleton', 'Slider', 'Spinner', 'Statistic', 'Steps', 'Switch', 'Tab', 'Table', 'Tabs', 'Tag', 'Text', 'TextField', 'TimePicker', 'Timeline', 'Toast', 'Tooltip', 'Transfer', 'Tree', 'TreeSelect', 'Upload'] as const;
+export const PREVIEW_IDS = ['Alert', 'Anchor', 'Avatar', 'Badge', 'Breadcrumb', 'Button', 'Calendar', 'Card', 'Carousel', 'Cascader', 'Checkbox', 'CheckboxGroup', 'Col', 'Collapse', 'CollapseItem', 'ColorPicker', 'Content', 'DatePicker', 'DateRangePicker', 'Descriptions', 'Divider', 'Drawer', 'Dropdown', 'Empty', 'Footer', 'Form', 'FormItem', 'Header', 'Icon', 'Image', 'InputNumber', 'Layout', 'Link', 'Menu', 'Modal', 'Notification', 'Pagination', 'Popconfirm', 'Popover', 'Progress', 'QRCode', 'Radio', 'RadioGroup', 'Result', 'Row', 'Segmented', 'Select', 'Sider', 'Skeleton', 'Slider', 'Space', 'Spinner', 'Statistic', 'Steps', 'Switch', 'Tab', 'Table', 'Tabs', 'Tag', 'Text', 'TextField', 'TimePicker', 'Timeline', 'Toast', 'Tooltip', 'Transfer', 'Tree', 'TreeSelect', 'Upload'] as const;
 
 export type PreviewId = (typeof PREVIEW_IDS)[number];
 

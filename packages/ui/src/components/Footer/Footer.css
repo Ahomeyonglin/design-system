@@ -1,0 +1,5 @@
+.ds-footer {
+  flex: none;
+  padding: var(--semantic-space-inset-lg);
+  background: var(--semantic-color-bg-subtle);
+}

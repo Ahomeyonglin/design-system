@@ -1,0 +1,7 @@
+.ds-qrcode {
+  display: inline-flex;
+}
+
+.ds-qrcode__img {
+  display: block;
+}

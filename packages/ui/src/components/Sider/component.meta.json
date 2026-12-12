@@ -1,0 +1,69 @@
+{
+  "name": "Sider",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "应用外壳侧栏：可折叠，展开宽 240px、折叠宽 80px，collapsible 时显示底部折叠按钮。",
+  "whenToUse": [
+    "中后台需要左侧导航栏时。",
+    "侧栏需要收起以腾出主内容空间时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "页内锚点导航，不是全局侧栏",
+      "use": "Anchor"
+    }
+  ],
+  "related": [
+    "Layout",
+    "Menu",
+    "Header"
+  ],
+  "props": [
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否处于折叠态，受控；折叠后宽度为 semantic.size.sider-collapsed。"
+    },
+    {
+      "name": "onCollapseChange",
+      "type": "(collapsed: boolean) => void",
+      "required": false,
+      "description": "折叠态变化回调，使用方更新 collapsed 实现受控。"
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "是否显示底部折叠按钮。"
+    },
+    {
+      "name": "collapseLabel",
+      "type": "string",
+      "required": false,
+      "description": "折叠按钮的无障碍名称；collapsible 为 true 时必填。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "侧栏内容，通常是 Menu。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.sider",
+    "semantic.size.sider-collapsed",
+    "semantic.size.control",
+    "semantic.color.bg.surface",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.color.text.secondary",
+    "semantic.space.inset.md",
+    "semantic.space.inset.sm",
+    "semantic.motion.duration.base",
+    "semantic.motion.easing.standard"
+  ]
+}

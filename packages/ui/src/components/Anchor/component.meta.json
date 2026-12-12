@@ -1,0 +1,45 @@
+{
+  "name": "Anchor",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "页内锚点：点击平滑滚动到目标，滚动时高亮当前 section，支持二级。",
+  "whenToUse": [
+    "长页面需要页内目录导航时。",
+    "需要滚动到某个 section 并高亮当前位置时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "跨页面的全局导航，不是页内锚点",
+      "use": "Menu"
+    }
+  ],
+  "related": [
+    "Menu",
+    "Sider"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "AnchorItem[]",
+      "required": true,
+      "description": "锚点列表，href 为页内锚点（如 #section-id），支持 children 二级。"
+    },
+    {
+      "name": "offsetTop",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "滚动目标顶部偏移，用于抵消固定 Header 高度。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.inset.sm",
+    "semantic.space.inset.md",
+    "semantic.color.text.secondary",
+    "semantic.color.text.primary",
+    "semantic.color.action.primary.text",
+    "semantic.color.action.primary.bg",
+    "semantic.color.border.focus",
+    "semantic.text.body.sm"
+  ]
+}

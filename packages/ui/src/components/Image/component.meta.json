@@ -1,0 +1,70 @@
+{
+  "name": "Image",
+  "category": "display",
+  "schemaVersion": 2,
+  "$description": "图片：preview 开启时点击放大为全屏预览，预览层复用模态底座。",
+  "whenToUse": [
+    "展示图片，并需要点击放大预览时。",
+    "内容区需要内嵌图片时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "带标题与操作按钮的图片查看器",
+      "use": "Modal"
+    }
+  ],
+  "related": [
+    "Modal",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "src",
+      "type": "string",
+      "required": true,
+      "description": "图片地址。"
+    },
+    {
+      "name": "alt",
+      "type": "string",
+      "required": true,
+      "description": "图片替代文本，同时作为预览层标题。"
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "description": "展示宽度，像素。"
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "展示高度，像素。"
+    },
+    {
+      "name": "preview",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否可点击放大预览。"
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": true,
+      "description": "预览关闭按钮的无障碍名称。"
+    }
+  ],
+  "tokens": [
+    "semantic.color.bg.scrim",
+    "semantic.color.bg.surface",
+    "semantic.color.text.primary",
+    "semantic.color.border.focus",
+    "semantic.size.control",
+    "semantic.space.inset.xl",
+    "semantic.radius.surface",
+    "semantic.radius.control",
+    "semantic.z-index.overlay"
+  ]
+}

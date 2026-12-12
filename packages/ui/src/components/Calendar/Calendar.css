@@ -1,0 +1,4 @@
+.ds-calendar {
+  inline-size: var(--semantic-size-panel);
+  max-inline-size: 100%;
+}

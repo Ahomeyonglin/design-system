@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { Avatar } from '@ahomeyonglin/ui/Avatar';
 import { Button } from '@ahomeyonglin/ui/Button';
+import { Calendar } from '@ahomeyonglin/ui/Calendar';
+import { Card } from '@ahomeyonglin/ui/Card';
+import { Carousel } from '@ahomeyonglin/ui/Carousel';
 import { Collapse } from '@ahomeyonglin/ui/Collapse';
 import { CollapseItem } from '@ahomeyonglin/ui/CollapseItem';
 import { Descriptions } from '@ahomeyonglin/ui/Descriptions';
+import { Image } from '@ahomeyonglin/ui/Image';
+import { QRCode } from '@ahomeyonglin/ui/QRCode';
 import { Segmented } from '@ahomeyonglin/ui/Segmented';
 import { Statistic } from '@ahomeyonglin/ui/Statistic';
 import { Table, type TableColumn, type TableRow } from '@ahomeyonglin/ui/Table';
@@ -127,7 +132,64 @@ function TreePreview({ state }: { state: PreviewState }) {
   );
 }
 
+function CalendarPreview() {
+  const [value, setValue] = useState<string | null>('2026-12-12');
+
+  return <Calendar value={value} onSelect={setValue} />;
+}
+
+function ImagePreview() {
+  return (
+    <Image
+      src="https://picsum.photos/seed/design-system/320/180"
+      alt="示例配图"
+      width={320}
+      height={180}
+      closeLabel="关闭预览"
+    />
+  );
+}
+
+function CarouselPreview() {
+  const [index, setIndex] = useState(0);
+
+  return (
+    <Carousel
+      label="示例轮播"
+      prevLabel="上一张"
+      nextLabel="下一张"
+      activeIndex={index}
+      onChange={setIndex}
+      items={[
+        <Card key="first">第一张</Card>,
+        <Card key="second">第二张</Card>,
+        <Card key="third">第三张</Card>,
+      ]}
+    />
+  );
+}
+
+function QRCodePreview() {
+  return <QRCode value="https://example.com/design-system" alt="扫码访问设计系统" />;
+}
+
 export default function DisplayPreview({ id, state }: { id: PreviewId; state: PreviewState }) {
+  if (id === 'Calendar') {
+    return <CalendarPreview />;
+  }
+
+  if (id === 'Image') {
+    return <ImagePreview />;
+  }
+
+  if (id === 'Carousel') {
+    return <CarouselPreview />;
+  }
+
+  if (id === 'QRCode') {
+    return <QRCodePreview />;
+  }
+
   if (id === 'Avatar') {
     return <Avatar name="林一" />;
   }

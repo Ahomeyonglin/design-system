@@ -1,0 +1,40 @@
+{
+  "name": "Row",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "24 栅格行容器：把一组 Col 排成一行，gutter 控制列与行间距。",
+  "whenToUse": [
+    "需要多栏栅格排版时。",
+    "需要统一列间距（gutter）时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "只需一行内联元素统一间隔，无需分栏",
+      "use": "Space"
+    }
+  ],
+  "related": [
+    "Col",
+    "Space"
+  ],
+  "props": [
+    {
+      "name": "gutter",
+      "type": "'sm' | 'md' | 'lg' | 'xl'",
+      "required": false,
+      "description": "列与行间距档位，映射 semantic.space.inline.*；不传则列紧贴。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "栅格列（Col），不应放入其他内容。"
+    }
+  ],
+  "tokens": [
+    "semantic.space.inline.sm",
+    "semantic.space.inline.md",
+    "semantic.space.inline.lg",
+    "semantic.space.inline.xl"
+  ]
+}

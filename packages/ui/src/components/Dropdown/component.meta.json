@@ -1,0 +1,73 @@
+{
+  "name": "Dropdown",
+  "category": "navigation",
+  "schemaVersion": 2,
+  "$description": "命令下拉：触发器 + 浮层命令列表，click / hover 触发，项支持 icon / disabled / danger 与独立 onClick。",
+  "whenToUse": [
+    "操作按钮需要弹出命令列表时（如「更多」菜单）。",
+    "需要 hover 或点击触发的一次性命令集合时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "常驻的导航菜单，不是点击触发的命令",
+      "use": "Menu"
+    }
+  ],
+  "related": [
+    "Menu",
+    "Button",
+    "Icon"
+  ],
+  "props": [
+    {
+      "name": "items",
+      "type": "DropdownItem[]",
+      "required": true,
+      "description": "命令列表项，每项带 key / label，可选 icon / disabled / danger / onClick。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "触发器内容，通常是 Button。"
+    },
+    {
+      "name": "trigger",
+      "type": "'click' | 'hover'",
+      "required": false,
+      "defaultValue": "click",
+      "description": "触发方式。"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "受控开关；未传时由内部维护。"
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "开关变化回调。"
+    }
+  ],
+  "tokens": [
+    "semantic.size.tooltip",
+    "semantic.size.control",
+    "semantic.space.inset.sm",
+    "semantic.space.inset.md",
+    "semantic.space.inline.md",
+    "semantic.color.text.primary",
+    "semantic.color.text.disabled",
+    "semantic.color.status.danger.text",
+    "semantic.color.bg.surface.raised",
+    "semantic.color.bg.subtle",
+    "semantic.color.border.default",
+    "semantic.color.border.focus",
+    "semantic.radius.control",
+    "semantic.radius.surface",
+    "semantic.elevation.overlay",
+    "semantic.z-index.dropdown",
+    "semantic.text.body.md"
+  ]
+}

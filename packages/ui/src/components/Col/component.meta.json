@@ -1,0 +1,42 @@
+{
+  "name": "Col",
+  "category": "layout",
+  "schemaVersion": 2,
+  "$description": "24 栅格列：span 为占列数（1–24），offset 为向右偏移列数（0–23）。",
+  "whenToUse": [
+    "在 Row 内划分某一列的宽度。",
+    "需要向右留出空列（offset）时。"
+  ],
+  "whenNotToUse": [
+    {
+      "when": "脱离 Row 单独使用",
+      "use": "Row"
+    }
+  ],
+  "related": [
+    "Row",
+    "Space"
+  ],
+  "props": [
+    {
+      "name": "span",
+      "type": "number",
+      "required": true,
+      "description": "占列数，1–24，宽度为 span/24。"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "向右偏移列数，0–23。"
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "该列内容。"
+    }
+  ],
+  "tokens": []
+}
