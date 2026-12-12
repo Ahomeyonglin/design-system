@@ -1789,6 +1789,13 @@
           "unit": "px"
         }
       },
+      "semantic.size.panel": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
       "semantic.size.tooltip": {
         "$type": "dimension",
         "$value": {
@@ -3825,6 +3832,13 @@
         }
       },
       "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.panel": {
         "$type": "dimension",
         "$value": {
           "value": 360,
@@ -5873,6 +5887,13 @@
           "unit": "px"
         }
       },
+      "semantic.size.panel": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
       "semantic.size.tooltip": {
         "$type": "dimension",
         "$value": {
@@ -7909,6 +7930,13 @@
         }
       },
       "semantic.size.notice": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "px"
+        }
+      },
+      "semantic.size.panel": {
         "$type": "dimension",
         "$value": {
           "value": 360,

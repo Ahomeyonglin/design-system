@@ -332,6 +332,10 @@
       "marker": {
         "$value": "{raw.size.050}",
         "$description": "标记类元素直径 24px，如 Steps 序号圆点；小于控件高度，不用于可点击控件。"
+      },
+      "panel": {
+        "$value": "{raw.size.300}",
+        "$description": "浮层面板边长 360px：日期与时间选择面板宽度、Transfer 列表面板高度；内容超出时面板内部滚动。"
       }
     },
     "elevation": {
