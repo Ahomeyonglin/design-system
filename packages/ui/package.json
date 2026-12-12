@@ -24,17 +24,9 @@
       "types": "./dist/components/Badge/Badge.d.ts",
       "default": "./dist/components/Badge/Badge.js"
     },
-    "./Link": {
-      "types": "./dist/components/Link/Link.d.ts",
-      "default": "./dist/components/Link/Link.js"
-    },
-    "./Spinner": {
-      "types": "./dist/components/Spinner/Spinner.d.ts",
-      "default": "./dist/components/Spinner/Spinner.js"
-    },
-    "./Tag": {
-      "types": "./dist/components/Tag/Tag.d.ts",
-      "default": "./dist/components/Tag/Tag.js"
+    "./Breadcrumb": {
+      "types": "./dist/components/Breadcrumb/Breadcrumb.d.ts",
+      "default": "./dist/components/Breadcrumb/Breadcrumb.js"
     },
     "./Button": {
       "types": "./dist/components/Button/Button.d.ts",
@@ -44,25 +36,9 @@
       "types": "./dist/components/Card/Card.d.ts",
       "default": "./dist/components/Card/Card.js"
     },
-    "./Divider": {
-      "types": "./dist/components/Divider/Divider.d.ts",
-      "default": "./dist/components/Divider/Divider.js"
-    },
-    "./Empty": {
-      "types": "./dist/components/Empty/Empty.d.ts",
-      "default": "./dist/components/Empty/Empty.js"
-    },
-    "./Icon": {
-      "types": "./dist/components/Icon/Icon.d.ts",
-      "default": "./dist/components/Icon/Icon.js"
-    },
-    "./Text": {
-      "types": "./dist/components/Text/Text.d.ts",
-      "default": "./dist/components/Text/Text.js"
-    },
-    "./TextField": {
-      "types": "./dist/components/TextField/TextField.d.ts",
-      "default": "./dist/components/TextField/TextField.js"
+    "./Cascader": {
+      "types": "./dist/components/Cascader/Cascader.d.ts",
+      "default": "./dist/components/Cascader/Cascader.js"
     },
     "./Checkbox": {
       "types": "./dist/components/Checkbox/Checkbox.d.ts",
@@ -72,9 +48,81 @@
       "types": "./dist/components/CheckboxGroup/CheckboxGroup.d.ts",
       "default": "./dist/components/CheckboxGroup/CheckboxGroup.js"
     },
+    "./Collapse": {
+      "types": "./dist/components/Collapse/Collapse.d.ts",
+      "default": "./dist/components/Collapse/Collapse.js"
+    },
+    "./CollapseItem": {
+      "types": "./dist/components/CollapseItem/CollapseItem.d.ts",
+      "default": "./dist/components/CollapseItem/CollapseItem.js"
+    },
+    "./DatePicker": {
+      "types": "./dist/components/DatePicker/DatePicker.d.ts",
+      "default": "./dist/components/DatePicker/DatePicker.js"
+    },
+    "./DateRangePicker": {
+      "types": "./dist/components/DateRangePicker/DateRangePicker.d.ts",
+      "default": "./dist/components/DateRangePicker/DateRangePicker.js"
+    },
+    "./Descriptions": {
+      "types": "./dist/components/Descriptions/Descriptions.d.ts",
+      "default": "./dist/components/Descriptions/Descriptions.js"
+    },
+    "./Divider": {
+      "types": "./dist/components/Divider/Divider.d.ts",
+      "default": "./dist/components/Divider/Divider.js"
+    },
+    "./Drawer": {
+      "types": "./dist/components/Drawer/Drawer.d.ts",
+      "default": "./dist/components/Drawer/Drawer.js"
+    },
+    "./Empty": {
+      "types": "./dist/components/Empty/Empty.d.ts",
+      "default": "./dist/components/Empty/Empty.js"
+    },
+    "./Form": {
+      "types": "./dist/components/Form/Form.d.ts",
+      "default": "./dist/components/Form/Form.js"
+    },
+    "./FormItem": {
+      "types": "./dist/components/FormItem/FormItem.d.ts",
+      "default": "./dist/components/FormItem/FormItem.js"
+    },
+    "./Icon": {
+      "types": "./dist/components/Icon/Icon.d.ts",
+      "default": "./dist/components/Icon/Icon.js"
+    },
     "./InputNumber": {
       "types": "./dist/components/InputNumber/InputNumber.d.ts",
       "default": "./dist/components/InputNumber/InputNumber.js"
+    },
+    "./Link": {
+      "types": "./dist/components/Link/Link.d.ts",
+      "default": "./dist/components/Link/Link.js"
+    },
+    "./Modal": {
+      "types": "./dist/components/Modal/Modal.d.ts",
+      "default": "./dist/components/Modal/Modal.js"
+    },
+    "./Notification": {
+      "types": "./dist/components/Notification/Notification.d.ts",
+      "default": "./dist/components/Notification/Notification.js"
+    },
+    "./Pagination": {
+      "types": "./dist/components/Pagination/Pagination.d.ts",
+      "default": "./dist/components/Pagination/Pagination.js"
+    },
+    "./Popconfirm": {
+      "types": "./dist/components/Popconfirm/Popconfirm.d.ts",
+      "default": "./dist/components/Popconfirm/Popconfirm.js"
+    },
+    "./Popover": {
+      "types": "./dist/components/Popover/Popover.d.ts",
+      "default": "./dist/components/Popover/Popover.js"
+    },
+    "./Progress": {
+      "types": "./dist/components/Progress/Progress.d.ts",
+      "default": "./dist/components/Progress/Progress.js"
     },
     "./Radio": {
       "types": "./dist/components/Radio/Radio.d.ts",
@@ -84,105 +132,97 @@
       "types": "./dist/components/RadioGroup/RadioGroup.d.ts",
       "default": "./dist/components/RadioGroup/RadioGroup.js"
     },
-    "./Select": {
-      "types": "./dist/components/Select/Select.d.ts",
-      "default": "./dist/components/Select/Select.js"
-    },
-    "./Slider": {
-      "types": "./dist/components/Slider/Slider.d.ts",
-      "default": "./dist/components/Slider/Slider.js"
-    },
-    "./Switch": {
-      "types": "./dist/components/Switch/Switch.d.ts",
-      "default": "./dist/components/Switch/Switch.js"
-    },
-    "./Tooltip": {
-      "types": "./dist/components/Tooltip/Tooltip.d.ts",
-      "default": "./dist/components/Tooltip/Tooltip.js"
-    },
-    "./Popover": {
-      "types": "./dist/components/Popover/Popover.d.ts",
-      "default": "./dist/components/Popover/Popover.js"
-    },
-    "./Popconfirm": {
-      "types": "./dist/components/Popconfirm/Popconfirm.d.ts",
-      "default": "./dist/components/Popconfirm/Popconfirm.js"
-    },
-    "./Modal": {
-      "types": "./dist/components/Modal/Modal.d.ts",
-      "default": "./dist/components/Modal/Modal.js"
-    },
-    "./Drawer": {
-      "types": "./dist/components/Drawer/Drawer.d.ts",
-      "default": "./dist/components/Drawer/Drawer.js"
-    },
-    "./Toast": {
-      "types": "./dist/components/Toast/Toast.d.ts",
-      "default": "./dist/components/Toast/Toast.js"
-    },
-    "./Notification": {
-      "types": "./dist/components/Notification/Notification.d.ts",
-      "default": "./dist/components/Notification/Notification.js"
-    },
-    "./Progress": {
-      "types": "./dist/components/Progress/Progress.d.ts",
-      "default": "./dist/components/Progress/Progress.js"
-    },
     "./Result": {
       "types": "./dist/components/Result/Result.d.ts",
       "default": "./dist/components/Result/Result.js"
-    },
-    "./Skeleton": {
-      "types": "./dist/components/Skeleton/Skeleton.d.ts",
-      "default": "./dist/components/Skeleton/Skeleton.js"
-    },
-    "./Tabs": {
-      "types": "./dist/components/Tabs/Tabs.d.ts",
-      "default": "./dist/components/Tabs/Tabs.js"
-    },
-    "./Tab": {
-      "types": "./dist/components/Tab/Tab.d.ts",
-      "default": "./dist/components/Tab/Tab.js"
     },
     "./Segmented": {
       "types": "./dist/components/Segmented/Segmented.d.ts",
       "default": "./dist/components/Segmented/Segmented.js"
     },
-    "./Breadcrumb": {
-      "types": "./dist/components/Breadcrumb/Breadcrumb.d.ts",
-      "default": "./dist/components/Breadcrumb/Breadcrumb.js"
+    "./Select": {
+      "types": "./dist/components/Select/Select.d.ts",
+      "default": "./dist/components/Select/Select.js"
     },
-    "./Pagination": {
-      "types": "./dist/components/Pagination/Pagination.d.ts",
-      "default": "./dist/components/Pagination/Pagination.js"
+    "./Skeleton": {
+      "types": "./dist/components/Skeleton/Skeleton.d.ts",
+      "default": "./dist/components/Skeleton/Skeleton.js"
+    },
+    "./Slider": {
+      "types": "./dist/components/Slider/Slider.d.ts",
+      "default": "./dist/components/Slider/Slider.js"
+    },
+    "./Spinner": {
+      "types": "./dist/components/Spinner/Spinner.d.ts",
+      "default": "./dist/components/Spinner/Spinner.js"
+    },
+    "./Statistic": {
+      "types": "./dist/components/Statistic/Statistic.d.ts",
+      "default": "./dist/components/Statistic/Statistic.js"
     },
     "./Steps": {
       "types": "./dist/components/Steps/Steps.d.ts",
       "default": "./dist/components/Steps/Steps.js"
     },
+    "./Switch": {
+      "types": "./dist/components/Switch/Switch.d.ts",
+      "default": "./dist/components/Switch/Switch.js"
+    },
+    "./Tab": {
+      "types": "./dist/components/Tab/Tab.d.ts",
+      "default": "./dist/components/Tab/Tab.js"
+    },
     "./Table": {
       "types": "./dist/components/Table/Table.d.ts",
       "default": "./dist/components/Table/Table.js"
     },
-    "./Descriptions": {
-      "types": "./dist/components/Descriptions/Descriptions.d.ts",
-      "default": "./dist/components/Descriptions/Descriptions.js"
+    "./Tabs": {
+      "types": "./dist/components/Tabs/Tabs.d.ts",
+      "default": "./dist/components/Tabs/Tabs.js"
     },
-    "./Collapse": {
-      "types": "./dist/components/Collapse/Collapse.d.ts",
-      "default": "./dist/components/Collapse/Collapse.js"
+    "./Tag": {
+      "types": "./dist/components/Tag/Tag.d.ts",
+      "default": "./dist/components/Tag/Tag.js"
     },
-    "./CollapseItem": {
-      "types": "./dist/components/CollapseItem/CollapseItem.d.ts",
-      "default": "./dist/components/CollapseItem/CollapseItem.js"
+    "./Text": {
+      "types": "./dist/components/Text/Text.d.ts",
+      "default": "./dist/components/Text/Text.js"
+    },
+    "./TextField": {
+      "types": "./dist/components/TextField/TextField.d.ts",
+      "default": "./dist/components/TextField/TextField.js"
+    },
+    "./TimePicker": {
+      "types": "./dist/components/TimePicker/TimePicker.d.ts",
+      "default": "./dist/components/TimePicker/TimePicker.js"
     },
     "./Timeline": {
       "types": "./dist/components/Timeline/Timeline.d.ts",
       "default": "./dist/components/Timeline/Timeline.js"
     },
-    "./Statistic": {
-      "types": "./dist/components/Statistic/Statistic.d.ts",
-      "default": "./dist/components/Statistic/Statistic.js"
+    "./Toast": {
+      "types": "./dist/components/Toast/Toast.d.ts",
+      "default": "./dist/components/Toast/Toast.js"
+    },
+    "./Tooltip": {
+      "types": "./dist/components/Tooltip/Tooltip.d.ts",
+      "default": "./dist/components/Tooltip/Tooltip.js"
+    },
+    "./Transfer": {
+      "types": "./dist/components/Transfer/Transfer.d.ts",
+      "default": "./dist/components/Transfer/Transfer.js"
+    },
+    "./Tree": {
+      "types": "./dist/components/Tree/Tree.d.ts",
+      "default": "./dist/components/Tree/Tree.js"
+    },
+    "./TreeSelect": {
+      "types": "./dist/components/TreeSelect/TreeSelect.d.ts",
+      "default": "./dist/components/TreeSelect/TreeSelect.js"
+    },
+    "./Upload": {
+      "types": "./dist/components/Upload/Upload.d.ts",
+      "default": "./dist/components/Upload/Upload.js"
     }
   },
   "publishConfig": {
@@ -212,6 +252,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@floating-ui/react": "0.27.20"
+    "@floating-ui/react": "0.27.20",
+    "date-fns": "4.4.0"
   }
 }

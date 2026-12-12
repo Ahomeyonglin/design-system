@@ -44,6 +44,9 @@ src/components/<PascalCase>/
 9. 图标统一来自 `Icon` 的固定图标集，禁止组件内自绘图标或引入图标库。
 10. 导航类组件按语义分工，不互相替代：内容分区用 `Tabs`，同一份数据的视图 / 密度切换用 `Segmented`，层级路径用 `Breadcrumb`，流程进度用 `Steps`。
 11. `Table` 不含分页、排序、筛选与行点击：分页由 `Pagination` 与调用方组合，单元格内交互放在 `columns[].render` 里，不要给 `Table` 加业务参数。
+12. 日期与时刻是两个字段：`DatePicker` 只采集 `YYYY-MM-DD`，`TimePicker` 只采集 `HH:mm`，`DateRangePicker` 采集两端日期；需要日期加时刻时并排两个字段，不要让任一组件同时返回两者。
+13. `Form` / `FormItem` 只做排版与错误展示，不含校验状态机：校验由调用方完成后通过 `error` 传入；字段自带 `error` 时优先用字段自己的，`FormItem` 的 `error` 留给分组控件。
+14. `TreeSelect` 的浮层必须复用 `Tree`，禁止另写一份「精简树」；`Tree` 只支持单选与展开，需要复选、半选或虚拟滚动时先改规格，不要在组件里预埋。
 
 ## 5. 新增组件的流程
 

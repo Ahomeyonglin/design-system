@@ -342,6 +342,130 @@
       ]
     },
     {
+      "id": "Cascader",
+      "name": "Cascader",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/Cascader",
+      "$description": "级联选择器：多列面板逐层展开，受控值为完整路径字符串数组。",
+      "whenToUse": [
+        "层级固定且每层选项较多，如省市区、类目。",
+        "需要一次性看到每一层，而不是逐层下钻。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "层级不定、更像树结构",
+          "use": "TreeSelect"
+        },
+        {
+          "when": "只有一层选项",
+          "use": "Select"
+        }
+      ],
+      "related": [
+        "TreeSelect",
+        "Select"
+      ],
+      "props": [
+        {
+          "name": "options",
+          "type": "CascaderOption[]",
+          "required": true,
+          "description": "级联数据；CascaderOption 为 { value, label, children? }。"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": true,
+          "description": "选中的完整路径，按层级顺序排列。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string[]) => void",
+          "required": true,
+          "description": "路径变化回调；点击叶子层后关闭。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签，同时作为面板或列表的无障碍名称。"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true,
+          "description": "未选择时的占位文案，组件不内置文案。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：触发器不可点击。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.bg.surface.raised",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.invalid",
+        "semantic.color.border.strong",
+        "semantic.color.status.danger.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
       "id": "Checkbox",
       "name": "Checkbox",
       "category": "form",
@@ -596,6 +720,266 @@
       ]
     },
     {
+      "id": "DatePicker",
+      "name": "DatePicker",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/DatePicker",
+      "$description": "日期选择器：触发式字段 + 月视图面板，受控值为 YYYY-MM-DD 字符串。",
+      "whenToUse": [
+        "需要选择某一天，且日期格式统一为 YYYY-MM-DD。",
+        "需要限制可选范围（min / max），例如排期、生效日期。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要同时选择日期与具体时刻",
+          "use": "TimePicker"
+        },
+        {
+          "when": "需要选择一段连续区间",
+          "use": "DateRangePicker"
+        }
+      ],
+      "related": [
+        "DateRangePicker",
+        "TimePicker"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签，同时作为面板的无障碍名称。"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true,
+          "description": "未选择时的占位文案，组件不内置文案。"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true,
+          "description": "当前值，YYYY-MM-DD；null 表示未选择，非法串也按未选择处理。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": true,
+          "description": "选中日期后回调，值为 YYYY-MM-DD。"
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "required": false,
+          "description": "可选下限，YYYY-MM-DD；早于该日的日期禁用。"
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "required": false,
+          "description": "可选上限，YYYY-MM-DD；晚于该日的日期禁用。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：触发器不可点击。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.bg.surface.raised",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.invalid",
+        "semantic.color.border.strong",
+        "semantic.color.status.danger.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
+      "id": "DateRangePicker",
+      "name": "DateRangePicker",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/DateRangePicker",
+      "$description": "日期区间选择器：单面板两次点击确定起止日，受控值为 { start, end } 两个 YYYY-MM-DD 字符串。",
+      "whenToUse": [
+        "需要选择一段连续日期区间，如报表周期、活动起止。",
+        "区间端点顺序不确定，希望组件自动交换。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要一个日期",
+          "use": "DatePicker"
+        },
+        {
+          "when": "需要时间点而非日期",
+          "use": "TimePicker"
+        }
+      ],
+      "related": [
+        "DatePicker",
+        "TimePicker"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "{ start: string | null; end: string | null }",
+          "required": true,
+          "description": "当前区间，两端均为 YYYY-MM-DD 或 null。"
+        },
+        {
+          "name": "onChange",
+          "type": "(value: DateRange) => void",
+          "required": true,
+          "description": "两次点击完成后回调，起点一定不晚于终点。"
+        },
+        {
+          "name": "min",
+          "type": "string",
+          "required": false,
+          "description": "可选下限，YYYY-MM-DD。"
+        },
+        {
+          "name": "max",
+          "type": "string",
+          "required": false,
+          "description": "可选上限，YYYY-MM-DD。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签，同时作为面板或列表的无障碍名称。"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true,
+          "description": "未选择时的占位文案，组件不内置文案。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：触发器不可点击。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.bg.surface.raised",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.invalid",
+        "semantic.color.border.strong",
+        "semantic.color.status.danger.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
       "id": "Descriptions",
       "name": "Descriptions",
       "category": "display",
@@ -824,6 +1208,121 @@
         "semantic.space.stack.sm",
         "semantic.text.body.sm",
         "semantic.text.heading.md"
+      ]
+    },
+    {
+      "id": "Form",
+      "name": "Form",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/Form",
+      "$description": "表单排版容器：只负责列数与字段间距，不做校验、不维护字段状态。",
+      "whenToUse": [
+        "把多个字段按单列或双列排布，并保持统一间距。",
+        "校验由使用方完成，只需稳定的排版骨架。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "单个字段需要标签与错误展示",
+          "use": "FormItem"
+        },
+        {
+          "when": "需要校验状态机",
+          "use": "TextField"
+        }
+      ],
+      "related": [
+        "FormItem",
+        "TextField"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "1 | 2",
+          "required": false,
+          "defaultValue": "1",
+          "description": "字段列数，窄屏下由使用方决定是否降为单列。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "表单内容，通常为 FormItem。"
+        }
+      ],
+      "tokens": [
+        "semantic.space.stack.lg"
+      ]
+    },
+    {
+      "id": "FormItem",
+      "name": "FormItem",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/FormItem",
+      "$description": "字段排版单元：负责标签、必填星号、说明与错误文案，字段控件由调用方传入。",
+      "whenToUse": [
+        "字段需要统一标签与错误展示，但不引入校验状态机。",
+        "错误由使用方校验后通过 error 传入。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要字段自身的错误展示",
+          "use": "TextField"
+        },
+        {
+          "when": "需要整体表单排版",
+          "use": "Form"
+        }
+      ],
+      "related": [
+        "Form",
+        "TextField"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签。"
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "description": "关联单控件的 id，须与字段组件的 id 一致；分组字段（如 CheckboxGroup）不传，改用 aria-labelledby 关联标签。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案；存在时通过 aria-describedby 关联到控件组。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "字段控件。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.status.danger.text",
+        "semantic.color.text.primary",
+        "semantic.color.text.tertiary",
+        "semantic.space.stack.sm",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
       ]
     },
     {
@@ -2615,6 +3114,124 @@
       ]
     },
     {
+      "id": "TimePicker",
+      "name": "TimePicker",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/TimePicker",
+      "$description": "时间选择器：小时与分钟两列滚动列表，受控值为 HH:mm 字符串。",
+      "whenToUse": [
+        "需要选择一天内的具体时刻，例如提醒时间、截止时间。",
+        "与 DatePicker 并列使用，分别采集日期与时刻。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "需要选择日期",
+          "use": "DatePicker"
+        },
+        {
+          "when": "需要选择日期区间",
+          "use": "DateRangePicker"
+        }
+      ],
+      "related": [
+        "DatePicker",
+        "DateRangePicker"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true,
+          "description": "当前值，HH:mm；null 表示未选择，非法串也按未选择处理。"
+        },
+        {
+          "name": "onChange",
+          "type": "((value: string) => void)",
+          "required": true,
+          "description": "点击分钟列后回调，值为 HH:mm。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签，同时作为面板或列表的无障碍名称。"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true,
+          "description": "未选择时的占位文案，组件不内置文案。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：触发器不可点击。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.bg.surface.raised",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.invalid",
+        "semantic.color.border.strong",
+        "semantic.color.status.danger.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
       "id": "Timeline",
       "name": "Timeline",
       "category": "display",
@@ -2806,6 +3423,424 @@
         "semantic.space.stack.sm",
         "semantic.text.body.sm",
         "semantic.z-index.dropdown"
+      ]
+    },
+    {
+      "id": "Transfer",
+      "name": "Transfer",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/Transfer",
+      "$description": "双栏穿梭选择：在左右两个列表间移动条目，受控 targetKeys。",
+      "whenToUse": [
+        "需要在两个集合之间分配条目，例如权限、成员。",
+        "两侧都需要看到当前归属。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只是从列表中多选",
+          "use": "Select"
+        },
+        {
+          "when": "需要按层级选择",
+          "use": "Tree"
+        }
+      ],
+      "related": [
+        "Select",
+        "CheckboxGroup"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "穿梭框组的读屏名称。"
+        },
+        {
+          "name": "items",
+          "type": "TransferItem[]",
+          "required": true,
+          "description": "全部条目；TransferItem 为 { key, label }。"
+        },
+        {
+          "name": "sourceTitle",
+          "type": "string",
+          "required": true,
+          "description": "左栏标题，同时作为左栏读屏名称。"
+        },
+        {
+          "name": "targetTitle",
+          "type": "string",
+          "required": true,
+          "description": "右栏标题，同时作为右栏读屏名称。"
+        },
+        {
+          "name": "targetKeys",
+          "type": "string[]",
+          "required": true,
+          "description": "已移动到右栏的条目 key，受控。"
+        },
+        {
+          "name": "onChange",
+          "type": "(keys: string[]) => void",
+          "required": true,
+          "description": "移动后回调，参数为新的 targetKeys。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：条目与移动按钮均不可操作。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.subtle",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.label.md"
+      ]
+    },
+    {
+      "id": "Tree",
+      "name": "Tree",
+      "category": "display",
+      "importPath": "@ahomeyonglin/ui/Tree",
+      "$description": "树形列表：展开收起与单选，受控 expandedKeys 与 selectedKey，支持键盘导航。",
+      "whenToUse": [
+        "需要在层级数据中选择一个节点，如组织、目录。",
+        "层级深度不固定，需要用户逐层展开。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "字段形态需要浮层选择层级",
+          "use": "TreeSelect"
+        },
+        {
+          "when": "需要多列层级选择",
+          "use": "Cascader"
+        }
+      ],
+      "related": [
+        "TreeSelect",
+        "Cascader"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "树的读屏名称。"
+        },
+        {
+          "name": "items",
+          "type": "TreeNode[]",
+          "required": true,
+          "description": "树数据；TreeNode 为 { key, label, children?, disabled? }。"
+        },
+        {
+          "name": "expandedKeys",
+          "type": "string[]",
+          "required": true,
+          "description": "展开的节点 key，受控。"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(keys: string[]) => void",
+          "required": true,
+          "description": "展开状态变化回调。"
+        },
+        {
+          "name": "selectedKey",
+          "type": "string | null",
+          "required": true,
+          "description": "选中的节点 key，受控；null 表示未选。"
+        },
+        {
+          "name": "onSelect",
+          "type": "(key: string) => void",
+          "required": true,
+          "description": "选中节点回调，点击或 Enter / Space 触发。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.border.focus",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.tertiary",
+        "semantic.radius.control",
+        "semantic.size.control",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.md",
+        "semantic.text.body.md"
+      ]
+    },
+    {
+      "id": "TreeSelect",
+      "name": "TreeSelect",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/TreeSelect",
+      "$description": "树形选择字段：触发器 + 浮层 Tree，单选回显节点名称。",
+      "whenToUse": [
+        "表单里需要从层级数据中选一个节点，且空间有限。",
+        "选择面板应复用 Tree 的展开与键盘行为。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "树需要常驻展示",
+          "use": "Tree"
+        },
+        {
+          "when": "选项是平铺列表",
+          "use": "Select"
+        }
+      ],
+      "related": [
+        "Tree",
+        "Select",
+        "Cascader"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "TreeNode[]",
+          "required": true,
+          "description": "树数据，结构同 Tree。"
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": true,
+          "description": "选中的节点 key，受控。"
+        },
+        {
+          "name": "onChange",
+          "type": "(key: string) => void",
+          "required": true,
+          "description": "选中节点后回调并关闭面板。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签，同时作为面板或列表的无障碍名称。"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": true,
+          "description": "未选择时的占位文案，组件不内置文案。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：触发器不可点击。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，传入后触发器标记 aria-invalid 并显示错误行。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明，显示在控件下方。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "表单字段名，渲染为同名隐藏输入以便提交。"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "控件 id，与 FormItem 的 htmlFor 对应；未传时自动生成。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.bg",
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.bg.surface.raised",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.invalid",
+        "semantic.color.border.strong",
+        "semantic.color.status.danger.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.elevation.overlay",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.size.panel",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.md",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md",
+        "semantic.z-index.dropdown"
+      ]
+    },
+    {
+      "id": "Upload",
+      "name": "Upload",
+      "category": "form",
+      "importPath": "@ahomeyonglin/ui/Upload",
+      "$description": "附件上传：拖拽区加文件列表，上传动作由 onUpload 注入，组件只管理展示状态。",
+      "whenToUse": [
+        "需要选择本地文件并展示上传结果，例如导入模板、附件。",
+        "上传接口由使用方提供，组件不主动发请求。"
+      ],
+      "whenNotToUse": [
+        {
+          "when": "只需要选择文件路径、不展示列表",
+          "use": "TextField"
+        }
+      ],
+      "related": [
+        "TextField",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "字段标签。"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "description": "拖拽区主文案，组件不内置文案。"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "拖拽区副文案，如格式与体积限制说明。"
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "透传给文件选择框的 accept。"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否允许一次选择多个文件。"
+        },
+        {
+          "name": "statusLabels",
+          "type": "Record<\"uploading\" | \"done\" | \"error\", string>",
+          "required": true,
+          "description": "三种文件状态的文案，组件不内置文案常量。"
+        },
+        {
+          "name": "onUpload",
+          "type": "(file: File) => Promise<void>",
+          "required": true,
+          "description": "上传动作；resolve 标记完成，reject 标记失败。"
+        },
+        {
+          "name": "onRemove",
+          "type": "(file: File) => void",
+          "required": false,
+          "description": "从列表移除文件后的通知回调。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "禁用态：不可选择或拖入文件。"
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "错误文案，显示在控件下方。"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "字段说明。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "是否必填，仅用于标签星号展示。"
+        }
+      ],
+      "tokens": [
+        "semantic.color.action.primary.text",
+        "semantic.color.bg.subtle",
+        "semantic.color.bg.surface",
+        "semantic.color.border.default",
+        "semantic.color.border.focus",
+        "semantic.color.border.strong",
+        "semantic.color.border.subtle",
+        "semantic.color.status.danger.text",
+        "semantic.color.status.success.text",
+        "semantic.color.text.disabled",
+        "semantic.color.text.primary",
+        "semantic.color.text.secondary",
+        "semantic.color.text.tertiary",
+        "semantic.radius.control",
+        "semantic.radius.surface",
+        "semantic.size.control",
+        "semantic.space.inline.md",
+        "semantic.space.inline.sm",
+        "semantic.space.inset.lg",
+        "semantic.space.inset.sm",
+        "semantic.space.stack.sm",
+        "semantic.text.body.md",
+        "semantic.text.body.sm",
+        "semantic.text.label.md"
       ]
     }
   ]
