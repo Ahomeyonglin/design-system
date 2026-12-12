@@ -10,7 +10,27 @@ import { Table, type TableColumn, type TableRow } from '@ahomeyonglin/ui/Table';
 import { Tag } from '@ahomeyonglin/ui/Tag';
 import { Text } from '@ahomeyonglin/ui/Text';
 import { Timeline } from '@ahomeyonglin/ui/Timeline';
+import { Tree } from '@ahomeyonglin/ui/Tree';
 import type { PreviewId, PreviewState } from '../preview-registry';
+
+const TREE_ITEMS = [
+  {
+    key: 'design',
+    label: '设计',
+    children: [
+      { key: 'tokens', label: 'Token' },
+      { key: 'components', label: '组件' },
+    ],
+  },
+  {
+    key: 'engineering',
+    label: '工程',
+    children: [
+      { key: 'ci', label: '持续集成' },
+      { key: 'release', label: '发版' },
+    ],
+  },
+];
 
 const TABLE_ROWS: TableRow[] = [
   { id: '1', name: '设计系统', status: '进行中', owner: '林一' },
@@ -91,6 +111,22 @@ function TablePreview({ state }: { state: PreviewState }) {
   );
 }
 
+function TreePreview({ state }: { state: PreviewState }) {
+  const [expandedKeys, setExpandedKeys] = useState<string[]>(['design']);
+  const [selectedKey, setSelectedKey] = useState<string | null>('tokens');
+
+  return (
+    <Tree
+      label="模块目录"
+      items={TREE_ITEMS}
+      expandedKeys={expandedKeys}
+      onExpandedChange={setExpandedKeys}
+      selectedKey={state.disabled ? null : selectedKey}
+      onSelect={setSelectedKey}
+    />
+  );
+}
+
 export default function DisplayPreview({ id, state }: { id: PreviewId; state: PreviewState }) {
   if (id === 'Avatar') {
     return <Avatar name="林一" />;
@@ -147,6 +183,10 @@ export default function DisplayPreview({ id, state }: { id: PreviewId; state: Pr
         ]}
       />
     );
+  }
+
+  if (id === 'Tree') {
+    return <TreePreview state={state} />;
   }
 
   if (id === 'Statistic') {
